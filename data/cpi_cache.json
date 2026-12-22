@@ -1,0 +1,6710 @@
+{
+  "AKASHIC BREAK": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1371.23,
+        "normal": 1494.69,
+        "hard": 1545.55,
+        "exhard": 1846.91,
+        "fc": 2401.13
+      }
+    }
+  },
+  "Artist": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1556.29,
+        "normal": 1624.23,
+        "hard": 1651.27,
+        "exhard": 1961.49,
+        "fc": 2555.36
+      }
+    }
+  },
+  "BEAT PRISONER": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1529.62,
+        "normal": 1586.46,
+        "hard": 1612.35,
+        "exhard": 1896.49,
+        "fc": 2414.73
+      }
+    }
+  },
+  "Double Dribble": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1306.64,
+        "normal": 1436.49,
+        "hard": 1514.41,
+        "exhard": 1824.6,
+        "fc": 2319.71
+      }
+    }
+  },
+  "Everlasting Message": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1693.62,
+        "normal": 1759.55,
+        "hard": 1782.11,
+        "exhard": 2070.23,
+        "fc": 2716.67
+      }
+    }
+  },
+  "Friction[!]Function": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1368.45,
+        "normal": 1469.58,
+        "hard": 1520.18,
+        "exhard": 1813.13,
+        "fc": 2339.49
+      }
+    }
+  },
+  "Inferno of Fomalhaut": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1540.87,
+        "normal": 1646.3,
+        "hard": 1682.29,
+        "exhard": 2105.09,
+        "fc": 2764.15
+      }
+    }
+  },
+  "LASER CRUSTER (IGNITE REMIX)": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1536.58,
+        "normal": 1594.37,
+        "hard": 1617.05,
+        "exhard": 1921.95,
+        "fc": 2448.4
+      }
+    }
+  },
+  "LIGHTNING STRIKES": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1288.81,
+        "normal": 1391.18,
+        "hard": 1456.01,
+        "exhard": 1694.84,
+        "fc": 1982.83
+      },
+      "LEGGENDARIA": {
+        "easy": 1697.48,
+        "normal": 1728.42,
+        "hard": 1736.69,
+        "exhard": 1972.09,
+        "fc": 2504.88
+      }
+    }
+  },
+  "Level 2": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1397.05,
+        "normal": 1531.73,
+        "hard": 1594.56,
+        "exhard": 1976.58,
+        "fc": 2562.86
+      }
+    }
+  },
+  "Lords Of The Roundtable": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1636.26,
+        "normal": 1731.93,
+        "hard": 1763.48,
+        "exhard": 2166.46,
+        "fc": 2786.49
+      }
+    }
+  },
+  "Matt Silver": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1397.97,
+        "normal": 1470.3,
+        "hard": 1506.48,
+        "exhard": 1783.97,
+        "fc": 2283.16
+      }
+    }
+  },
+  "Primitive Vibes": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1099.67,
+        "normal": 1270.1,
+        "hard": 1388.73,
+        "exhard": 1695.48,
+        "fc": 2129.38
+      }
+    }
+  },
+  "Rave Patroller": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1450.88,
+        "normal": 1501.66,
+        "hard": 1519.83,
+        "exhard": 1780.21,
+        "fc": 2120.87
+      }
+    }
+  },
+  "SCREW // owo // SCREW": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1512.85,
+        "normal": 1613.1,
+        "hard": 1642.71,
+        "exhard": 2100.95,
+        "fc": 2788.88
+      }
+    }
+  },
+  "T-REX vs Velociraptor (In the Far east euphoria)": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1454.33,
+        "normal": 1540.32,
+        "hard": 1584.04,
+        "exhard": 1850.61,
+        "fc": 2350.76
+      }
+    }
+  },
+  "TECHNO Style Essentials": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1429.65,
+        "normal": 1515.84,
+        "hard": 1559.81,
+        "exhard": 1842.58,
+        "fc": 2330.6
+      }
+    }
+  },
+  "THE BRAVE MUST DIE": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1565.62,
+        "normal": 1620.82,
+        "hard": 1641.72,
+        "exhard": 1909.57,
+        "fc": 2376.65
+      }
+    }
+  },
+  "THE F∀UST": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1666.94,
+        "normal": 1689.07,
+        "hard": 1692.06,
+        "exhard": 1957.02,
+        "fc": 2508.91
+      }
+    }
+  },
+  "TRIUMPH": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1544.66,
+        "normal": 1603.15,
+        "hard": 1625.4,
+        "exhard": 1919.13,
+        "fc": 2498.72
+      }
+    }
+  },
+  "Vinculum stellarum": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1437.22,
+        "normal": 1511.86,
+        "hard": 1551.2,
+        "exhard": 1805.11,
+        "fc": 2337.55
+      }
+    }
+  },
+  "がっつり陰キャ!? 怪盗いいんちょの億劫^^;": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1628.72,
+        "normal": 1680.57,
+        "hard": 1704.14,
+        "exhard": 1969.08,
+        "fc": 2489.44
+      }
+    }
+  },
+  "ピアノ協奏曲第1番”蠍火” (BlackY Remix)": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1622.55,
+        "normal": 1653.91,
+        "hard": 1659.84,
+        "exhard": 1983.07,
+        "fc": 2653.67
+      }
+    }
+  },
+  "深淵に捧ぐレクイエム": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1469.7,
+        "normal": 1553.38,
+        "hard": 1593.67,
+        "exhard": 1866.98,
+        "fc": 2356.33
+      }
+    }
+  },
+  "華麗なる大犬円舞曲": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1599.0,
+        "normal": 1650.01,
+        "hard": 1665.67,
+        "exhard": 2024.42,
+        "fc": 2635.86
+      }
+    }
+  },
+  "Carmina": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1731.48,
+        "normal": 1785.15,
+        "hard": 1794.63,
+        "exhard": 2136.79,
+        "fc": 2930.94
+      }
+    }
+  },
+  "Carry Me Away": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1221.34,
+        "normal": 1357.82,
+        "hard": 1446.5,
+        "exhard": 1729.89,
+        "fc": 2165.06
+      }
+    }
+  },
+  "Catch Our Fire!": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1389.74,
+        "normal": 1482.07,
+        "hard": 1532.13,
+        "exhard": 1786.16,
+        "fc": 2166.31
+      }
+    }
+  },
+  "DRUNK MONKY": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1423.28,
+        "normal": 1515.68,
+        "hard": 1558.79,
+        "exhard": 1816.48,
+        "fc": 2158.11
+      }
+    }
+  },
+  "Dr. Chemical & Killing Machine": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1478.04,
+        "normal": 1524.72,
+        "hard": 1545.79,
+        "exhard": 1758.76,
+        "fc": 2013.41
+      }
+    }
+  },
+  "Drastic Dramatic": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1387.06,
+        "normal": 1463.93,
+        "hard": 1509.58,
+        "exhard": 1736.73,
+        "fc": 2056.86
+      }
+    }
+  },
+  "EVANESCENT": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1400.36,
+        "normal": 1491.74,
+        "hard": 1538.97,
+        "exhard": 1819.51,
+        "fc": 2255.6
+      }
+    }
+  },
+  "GENE": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1469.88,
+        "normal": 1521.37,
+        "hard": 1551.16,
+        "exhard": 1768.77,
+        "fc": 2088.18
+      }
+    }
+  },
+  "GO OVER WITH GLARE -ROOTAGE 26-": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1727.81,
+        "normal": 1737.67,
+        "hard": 1738.69,
+        "exhard": 2107.51,
+        "fc": 2816.46
+      }
+    }
+  },
+  "HARD BRAIN": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1510.86,
+        "normal": 1536.97,
+        "hard": 1549.29,
+        "exhard": 1771.72,
+        "fc": 2108.25
+      }
+    }
+  },
+  "KILL EACH OTHER": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1513.02,
+        "normal": 1555.93,
+        "hard": 1574.35,
+        "exhard": 1800.64,
+        "fc": 2170.7
+      }
+    }
+  },
+  "L.F.O": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1456.65,
+        "normal": 1521.6,
+        "hard": 1547.01,
+        "exhard": 1800.13,
+        "fc": 2173.43
+      }
+    }
+  },
+  "LOST TECHNOLOGIE": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1482.06,
+        "normal": 1548.91,
+        "hard": 1578.54,
+        "exhard": 1866.19,
+        "fc": 2414.54
+      }
+    }
+  },
+  "Lethal Weapon": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1365.86,
+        "normal": 1474.13,
+        "hard": 1547.06,
+        "exhard": 1822.38,
+        "fc": 2228.45
+      }
+    }
+  },
+  "Level One": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1603.73,
+        "normal": 1704.38,
+        "hard": 1796.03,
+        "exhard": 2184.5,
+        "fc": 2806.34
+      }
+    }
+  },
+  "Macho Monky": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1543.54,
+        "normal": 1614.61,
+        "hard": 1647.6,
+        "exhard": 1965.36,
+        "fc": 2509.92
+      }
+    }
+  },
+  "ONIGOROSHI": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1446.6,
+        "normal": 1566.74,
+        "hard": 1612.12,
+        "exhard": 1937.82,
+        "fc": 2456.19
+      }
+    }
+  },
+  "Painful Fate": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1546.75,
+        "normal": 1599.09,
+        "hard": 1617.21,
+        "exhard": 1872.61,
+        "fc": 2381.81
+      }
+    }
+  },
+  "Red. by Jack Trance": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1627.81,
+        "normal": 1735.13,
+        "hard": 1787.17,
+        "exhard": 2183.66,
+        "fc": 2752.66
+      }
+    }
+  },
+  "THE DAY OF JUBILATIONS": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1441.76,
+        "normal": 1542.34,
+        "hard": 1583.56,
+        "exhard": 1864.66,
+        "fc": 2365.09
+      }
+    }
+  },
+  "The Rebellion of Sequencer": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1579.79,
+        "normal": 1631.63,
+        "hard": 1649.68,
+        "exhard": 1955.95,
+        "fc": 2595.98
+      }
+    }
+  },
+  "Trill auf G": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1426.01,
+        "normal": 1539.82,
+        "hard": 1607.5,
+        "exhard": 1905.17,
+        "fc": 2407.01
+      }
+    }
+  },
+  "Unbelief": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1535.32,
+        "normal": 1616.64,
+        "hard": 1657.81,
+        "exhard": 1961.49,
+        "fc": 2541.17
+      }
+    }
+  },
+  "Visterhv": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1513.92,
+        "normal": 1563.78,
+        "hard": 1585.12,
+        "exhard": 1804.42,
+        "fc": 2164.16
+      }
+    }
+  },
+  "X-DEN": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1817.5,
+        "normal": 1924.7,
+        "hard": 2014.41,
+        "exhard": 2564.72,
+        "fc": 4359.04
+      }
+    }
+  },
+  "Xlo": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1505.05,
+        "normal": 1593.61,
+        "hard": 1639.38,
+        "exhard": 2004.24,
+        "fc": 2718.66
+      }
+    }
+  },
+  "dAuntl3ss": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1431.01,
+        "normal": 1500.55,
+        "hard": 1529.25,
+        "exhard": 1778.12,
+        "fc": 2128.51
+      }
+    }
+  },
+  "ruin of opals": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1504.17,
+        "normal": 1561.15,
+        "hard": 1584.44,
+        "exhard": 1914.09,
+        "fc": 2428.26
+      }
+    }
+  },
+  "voltississimo": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1639.94,
+        "normal": 1692.72,
+        "hard": 1707.12,
+        "exhard": 2017.41,
+        "fc": 2609.37
+      }
+    }
+  },
+  "お菓子の王国": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1550.99,
+        "normal": 1633.72,
+        "hard": 1680.1,
+        "exhard": 1982.8,
+        "fc": 2594.81
+      }
+    }
+  },
+  "抱きしめてモナムール": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1511.11,
+        "normal": 1574.19,
+        "hard": 1599.95,
+        "exhard": 1851.63,
+        "fc": 2289.8
+      }
+    }
+  },
+  "最小三倍完全数": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1399.42,
+        "normal": 1520.76,
+        "hard": 1560.69,
+        "exhard": 1910.92,
+        "fc": 2523.63
+      }
+    }
+  },
+  "金野火織の金色提言": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1592.69,
+        "normal": 1660.09,
+        "hard": 1676.07,
+        "exhard": 2014.09,
+        "fc": 2729.14
+      }
+    }
+  },
+  "255": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1529.03,
+        "normal": 1626.62,
+        "hard": 1678.97,
+        "exhard": 2010.89,
+        "fc": 2645.14
+      }
+    }
+  },
+  "AA -rebuild-": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1488.78,
+        "normal": 1540.0,
+        "hard": 1568.81,
+        "exhard": 1779.52,
+        "fc": 2097.66
+      }
+    }
+  },
+  "ANCHOR": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1513.17,
+        "normal": 1582.62,
+        "hard": 1610.64,
+        "exhard": 1867.87,
+        "fc": 2391.91
+      }
+    }
+  },
+  "Antigravity": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1516.55,
+        "normal": 1620.72,
+        "hard": 1673.43,
+        "exhard": 2042.34,
+        "fc": 2679.28
+      }
+    }
+  },
+  "Arca": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1337.34,
+        "normal": 1435.05,
+        "hard": 1484.11,
+        "exhard": 1757.22,
+        "fc": 2106.92
+      }
+    }
+  },
+  "Boomy and The Boost": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1544.32,
+        "normal": 1601.18,
+        "hard": 1622.04,
+        "exhard": 1939.98,
+        "fc": 2471.84
+      }
+    }
+  },
+  "DEADHEAT": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1534.05,
+        "normal": 1590.46,
+        "hard": 1612.73,
+        "exhard": 1894.96,
+        "fc": 2394.47
+      }
+    }
+  },
+  "DEATH†ZIGOQ ～怒りの高速爆走野郎～": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1605.51,
+        "normal": 1674.51,
+        "hard": 1717.85,
+        "exhard": 2009.84,
+        "fc": 2549.77
+      },
+      "LEGGENDARIA": {
+        "easy": 1897.93,
+        "normal": 1946.5,
+        "hard": 1955.81,
+        "exhard": 2268.01,
+        "fc": 2891.39
+      }
+    }
+  },
+  "DropZ-Line-": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1487.93,
+        "normal": 1592.11,
+        "hard": 1650.15,
+        "exhard": 1958.92,
+        "fc": 2444.01
+      }
+    }
+  },
+  "EMERALDAS": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1694.28,
+        "normal": 1769.74,
+        "hard": 1811.75,
+        "exhard": 2119.99,
+        "fc": 2734.05
+      }
+    }
+  },
+  "Illusionary Waterlily": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1511.8,
+        "normal": 1572.77,
+        "hard": 1600.22,
+        "exhard": 1875.6,
+        "fc": 2417.39
+      }
+    }
+  },
+  "Initiation": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1598.19,
+        "normal": 1664.28,
+        "hard": 1702.31,
+        "exhard": 2019.07,
+        "fc": 2680.07
+      }
+    }
+  },
+  "Life Is A Game ft.DD\"ナカタ\"Metal": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1590.52,
+        "normal": 1641.88,
+        "hard": 1655.63,
+        "exhard": 1937.83,
+        "fc": 2479.14
+      }
+    }
+  },
+  "NITROUS CANNON": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1486.8,
+        "normal": 1572.04,
+        "hard": 1612.06,
+        "exhard": 1939.03,
+        "fc": 2529.7
+      }
+    }
+  },
+  "Papilio ulysses": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1399.32,
+        "normal": 1531.51,
+        "hard": 1597.52,
+        "exhard": 1912.96,
+        "fc": 2392.87
+      }
+    }
+  },
+  "Persephone": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1382.6,
+        "normal": 1467.5,
+        "hard": 1506.05,
+        "exhard": 1784.17,
+        "fc": 2254.62
+      }
+    }
+  },
+  "Rampage": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1349.57,
+        "normal": 1423.05,
+        "hard": 1456.22,
+        "exhard": 1721.77,
+        "fc": 2196.08
+      }
+    }
+  },
+  "Raspberry Railgun": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1234.75,
+        "normal": 1357.82,
+        "hard": 1427.34,
+        "exhard": 1686.39,
+        "fc": 2039.02
+      }
+    }
+  },
+  "Slipstream": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1529.58,
+        "normal": 1584.86,
+        "hard": 1610.76,
+        "exhard": 1900.31,
+        "fc": 2504.21
+      }
+    }
+  },
+  "The Chase": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1553.21,
+        "normal": 1702.26,
+        "hard": 1751.46,
+        "exhard": 2153.51,
+        "fc": 2753.95
+      }
+    }
+  },
+  "Xperanza": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1358.13,
+        "normal": 1504.71,
+        "hard": 1593.14,
+        "exhard": 1919.74,
+        "fc": 2530.18
+      }
+    }
+  },
+  "encounter": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1267.24,
+        "normal": 1389.0,
+        "hard": 1455.95,
+        "exhard": 1725.38,
+        "fc": 2088.41
+      }
+    }
+  },
+  "シムルグの目醒め": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1611.89,
+        "normal": 1678.29,
+        "hard": 1702.36,
+        "exhard": 2022.65,
+        "fc": 2743.54
+      }
+    }
+  },
+  "東京神話": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1533.37,
+        "normal": 1626.97,
+        "hard": 1663.8,
+        "exhard": 2002.02,
+        "fc": 2680.71
+      }
+    }
+  },
+  "神謳 -RESONANCE-": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1494.88,
+        "normal": 1554.33,
+        "hard": 1582.99,
+        "exhard": 1818.59,
+        "fc": 2304.65
+      }
+    }
+  },
+  "#MAGiCVLGiRL_TRVP_B3VTZ": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1423.62,
+        "normal": 1497.24,
+        "hard": 1532.2,
+        "exhard": 1809.95,
+        "fc": 2354.1
+      }
+    }
+  },
+  "Amazing Mirage": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": 1431.01,
+        "normal": 1525.58,
+        "hard": 1572.92,
+        "exhard": 1857.44,
+        "fc": 2438.67
+      }
+    }
+  },
+  "Apocalypse": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1260.27,
+        "normal": 1373.45,
+        "hard": 1438.86,
+        "exhard": 1708.45,
+        "fc": 2081.39
+      }
+    }
+  },
+  "Caterpillar": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1326.17,
+        "normal": 1477.82,
+        "hard": 1552.55,
+        "exhard": 1921.09,
+        "fc": 2488.56
+      }
+    }
+  },
+  "DORNWALD ～Junge～": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1538.29,
+        "normal": 1613.81,
+        "hard": 1638.16,
+        "exhard": 1924.0,
+        "fc": 2512.65
+      }
+    }
+  },
+  "ECHIDNA": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1590.29,
+        "normal": 1656.94,
+        "hard": 1685.19,
+        "exhard": 1982.83,
+        "fc": 2616.9
+      }
+    }
+  },
+  "FUZIN RIZIN": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1418.25,
+        "normal": 1500.16,
+        "hard": 1540.33,
+        "exhard": 1792.98,
+        "fc": 2222.83
+      }
+    }
+  },
+  "Go Ahead!!": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1740.97,
+        "normal": 1832.52,
+        "hard": 1874.64,
+        "exhard": 2192.49,
+        "fc": 2806.22
+      }
+    }
+  },
+  "GuNGNiR": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1585.11,
+        "normal": 1667.79,
+        "hard": 1703.45,
+        "exhard": 2026.48,
+        "fc": 2709.5
+      },
+      "LEGGENDARIA": {
+        "easy": 1869.94,
+        "normal": 1956.96,
+        "hard": 1980.62,
+        "exhard": 2361.85,
+        "fc": 3225.1
+      }
+    }
+  },
+  "HADES": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1546.16,
+        "normal": 1595.51,
+        "hard": 1607.35,
+        "exhard": 1962.62,
+        "fc": 2576.3
+      }
+    }
+  },
+  "Mare Nectaris": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1915.85,
+        "normal": 1978.58,
+        "hard": 1981.83,
+        "exhard": 2534.47,
+        "fc": 4436.24
+      }
+    }
+  },
+  "OTENAMI Hurricane": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1467.63,
+        "normal": 1550.6,
+        "hard": 1582.99,
+        "exhard": 1901.02,
+        "fc": 2539.09
+      }
+    }
+  },
+  "Quakes": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1597.88,
+        "normal": 1640.63,
+        "hard": 1649.91,
+        "exhard": 1952.37,
+        "fc": 2636.59
+      }
+    }
+  },
+  "RAIN": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1435.87,
+        "normal": 1494.74,
+        "hard": 1522.87,
+        "exhard": 1756.42,
+        "fc": 2093.07
+      }
+    }
+  },
+  "Rave Cannon": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1315.68,
+        "normal": 1421.24,
+        "hard": 1485.7,
+        "exhard": 1771.26,
+        "fc": 2292.25
+      }
+    }
+  },
+  "SAY BAY": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1380.02,
+        "normal": 1483.52,
+        "hard": 1546.2,
+        "exhard": 1840.64,
+        "fc": 2294.69
+      }
+    }
+  },
+  "Sky High": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1515.72,
+        "normal": 1562.51,
+        "hard": 1581.79,
+        "exhard": 1798.67,
+        "fc": 2190.49
+      }
+    }
+  },
+  "Snakey Kung-fu": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1505.44,
+        "normal": 1564.47,
+        "hard": 1592.18,
+        "exhard": 1850.09,
+        "fc": 2387.9
+      }
+    }
+  },
+  "Steel Edge": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1136.03,
+        "normal": 1299.63,
+        "hard": 1404.35,
+        "exhard": 1706.59,
+        "fc": 2208.7
+      }
+    }
+  },
+  "Summerlights(IIDX Edition)": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1290.81,
+        "normal": 1424.04,
+        "hard": 1494.7,
+        "exhard": 1763.86,
+        "fc": 2139.5
+      }
+    }
+  },
+  "Super Rush": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1430.93,
+        "normal": 1499.59,
+        "hard": 1536.78,
+        "exhard": 1795.47,
+        "fc": 2305.28
+      }
+    }
+  },
+  "TOGAKUSHI": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1338.79,
+        "normal": 1460.17,
+        "hard": 1524.47,
+        "exhard": 1828.64,
+        "fc": 2425.74
+      }
+    }
+  },
+  "Venom": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1252.06,
+        "normal": 1406.24,
+        "hard": 1465.37,
+        "exhard": 1777.21,
+        "fc": 2261.33
+      }
+    }
+  },
+  "〆": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1296.47,
+        "normal": 1411.9,
+        "hard": 1495.81,
+        "exhard": 1785.82,
+        "fc": 2401.59
+      }
+    }
+  },
+  "イザナミノナゲキ": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1366.35,
+        "normal": 1479.24,
+        "hard": 1541.75,
+        "exhard": 1797.78,
+        "fc": 2247.19
+      }
+    }
+  },
+  "九尾狐夜行": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1326.66,
+        "normal": 1446.39,
+        "hard": 1500.85,
+        "exhard": 1810.7,
+        "fc": 2450.61
+      }
+    }
+  },
+  "刃図羅": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1342.82,
+        "normal": 1432.16,
+        "hard": 1480.26,
+        "exhard": 1738.66,
+        "fc": 2124.23
+      }
+    }
+  },
+  "津軽雪": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1518.7,
+        "normal": 1580.0,
+        "hard": 1617.75,
+        "exhard": 1871.92,
+        "fc": 2320.55
+      }
+    }
+  },
+  "火影": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1321.81,
+        "normal": 1503.92,
+        "hard": 1576.6,
+        "exhard": 1993.15,
+        "fc": 2594.82
+      }
+    }
+  },
+  "焔極OVERKILL": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1680.65,
+        "normal": 1733.29,
+        "hard": 1742.35,
+        "exhard": 2111.52,
+        "fc": 2809.18
+      }
+    }
+  },
+  "童話回廊": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1437.59,
+        "normal": 1502.64,
+        "hard": 1529.93,
+        "exhard": 1800.51,
+        "fc": 2217.14
+      }
+    }
+  },
+  "199024club -Re:BounceKiller-": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1408.84,
+        "normal": 1556.16,
+        "hard": 1621.46,
+        "exhard": 2026.35,
+        "fc": 2689.3
+      }
+    }
+  },
+  "AO-1": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1459.62,
+        "normal": 1540.71,
+        "hard": 1573.02,
+        "exhard": 1883.24,
+        "fc": 2486.72
+      }
+    }
+  },
+  "Blue Spring Express": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1636.35,
+        "normal": 1677.85,
+        "hard": 1683.1,
+        "exhard": 2011.06,
+        "fc": 2630.54
+      }
+    }
+  },
+  "CODE:1 [revision1.0.1]": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1469.46,
+        "normal": 1538.33,
+        "hard": 1572.96,
+        "exhard": 1808.28,
+        "fc": 2146.2
+      }
+    }
+  },
+  "DIAMOND CROSSING": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1490.15,
+        "normal": 1582.72,
+        "hard": 1660.34,
+        "exhard": 1937.97,
+        "fc": 2563.93
+      }
+    }
+  },
+  "Devil's Gear": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1591.73,
+        "normal": 1628.32,
+        "hard": 1636.62,
+        "exhard": 1914.0,
+        "fc": 2407.98
+      }
+    }
+  },
+  "Dynamite": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1531.76,
+        "normal": 1608.2,
+        "hard": 1662.86,
+        "exhard": 2006.0,
+        "fc": 2604.55
+      }
+    }
+  },
+  "Godspeed": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1416.59,
+        "normal": 1529.98,
+        "hard": 1595.05,
+        "exhard": 1889.16,
+        "fc": 2474.91
+      }
+    }
+  },
+  "Grand Chariot": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1492.58,
+        "normal": 1578.83,
+        "hard": 1611.5,
+        "exhard": 1888.74,
+        "fc": 2351.1
+      }
+    }
+  },
+  "Highcharge Divolt": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1287.96,
+        "normal": 1418.53,
+        "hard": 1480.92,
+        "exhard": 1766.9,
+        "fc": 2230.24
+      }
+    }
+  },
+  "Konzert V": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1404.31,
+        "normal": 1521.49,
+        "hard": 1586.47,
+        "exhard": 1883.41,
+        "fc": 2345.67
+      }
+    }
+  },
+  "M4K3 1T B0UNC3": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1401.98,
+        "normal": 1477.2,
+        "hard": 1516.9,
+        "exhard": 1786.14,
+        "fc": 2267.22
+      }
+    }
+  },
+  "NINJA IS DEAD IIDX ver.": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1216.34,
+        "normal": 1379.56,
+        "hard": 1484.08,
+        "exhard": 1769.4,
+        "fc": 2146.69
+      }
+    }
+  },
+  "NZM": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1586.33,
+        "normal": 1653.28,
+        "hard": 1678.47,
+        "exhard": 1982.35,
+        "fc": 2610.51
+      }
+    }
+  },
+  "Nightmare before oversleep": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1422.38,
+        "normal": 1495.12,
+        "hard": 1531.36,
+        "exhard": 1760.68,
+        "fc": 2101.49
+      }
+    }
+  },
+  "POSSESSION": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1348.66,
+        "normal": 1453.64,
+        "hard": 1568.97,
+        "exhard": 1837.0,
+        "fc": 2278.01
+      }
+    }
+  },
+  "STARLIGHT DANCEHALL": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": 1502.81,
+        "normal": 1569.99,
+        "hard": 1592.47,
+        "exhard": 1878.45,
+        "fc": 2391.05
+      }
+    }
+  },
+  "StrayedCatz": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1501.71,
+        "normal": 1576.72,
+        "hard": 1602.44,
+        "exhard": 1863.5,
+        "fc": 2304.65
+      }
+    }
+  },
+  "Triple Counter": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1537.76,
+        "normal": 1602.0,
+        "hard": 1634.61,
+        "exhard": 1911.87,
+        "fc": 2443.97
+      }
+    }
+  },
+  "Welcome": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": 1493.1,
+        "normal": 1566.38,
+        "hard": 1596.54,
+        "exhard": 1872.78,
+        "fc": 2395.45
+      }
+    }
+  },
+  "X": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1493.67,
+        "normal": 1569.8,
+        "hard": 1619.47,
+        "exhard": 1836.6,
+        "fc": 2233.59
+      }
+    }
+  },
+  "ZEPHYRANTHES": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": 1590.17,
+        "normal": 1642.3,
+        "hard": 1654.93,
+        "exhard": 1920.91,
+        "fc": 2416.13
+      }
+    }
+  },
+  "refrain": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1487.87,
+        "normal": 1536.58,
+        "hard": 1559.82,
+        "exhard": 1784.24,
+        "fc": 2173.97
+      }
+    }
+  },
+  "めいさいアイドル☆あいむちゃん♪": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1401.31,
+        "normal": 1480.89,
+        "hard": 1521.26,
+        "exhard": 1786.57,
+        "fc": 2275.79
+      }
+    }
+  },
+  "灼熱 Pt.2 Long Train Running": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1835.47,
+        "normal": 1941.28,
+        "hard": 1969.65,
+        "exhard": 2382.35,
+        "fc": 2888.49
+      }
+    }
+  },
+  "真 地獄超特急 -HELL or HELL-": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1579.96,
+        "normal": 1664.04,
+        "hard": 1694.42,
+        "exhard": 2108.01,
+        "fc": 2799.72
+      }
+    }
+  },
+  "紫陽花 -AZISAI-": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1216.71,
+        "normal": 1368.72,
+        "hard": 1464.73,
+        "exhard": 1756.16,
+        "fc": 2255.94
+      },
+      "LEGGENDARIA": {
+        "easy": 1583.11,
+        "normal": 1695.97,
+        "hard": 1764.12,
+        "exhard": 2264.28,
+        "fc": null
+      }
+    }
+  },
+  "駅猫のワルツ": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1676.02,
+        "normal": 1743.94,
+        "hard": 1757.46,
+        "exhard": 2202.67,
+        "fc": 3127.0
+      }
+    }
+  },
+  "BLUE MIRAGE": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1477.56,
+        "normal": 1589.8,
+        "hard": 1667.35,
+        "exhard": 1994.21,
+        "fc": 2652.99
+      }
+    }
+  },
+  "Beat Radiance": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": 1391.51,
+        "normal": 1462.54,
+        "hard": 1508.5,
+        "exhard": 1744.89,
+        "fc": 2110.24
+      }
+    }
+  },
+  "Broken Sword": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1511.9,
+        "normal": 1544.72,
+        "hard": 1557.95,
+        "exhard": 1753.63,
+        "fc": 2056.22
+      }
+    }
+  },
+  "CHRONO DIVER -NORNIR-": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": 1645.72,
+        "normal": 1688.56,
+        "hard": 1701.57,
+        "exhard": 1980.11,
+        "fc": 2694.2
+      }
+    }
+  },
+  "Chrono Diver -PENDULUMs-": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1724.64,
+        "normal": 1780.63,
+        "hard": 1800.12,
+        "exhard": 2060.45,
+        "fc": 2645.92
+      }
+    }
+  },
+  "Cosmic Cat": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": 1469.64,
+        "normal": 1544.37,
+        "hard": 1573.46,
+        "exhard": 1833.54,
+        "fc": 2325.65
+      }
+    }
+  },
+  "Despair of ELFERIA": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1571.2,
+        "normal": 1617.78,
+        "hard": 1633.83,
+        "exhard": 1909.6,
+        "fc": 2541.08
+      }
+    }
+  },
+  "EBONY & IVORY": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1448.21,
+        "normal": 1527.8,
+        "hard": 1580.68,
+        "exhard": 1805.11,
+        "fc": 2151.49
+      },
+      "LEGGENDARIA": {
+        "easy": 1670.3,
+        "normal": 1738.6,
+        "hard": 1767.88,
+        "exhard": 2103.34,
+        "fc": 2831.02
+      }
+    }
+  },
+  "FANTASTIC THREE": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1364.23,
+        "normal": 1494.46,
+        "hard": 1567.0,
+        "exhard": 1920.74,
+        "fc": 2543.01
+      }
+    }
+  },
+  "Flashes": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1462.28,
+        "normal": 1552.98,
+        "hard": 1609.29,
+        "exhard": 1889.95,
+        "fc": 2423.97
+      }
+    }
+  },
+  "Gravigazer": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1408.78,
+        "normal": 1490.72,
+        "hard": 1528.99,
+        "exhard": 1797.64,
+        "fc": 2357.13
+      }
+    }
+  },
+  "IMPLANTATION": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1457.09,
+        "normal": 1561.08,
+        "hard": 1596.86,
+        "exhard": 1930.22,
+        "fc": 2430.88
+      }
+    }
+  },
+  "Invitation from Mr.C": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1435.03,
+        "normal": 1548.43,
+        "hard": 1600.54,
+        "exhard": 1903.56,
+        "fc": 2393.67
+      }
+    }
+  },
+  "Monopole.": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1489.21,
+        "normal": 1577.13,
+        "hard": 1613.78,
+        "exhard": 1949.13,
+        "fc": 2633.59
+      }
+    }
+  },
+  "NEO GENERATOR SEVEN": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1409.84,
+        "normal": 1519.56,
+        "hard": 1586.22,
+        "exhard": 1863.22,
+        "fc": 2328.38
+      }
+    }
+  },
+  "Rave*it!! Rave*it!!": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1434.24,
+        "normal": 1546.21,
+        "hard": 1678.37,
+        "exhard": 1949.53,
+        "fc": 2445.19
+      }
+    }
+  },
+  "Reflux": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1562.48,
+        "normal": 1636.91,
+        "hard": 1665.85,
+        "exhard": 2054.81,
+        "fc": 2901.75
+      }
+    }
+  },
+  "Say YEEEAHH": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1375.22,
+        "normal": 1475.07,
+        "hard": 1538.23,
+        "exhard": 1802.94,
+        "fc": 2208.51
+      }
+    }
+  },
+  "Shooting Fireball": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1558.26,
+        "normal": 1580.82,
+        "hard": 1588.33,
+        "exhard": 1801.8,
+        "fc": 2191.82
+      }
+    }
+  },
+  "SpaceLand☆TOYBOX": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1359.02,
+        "normal": 1448.2,
+        "hard": 1493.23,
+        "exhard": 1745.92,
+        "fc": 2199.95
+      }
+    }
+  },
+  "Symmetry": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1251.28,
+        "normal": 1371.33,
+        "hard": 1450.5,
+        "exhard": 1678.71,
+        "fc": 1979.81
+      }
+    }
+  },
+  "TIEFSEE": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1369.27,
+        "normal": 1446.35,
+        "hard": 1490.43,
+        "exhard": 1693.0,
+        "fc": 1944.61
+      }
+    }
+  },
+  "TOXIC VIBRATION": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1498.22,
+        "normal": 1567.35,
+        "hard": 1600.06,
+        "exhard": 1864.41,
+        "fc": 2349.19
+      }
+    }
+  },
+  "The Least 100sec": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1368.87,
+        "normal": 1474.42,
+        "hard": 1528.91,
+        "exhard": 1818.43,
+        "fc": 2297.72
+      }
+    }
+  },
+  "We're so Happy (P*Light Remix) IIDX ver.": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1416.75,
+        "normal": 1516.06,
+        "hard": 1571.43,
+        "exhard": 1845.15,
+        "fc": 2391.51
+      }
+    }
+  },
+  "ZZ": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1408.9,
+        "normal": 1473.65,
+        "hard": 1501.5,
+        "exhard": 1712.64,
+        "fc": 1997.35
+      }
+    }
+  },
+  "cinder": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1439.89,
+        "normal": 1536.89,
+        "hard": 1583.69,
+        "exhard": 1840.97,
+        "fc": 2324.57
+      }
+    }
+  },
+  "entelecheia": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1463.64,
+        "normal": 1521.85,
+        "hard": 1548.78,
+        "exhard": 1752.82,
+        "fc": 2092.15
+      }
+    }
+  },
+  "fallen leaves -IIDX edition-": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1529.44,
+        "normal": 1584.11,
+        "hard": 1610.72,
+        "exhard": 1853.52,
+        "fc": 2310.91
+      }
+    }
+  },
+  "それは花火のような恋": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1400.02,
+        "normal": 1486.56,
+        "hard": 1533.54,
+        "exhard": 1781.13,
+        "fc": 2178.44
+      }
+    }
+  },
+  "リリーゼと炎龍レーヴァテイン": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1437.1,
+        "normal": 1522.56,
+        "hard": 1562.43,
+        "exhard": 1816.74,
+        "fc": 2264.2
+      }
+    }
+  },
+  "共鳴遊戯の華": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1637.33,
+        "normal": 1691.37,
+        "hard": 1713.56,
+        "exhard": 1986.7,
+        "fc": 2614.62
+      }
+    }
+  },
+  "千年ノ理": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1245.5,
+        "normal": 1339.72,
+        "hard": 1386.2,
+        "exhard": 1604.19,
+        "fc": 1857.71
+      },
+      "LEGGENDARIA": {
+        "easy": 1673.92,
+        "normal": 1699.52,
+        "hard": 1705.79,
+        "exhard": 1953.94,
+        "fc": 2446.26
+      }
+    }
+  },
+  "夏色DIARY - L.E.D.-G STYLE MIX -": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1411.28,
+        "normal": 1506.93,
+        "hard": 1552.74,
+        "exhard": 1819.4,
+        "fc": 2297.14
+      }
+    }
+  },
+  "少年は空を辿る": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1483.73,
+        "normal": 1561.42,
+        "hard": 1602.03,
+        "exhard": 1864.67,
+        "fc": 2411.05
+      }
+    }
+  },
+  "紅牡丹": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1236.6,
+        "normal": 1363.08,
+        "hard": 1445.16,
+        "exhard": 1677.51,
+        "fc": 1981.07
+      }
+    }
+  },
+  "表裏一体！？怪盗いいんちょの悩み": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1321.92,
+        "normal": 1421.74,
+        "hard": 1488.32,
+        "exhard": 1734.21,
+        "fc": 2081.13
+      },
+      "LEGGENDARIA": {
+        "easy": 1701.12,
+        "normal": 1758.35,
+        "hard": 1776.49,
+        "exhard": 2126.84,
+        "fc": 2838.36
+      }
+    }
+  },
+  "超青少年ノ為ノ超多幸ナ超古典的超舞曲": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": 1634.84,
+        "normal": 1676.21,
+        "hard": 1692.29,
+        "exhard": 1993.93,
+        "fc": 2779.46
+      }
+    }
+  },
+  "Adularia": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1392.25,
+        "normal": 1468.96,
+        "hard": 1499.99,
+        "exhard": 1748.55,
+        "fc": 2173.01
+      }
+    }
+  },
+  "Ancient Scapes": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1388.45,
+        "normal": 1470.41,
+        "hard": 1504.42,
+        "exhard": 1761.06,
+        "fc": 2207.63
+      },
+      "LEGGENDARIA": {
+        "easy": 1625.7,
+        "normal": 1674.48,
+        "hard": 1687.14,
+        "exhard": 1963.88,
+        "fc": 2555.72
+      }
+    }
+  },
+  "BLUE DRAGON(雷龍RemixIIDX)": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1492.89,
+        "normal": 1564.66,
+        "hard": 1610.55,
+        "exhard": 1933.8,
+        "fc": 2501.97
+      }
+    }
+  },
+  "Close the World feat.a☆ru": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1416.79,
+        "normal": 1502.26,
+        "hard": 1554.22,
+        "exhard": 1791.25,
+        "fc": 2174.25
+      },
+      "LEGGENDARIA": {
+        "easy": 1570.58,
+        "normal": 1636.7,
+        "hard": 1665.13,
+        "exhard": 1928.69,
+        "fc": 2417.77
+      }
+    }
+  },
+  "DARK LEGACY": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1406.83,
+        "normal": 1499.26,
+        "hard": 1557.13,
+        "exhard": 1814.97,
+        "fc": 2277.1
+      }
+    }
+  },
+  "Feel The Beat": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1366.61,
+        "normal": 1457.62,
+        "hard": 1510.16,
+        "exhard": 1754.38,
+        "fc": 2181.2
+      },
+      "LEGGENDARIA": {
+        "easy": 1565.26,
+        "normal": 1670.92,
+        "hard": 1790.01,
+        "exhard": 2021.6,
+        "fc": 2501.08
+      }
+    }
+  },
+  "INSOMNIA": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1507.94,
+        "normal": 1590.6,
+        "hard": 1627.5,
+        "exhard": 1945.77,
+        "fc": 2519.55
+      }
+    }
+  },
+  "IX": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1706.67,
+        "normal": 1751.25,
+        "hard": 1758.39,
+        "exhard": 2039.31,
+        "fc": 2677.26
+      }
+    }
+  },
+  "Idola": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1383.87,
+        "normal": 1468.98,
+        "hard": 1527.8,
+        "exhard": 1767.65,
+        "fc": 2160.13
+      }
+    }
+  },
+  "KAISER PHOENIX": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1576.79,
+        "normal": 1649.12,
+        "hard": 1679.41,
+        "exhard": 1957.97,
+        "fc": 2541.23
+      },
+      "LEGGENDARIA": {
+        "easy": 1754.02,
+        "normal": 1806.97,
+        "hard": 1820.19,
+        "exhard": 2070.85,
+        "fc": 2609.66
+      }
+    }
+  },
+  "Last Dance": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1457.67,
+        "normal": 1520.66,
+        "hard": 1560.9,
+        "exhard": 1822.15,
+        "fc": 2408.58
+      }
+    }
+  },
+  "PUNISHER": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1379.91,
+        "normal": 1472.27,
+        "hard": 1526.76,
+        "exhard": 1771.34,
+        "fc": 2130.89
+      }
+    }
+  },
+  "Sigmund": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1677.02,
+        "normal": 1715.72,
+        "hard": 1720.44,
+        "exhard": 2052.45,
+        "fc": 2928.09
+      },
+      "LEGGENDARIA": {
+        "easy": 1790.26,
+        "normal": 1829.56,
+        "hard": 1832.61,
+        "exhard": 2223.71,
+        "fc": 3089.13
+      }
+    }
+  },
+  "VOX UP": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1523.41,
+        "normal": 1641.66,
+        "hard": 1702.74,
+        "exhard": 2067.39,
+        "fc": 2786.54
+      }
+    }
+  },
+  "Verflucht": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1551.67,
+        "normal": 1613.67,
+        "hard": 1673.45,
+        "exhard": 1894.57,
+        "fc": 2221.57
+      },
+      "LEGGENDARIA": {
+        "easy": 1790.49,
+        "normal": 1855.84,
+        "hard": 1906.48,
+        "exhard": 2157.17,
+        "fc": 2688.98
+      }
+    }
+  },
+  "invoker": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1252.59,
+        "normal": 1379.02,
+        "hard": 1455.6,
+        "exhard": 1728.65,
+        "fc": 2114.65
+      },
+      "LEGGENDARIA": {
+        "easy": 1612.33,
+        "normal": 1658.87,
+        "hard": 1667.81,
+        "exhard": 2006.82,
+        "fc": 2695.18
+      }
+    }
+  },
+  "ra'am": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1500.01,
+        "normal": 1587.32,
+        "hard": 1629.98,
+        "exhard": 1959.68,
+        "fc": 2538.53
+      }
+    }
+  },
+  "廿": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": 1480.33,
+        "normal": 1571.66,
+        "hard": 1621.93,
+        "exhard": 1979.88,
+        "fc": 2493.93
+      }
+    }
+  },
+  "旋律のドグマ～Miserables～": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1409.28,
+        "normal": 1488.74,
+        "hard": 1535.42,
+        "exhard": 1771.66,
+        "fc": 2146.76
+      }
+    }
+  },
+  "海神": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1385.12,
+        "normal": 1477.93,
+        "hard": 1532.13,
+        "exhard": 1796.3,
+        "fc": 2316.99
+      },
+      "LEGGENDARIA": {
+        "easy": 1567.78,
+        "normal": 1607.5,
+        "hard": 1619.93,
+        "exhard": 1896.16,
+        "fc": 2560.53
+      }
+    }
+  },
+  "煉獄のエルフェリア": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1639.81,
+        "normal": 1703.43,
+        "hard": 1740.1,
+        "exhard": 1993.77,
+        "fc": 2578.82
+      }
+    }
+  },
+  "疾風迅雷": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1438.81,
+        "normal": 1531.37,
+        "hard": 1565.31,
+        "exhard": 1854.87,
+        "fc": 2440.38
+      },
+      "LEGGENDARIA": {
+        "easy": 1840.11,
+        "normal": 1912.78,
+        "hard": 1919.88,
+        "exhard": 2346.45,
+        "fc": 3132.62
+      }
+    }
+  },
+  "轟け！恋のビーンボール！！": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1449.94,
+        "normal": 1541.14,
+        "hard": 1600.4,
+        "exhard": 1895.11,
+        "fc": 2431.49
+      }
+    }
+  },
+  "Confiserie": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1693.66,
+        "normal": 1749.04,
+        "hard": 1757.4,
+        "exhard": 1999.58,
+        "fc": 2475.99
+      }
+    }
+  },
+  "DAY DREAM": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1485.3,
+        "normal": 1596.48,
+        "hard": 1698.46,
+        "exhard": 2026.5,
+        "fc": 2559.43
+      }
+    }
+  },
+  "Devilz Staircase": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1477.35,
+        "normal": 1561.69,
+        "hard": 1611.33,
+        "exhard": 1912.15,
+        "fc": 2424.82
+      }
+    }
+  },
+  "Elemental Creation": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1725.33,
+        "normal": 1775.87,
+        "hard": 1785.21,
+        "exhard": 2126.91,
+        "fc": 2824.17
+      }
+    }
+  },
+  "GAIA": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1379.4,
+        "normal": 1466.02,
+        "hard": 1516.69,
+        "exhard": 1737.5,
+        "fc": 2070.45
+      }
+    }
+  },
+  "Hollywood Galaxy": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1518.04,
+        "normal": 1587.43,
+        "hard": 1618.45,
+        "exhard": 1879.43,
+        "fc": 2317.08
+      }
+    }
+  },
+  "JOMANDA": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1538.03,
+        "normal": 1624.32,
+        "hard": 1704.77,
+        "exhard": 2004.09,
+        "fc": 2471.06
+      }
+    }
+  },
+  "Liberation": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1375.56,
+        "normal": 1470.09,
+        "hard": 1525.71,
+        "exhard": 1866.57,
+        "fc": 2645.98
+      }
+    }
+  },
+  "Little Star": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1303.75,
+        "normal": 1402.31,
+        "hard": 1460.79,
+        "exhard": 1713.06,
+        "fc": 2093.99
+      }
+    }
+  },
+  "Plan 8": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1781.72,
+        "normal": 1816.96,
+        "hard": 1821.18,
+        "exhard": 2257.39,
+        "fc": 2937.15
+      }
+    }
+  },
+  "Proof of the existence": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1469.73,
+        "normal": 1534.7,
+        "hard": 1567.72,
+        "exhard": 1812.83,
+        "fc": 2328.6
+      }
+    }
+  },
+  "STULTI": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1561.84,
+        "normal": 1618.5,
+        "hard": 1641.01,
+        "exhard": 1910.51,
+        "fc": 2364.08
+      }
+    }
+  },
+  "SYNC-ANTHEM": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1535.91,
+        "normal": 1567.31,
+        "hard": 1577.49,
+        "exhard": 1796.9,
+        "fc": 2151.1
+      }
+    }
+  },
+  "Sol Cosine Job 2": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1450.68,
+        "normal": 1537.93,
+        "hard": 1567.41,
+        "exhard": 1849.02,
+        "fc": 2342.52
+      }
+    }
+  },
+  "Thor's Hammer": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1622.69,
+        "normal": 1720.33,
+        "hard": 1822.22,
+        "exhard": 2253.73,
+        "fc": 2902.83
+      }
+    }
+  },
+  "Timepiece phase II": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1502.44,
+        "normal": 1572.97,
+        "hard": 1618.11,
+        "exhard": 1878.73,
+        "fc": 2350.9
+      }
+    }
+  },
+  "Timepiece phase II (CN Ver.)": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1669.54,
+        "normal": 1739.76,
+        "hard": 1773.25,
+        "exhard": 2105.79,
+        "fc": 2783.97
+      }
+    }
+  },
+  "True Blue": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1414.08,
+        "normal": 1469.45,
+        "hard": 1498.84,
+        "exhard": 1703.94,
+        "fc": 1976.8
+      }
+    }
+  },
+  "Valanga": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1432.53,
+        "normal": 1515.71,
+        "hard": 1564.98,
+        "exhard": 1821.24,
+        "fc": 2304.13
+      }
+    }
+  },
+  "Zirkfied": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1626.91,
+        "normal": 1659.31,
+        "hard": 1664.66,
+        "exhard": 2012.58,
+        "fc": 2900.42
+      }
+    }
+  },
+  "neu": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1527.08,
+        "normal": 1574.28,
+        "hard": 1590.26,
+        "exhard": 1850.92,
+        "fc": 2359.33
+      }
+    }
+  },
+  "ΕΛΠΙΣ": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1281.03,
+        "normal": 1369.91,
+        "hard": 1423.98,
+        "exhard": 1645.64,
+        "fc": 1958.94
+      },
+      "LEGGENDARIA": {
+        "easy": 1501.74,
+        "normal": 1558.9,
+        "hard": 1583.88,
+        "exhard": 1826.14,
+        "fc": 2247.92
+      }
+    }
+  },
+  "†渚の小悪魔ラヴリィ～レイディオ†(IIDX EDIT)": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1509.76,
+        "normal": 1584.6,
+        "hard": 1624.58,
+        "exhard": 1899.96,
+        "fc": 2446.22
+      }
+    }
+  },
+  "たまゆら": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1495.32,
+        "normal": 1551.92,
+        "hard": 1576.26,
+        "exhard": 1810.74,
+        "fc": 2160.13
+      }
+    }
+  },
+  "アストライアの双皿": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1488.87,
+        "normal": 1567.46,
+        "hard": 1591.8,
+        "exhard": 1914.38,
+        "fc": 2535.88
+      }
+    }
+  },
+  "キャトられ恋はモ～モク": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1512.83,
+        "normal": 1593.3,
+        "hard": 1636.12,
+        "exhard": 1937.3,
+        "fc": 2578.15
+      }
+    }
+  },
+  "シュレーディンガーの猫": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1422.53,
+        "normal": 1496.8,
+        "hard": 1543.72,
+        "exhard": 1774.53,
+        "fc": 2146.62
+      }
+    }
+  },
+  "トリカゴノ鳳凰": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1430.07,
+        "normal": 1504.83,
+        "hard": 1548.72,
+        "exhard": 1791.65,
+        "fc": 2235.83
+      }
+    }
+  },
+  "仮想空間の旅人たち": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": 1582.15,
+        "normal": 1594.32,
+        "hard": 1598.75,
+        "exhard": 1813.82,
+        "fc": 2132.82
+      }
+    }
+  },
+  "即席！脳直★ミュージックシステム": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1366.18,
+        "normal": 1463.36,
+        "hard": 1518.25,
+        "exhard": 1780.77,
+        "fc": 2205.5
+      }
+    }
+  },
+  "狂イ咲ケ焔ノ華": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1367.58,
+        "normal": 1474.73,
+        "hard": 1528.64,
+        "exhard": 1790.11,
+        "fc": 2219.28
+      }
+    }
+  },
+  "音楽": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1645.22,
+        "normal": 1704.87,
+        "hard": 1732.27,
+        "exhard": 2069.1,
+        "fc": 2692.29
+      }
+    }
+  },
+  "龍と少女とデコヒーレンス": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": 1503.93,
+        "normal": 1552.54,
+        "hard": 1574.63,
+        "exhard": 1802.93,
+        "fc": 2143.09
+      }
+    }
+  },
+  "BLACK.by X-Cross Fade": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1552.89,
+        "normal": 1643.47,
+        "hard": 1705.85,
+        "exhard": 2035.8,
+        "fc": 2502.77
+      }
+    }
+  },
+  "DIAVOLO": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1747.68,
+        "normal": 1800.11,
+        "hard": 1811.56,
+        "exhard": 2257.91,
+        "fc": 2907.99
+      }
+    }
+  },
+  "F": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1319.54,
+        "normal": 1398.25,
+        "hard": 1454.02,
+        "exhard": 1654.63,
+        "fc": 1903.99
+      }
+    }
+  },
+  "HAERETICUS": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1572.9,
+        "normal": 1616.82,
+        "hard": 1633.36,
+        "exhard": 1895.42,
+        "fc": 2443.21
+      }
+    }
+  },
+  "NNRT": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1372.2,
+        "normal": 1465.03,
+        "hard": 1512.77,
+        "exhard": 1768.26,
+        "fc": 2219.23
+      }
+    }
+  },
+  "QUANTUM TELEPORTATION": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": 1527.9,
+        "normal": 1581.32,
+        "hard": 1605.26,
+        "exhard": 1840.9,
+        "fc": 2193.11
+      }
+    }
+  },
+  "Snake Stick": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1409.44,
+        "normal": 1567.24,
+        "hard": 1653.77,
+        "exhard": 2056.11,
+        "fc": 2605.13
+      }
+    }
+  },
+  "TITANS RETURN": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": 1664.21,
+        "normal": 1742.19,
+        "hard": 1777.47,
+        "exhard": 2140.94,
+        "fc": 2696.97
+      }
+    }
+  },
+  "The Limbo": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1503.24,
+        "normal": 1559.9,
+        "hard": 1580.13,
+        "exhard": 1835.21,
+        "fc": 2306.83
+      },
+      "LEGGENDARIA": {
+        "easy": 1884.87,
+        "normal": 1920.33,
+        "hard": 1924.88,
+        "exhard": 2262.86,
+        "fc": 3039.4
+      }
+    }
+  },
+  "The Sampling Paradise": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1301.37,
+        "normal": 1394.44,
+        "hard": 1457.47,
+        "exhard": 1725.57,
+        "fc": 2271.88
+      }
+    }
+  },
+  "Thunderbolt": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1368.64,
+        "normal": 1450.15,
+        "hard": 1505.76,
+        "exhard": 1739.43,
+        "fc": 2094.78
+      }
+    }
+  },
+  "Todestrieb": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1287.48,
+        "normal": 1380.61,
+        "hard": 1464.1,
+        "exhard": 1685.37,
+        "fc": 1981.79
+      }
+    }
+  },
+  "WONDER WALKER": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1428.2,
+        "normal": 1490.44,
+        "hard": 1522.89,
+        "exhard": 1741.53,
+        "fc": 2078.02
+      }
+    }
+  },
+  "YAKSHA": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1544.92,
+        "normal": 1597.74,
+        "hard": 1618.52,
+        "exhard": 1861.1,
+        "fc": 2338.31
+      }
+    }
+  },
+  "fffff": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1382.8,
+        "normal": 1479.48,
+        "hard": 1553.59,
+        "exhard": 1866.55,
+        "fc": 2399.43
+      }
+    }
+  },
+  "quaver♪": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1533.05,
+        "normal": 1571.37,
+        "hard": 1583.25,
+        "exhard": 1827.33,
+        "fc": 2274.29
+      }
+    }
+  },
+  "天空の夜明け": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1572.97,
+        "normal": 1621.86,
+        "hard": 1649.79,
+        "exhard": 1908.92,
+        "fc": 2451.02
+      }
+    }
+  },
+  "子供の落書き帳": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1454.78,
+        "normal": 1552.96,
+        "hard": 1610.03,
+        "exhard": 1869.95,
+        "fc": 2354.47
+      }
+    }
+  },
+  "恋する☆宇宙戦争っ！！": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1345.46,
+        "normal": 1438.29,
+        "hard": 1496.51,
+        "exhard": 1758.38,
+        "fc": 2259.51
+      },
+      "LEGGENDARIA": {
+        "easy": 1603.02,
+        "normal": 1672.58,
+        "hard": 1702.54,
+        "exhard": 1967.12,
+        "fc": 2507.79
+      }
+    }
+  },
+  "聖人の塔": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1396.24,
+        "normal": 1524.46,
+        "hard": 1608.81,
+        "exhard": 1900.01,
+        "fc": 2425.27
+      },
+      "LEGGENDARIA": {
+        "easy": null,
+        "normal": null,
+        "hard": null,
+        "exhard": null,
+        "fc": null
+      }
+    }
+  },
+  "ALBIDA": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1372.44,
+        "normal": 1461.88,
+        "hard": 1504.95,
+        "exhard": 1750.21,
+        "fc": 2124.36
+      }
+    }
+  },
+  "Broken": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1369.36,
+        "normal": 1438.28,
+        "hard": 1485.06,
+        "exhard": 1678.87,
+        "fc": 1919.61
+      }
+    }
+  },
+  "Dances with Snow Fairies": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1498.41,
+        "normal": 1557.52,
+        "hard": 1586.27,
+        "exhard": 1873.02,
+        "fc": 2496.95
+      },
+      "LEGGENDARIA": {
+        "easy": 1713.48,
+        "normal": 1778.11,
+        "hard": 1797.99,
+        "exhard": 2173.14,
+        "fc": 2988.37
+      }
+    }
+  },
+  "New Castle Legions": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1527.83,
+        "normal": 1591.25,
+        "hard": 1616.27,
+        "exhard": 1938.06,
+        "fc": 2451.33
+      }
+    }
+  },
+  "PARADISE LOST": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1615.08,
+        "normal": 1668.11,
+        "hard": 1681.42,
+        "exhard": 1977.1,
+        "fc": 2539.29
+      }
+    }
+  },
+  "SPECIAL SUMMER CAMPAIGN!": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1118.84,
+        "normal": 1274.66,
+        "hard": 1385.11,
+        "exhard": 1653.36,
+        "fc": 1990.94
+      }
+    }
+  },
+  "Session 9 -Chronicles-": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1471.4,
+        "normal": 1553.18,
+        "hard": 1603.89,
+        "exhard": 1910.06,
+        "fc": 2377.67
+      }
+    }
+  },
+  "Watch Out Pt.2": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1378.6,
+        "normal": 1510.17,
+        "hard": 1599.45,
+        "exhard": 1948.61,
+        "fc": 2483.7
+      }
+    }
+  },
+  "perditus†paradisus": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1725.26,
+        "normal": 1762.61,
+        "hard": 1767.53,
+        "exhard": 2081.91,
+        "fc": 3047.17
+      }
+    }
+  },
+  "reunion": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1463.13,
+        "normal": 1559.82,
+        "hard": 1646.94,
+        "exhard": 2107.56,
+        "fc": 3074.72
+      }
+    }
+  },
+  "sakura storm": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1164.45,
+        "normal": 1314.81,
+        "hard": 1407.25,
+        "exhard": 1687.97,
+        "fc": 2072.4
+      }
+    }
+  },
+  "灼熱Beach Side Bunny": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1727.7,
+        "normal": 1847.84,
+        "hard": 1925.45,
+        "exhard": 2362.51,
+        "fc": 2919.3
+      }
+    }
+  },
+  "黒髪乱れし修羅となりて": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1297.96,
+        "normal": 1401.15,
+        "hard": 1459.45,
+        "exhard": 1716.17,
+        "fc": 2071.33
+      }
+    }
+  },
+  "AIR RAID FROM THA UNDAGROUND": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": 1619.34,
+        "normal": 1655.68,
+        "hard": 1663.37,
+        "exhard": 1931.75,
+        "fc": 2332.64
+      }
+    }
+  },
+  "Almagest": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1584.83,
+        "normal": 1655.85,
+        "hard": 1706.84,
+        "exhard": 2020.63,
+        "fc": 2764.95
+      }
+    }
+  },
+  "Bad Maniacs": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1542.99,
+        "normal": 1599.42,
+        "hard": 1633.13,
+        "exhard": 1867.78,
+        "fc": 2312.48
+      }
+    }
+  },
+  "DOMINION": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1366.43,
+        "normal": 1497.85,
+        "hard": 1572.86,
+        "exhard": 1867.6,
+        "fc": 2298.63
+      }
+    }
+  },
+  "EXUSIA": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1565.26,
+        "normal": 1594.7,
+        "hard": 1602.32,
+        "exhard": 1848.9,
+        "fc": 2273.87
+      }
+    }
+  },
+  "Evans": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1426.37,
+        "normal": 1508.41,
+        "hard": 1544.96,
+        "exhard": 1820.08,
+        "fc": 2244.64
+      }
+    }
+  },
+  "G59": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1558.97,
+        "normal": 1602.88,
+        "hard": 1615.16,
+        "exhard": 1848.8,
+        "fc": 2344.17
+      }
+    }
+  },
+  "GOLDEN CROSS": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1429.17,
+        "normal": 1488.48,
+        "hard": 1531.15,
+        "exhard": 1727.11,
+        "fc": 2001.65
+      }
+    }
+  },
+  "Red. by Full Metal Jacket": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1381.01,
+        "normal": 1509.93,
+        "hard": 1618.7,
+        "exhard": 1937.94,
+        "fc": 2401.51
+      }
+    }
+  },
+  "SOLID STATE SQUAD": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1352.26,
+        "normal": 1448.7,
+        "hard": 1510.59,
+        "exhard": 1771.21,
+        "fc": 2233.23
+      },
+      "LEGGENDARIA": {
+        "easy": 1570.01,
+        "normal": 1621.95,
+        "hard": 1642.22,
+        "exhard": 1907.34,
+        "fc": 2417.74
+      }
+    }
+  },
+  "eRAseRmOToRpHAntOM": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1402.19,
+        "normal": 1513.99,
+        "hard": 1570.89,
+        "exhard": 1909.14,
+        "fc": 2518.99
+      }
+    }
+  },
+  "mosaic": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1304.8,
+        "normal": 1396.53,
+        "hard": 1463.28,
+        "exhard": 1685.39,
+        "fc": 1968.43
+      }
+    }
+  },
+  "quell～the seventh slave～": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1559.89,
+        "normal": 1613.24,
+        "hard": 1628.94,
+        "exhard": 1914.64,
+        "fc": 2577.04
+      }
+    }
+  },
+  "ワルツ第17番 ト短調”大犬のワルツ”": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1363.31,
+        "normal": 1486.19,
+        "hard": 1565.29,
+        "exhard": 1915.74,
+        "fc": 2614.15
+      }
+    }
+  },
+  "3y3s": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1585.76,
+        "normal": 1678.21,
+        "hard": 1817.28,
+        "exhard": 2141.36,
+        "fc": 2768.46
+      }
+    }
+  },
+  "B4U(BEMANI FOR YOU MIX)": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": 1620.04,
+        "normal": 1676.62,
+        "hard": 1700.04,
+        "exhard": 1961.45,
+        "fc": 2480.22
+      }
+    }
+  },
+  "BITTER CHOCOLATE STRIKER": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1481.92,
+        "normal": 1537.08,
+        "hard": 1569.84,
+        "exhard": 1808.62,
+        "fc": 2204.94
+      }
+    }
+  },
+  "Colorful Cookie": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1469.85,
+        "normal": 1532.17,
+        "hard": 1576.96,
+        "exhard": 1806.13,
+        "fc": 2206.39
+      }
+    }
+  },
+  "Go Beyond!!": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1343.42,
+        "normal": 1500.95,
+        "hard": 1819.83,
+        "exhard": 2252.76,
+        "fc": 3005.08
+      }
+    }
+  },
+  "Kung-fu Empire": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": 1390.59,
+        "normal": 1481.16,
+        "hard": 1527.72,
+        "exhard": 1789.27,
+        "fc": 2171.88
+      }
+    }
+  },
+  "THANK YOU FOR PLAYING": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": 1472.2,
+        "normal": 1561.51,
+        "hard": 1608.29,
+        "exhard": 1890.77,
+        "fc": 2377.44
+      }
+    }
+  },
+  "Y&Co. is dead or alive": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1557.7,
+        "normal": 1688.17,
+        "hard": 1820.7,
+        "exhard": 2290.01,
+        "fc": 2936.68
+      }
+    }
+  },
+  "不沈艦CANDY": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1483.58,
+        "normal": 1536.22,
+        "hard": 1554.14,
+        "exhard": 1800.64,
+        "fc": 2207.72
+      }
+    }
+  },
+  "卑弥呼": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1771.13,
+        "normal": 1878.88,
+        "hard": 1945.97,
+        "exhard": 2335.88,
+        "fc": 3066.76
+      }
+    }
+  },
+  "Blue Rain": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": 1602.99,
+        "normal": 1635.98,
+        "hard": 1647.2,
+        "exhard": 1858.22,
+        "fc": 2189.7
+      }
+    }
+  },
+  "ICARUS": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1244.62,
+        "normal": 1455.49,
+        "hard": 1589.36,
+        "exhard": 1988.64,
+        "fc": 2588.77
+      },
+      "LEGGENDARIA": {
+        "easy": 1787.43,
+        "normal": 1900.89,
+        "hard": 2152.14,
+        "exhard": 2812.77,
+        "fc": 4636.27
+      }
+    }
+  },
+  "MENDES": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1562.79,
+        "normal": 1614.45,
+        "hard": 1653.16,
+        "exhard": 1871.39,
+        "fc": 2268.74
+      }
+    }
+  },
+  "PARANOiA ～HADES～": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1562.52,
+        "normal": 1648.59,
+        "hard": 1708.0,
+        "exhard": 2030.23,
+        "fc": 2541.81
+      }
+    }
+  },
+  "Ristaccia": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1217.38,
+        "normal": 1346.37,
+        "hard": 1418.56,
+        "exhard": 1686.73,
+        "fc": 2030.64
+      }
+    }
+  },
+  "THE DEEP STRIKER": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": 1468.6,
+        "normal": 1552.95,
+        "hard": 1585.74,
+        "exhard": 1879.85,
+        "fc": 2394.85
+      }
+    }
+  },
+  "TROOPERS": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1365.72,
+        "normal": 1446.0,
+        "hard": 1483.35,
+        "exhard": 1786.19,
+        "fc": 2214.93
+      }
+    }
+  },
+  "Ubertreffen": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": 1500.15,
+        "normal": 1575.66,
+        "hard": 1611.82,
+        "exhard": 1854.53,
+        "fc": 2226.75
+      }
+    }
+  },
+  "oratio": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1384.56,
+        "normal": 1473.14,
+        "hard": 1517.43,
+        "exhard": 1772.02,
+        "fc": 2134.8
+      }
+    }
+  },
+  "少年A": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1378.37,
+        "normal": 1473.13,
+        "hard": 1533.08,
+        "exhard": 1816.11,
+        "fc": 2214.02
+      }
+    }
+  },
+  "Candy Galy": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1472.12,
+        "normal": 1515.87,
+        "hard": 1530.68,
+        "exhard": 1765.03,
+        "fc": 2123.43
+      }
+    }
+  },
+  "FIRE FIRE": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1363.81,
+        "normal": 1443.27,
+        "hard": 1487.79,
+        "exhard": 1734.82,
+        "fc": 2125.34
+      }
+    }
+  },
+  "Fascination MAXX": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1464.79,
+        "normal": 1620.7,
+        "hard": 1842.37,
+        "exhard": 2293.69,
+        "fc": 2870.57
+      }
+    }
+  },
+  "GRID KNIGHT": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": 1304.98,
+        "normal": 1442.71,
+        "hard": 1507.57,
+        "exhard": 1792.65,
+        "fc": 2157.89
+      }
+    }
+  },
+  "KAMAITACHI": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": 1807.79,
+        "normal": 1865.75,
+        "hard": 1882.78,
+        "exhard": 2182.89,
+        "fc": 2778.08
+      }
+    }
+  },
+  "LASER CRUSTER": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1299.49,
+        "normal": 1406.89,
+        "hard": 1481.27,
+        "exhard": 1737.13,
+        "fc": 2205.48
+      }
+    }
+  },
+  "Sense 2007": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1464.46,
+        "normal": 1546.95,
+        "hard": 1581.01,
+        "exhard": 1876.64,
+        "fc": 2380.99
+      }
+    }
+  },
+  "VANESSA": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1309.13,
+        "normal": 1414.65,
+        "hard": 1479.43,
+        "exhard": 1732.7,
+        "fc": 2087.97
+      },
+      "LEGGENDARIA": {
+        "easy": 1688.48,
+        "normal": 1754.24,
+        "hard": 1774.51,
+        "exhard": 2116.28,
+        "fc": 2855.96
+      }
+    }
+  },
+  "snow storm": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": 1298.84,
+        "normal": 1383.37,
+        "hard": 1423.05,
+        "exhard": 1663.38,
+        "fc": 1897.83
+      }
+    }
+  },
+  "電人、暁に斃れる。": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1364.75,
+        "normal": 1466.67,
+        "hard": 1523.51,
+        "exhard": 1793.57,
+        "fc": 2224.99
+      }
+    }
+  },
+  "CONTRACT": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": 1669.21,
+        "normal": 1697.88,
+        "hard": 1701.0,
+        "exhard": 1963.9,
+        "fc": 2524.22
+      }
+    }
+  },
+  "Concertino in Blue": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1294.78,
+        "normal": 1433.96,
+        "hard": 1521.6,
+        "exhard": 1829.29,
+        "fc": 2300.57
+      }
+    }
+  },
+  "DUE TOMORROW": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1464.76,
+        "normal": 1568.5,
+        "hard": 1611.23,
+        "exhard": 1974.25,
+        "fc": 2515.11
+      }
+    }
+  },
+  "waxing and wanding": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": 1620.62,
+        "normal": 1644.82,
+        "hard": 1651.13,
+        "exhard": 1884.57,
+        "fc": 2255.32
+      }
+    }
+  },
+  "カゴノトリ～弐式～": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1372.45,
+        "normal": 1427.55,
+        "hard": 1450.83,
+        "exhard": 1673.17,
+        "fc": 1922.21
+      }
+    }
+  },
+  "嘆きの樹": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1655.61,
+        "normal": 1709.68,
+        "hard": 1724.75,
+        "exhard": 2013.36,
+        "fc": 2516.14
+      }
+    }
+  },
+  "Little Little Princess": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": 1501.4,
+        "normal": 1554.94,
+        "hard": 1572.4,
+        "exhard": 1849.71,
+        "fc": 2334.62
+      }
+    }
+  },
+  "SCREAM SQUAD": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1284.77,
+        "normal": 1438.61,
+        "hard": 1497.87,
+        "exhard": 1841.83,
+        "fc": 2321.17
+      }
+    }
+  },
+  "Scripted Connection⇒ A mix": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1386.6,
+        "normal": 1483.42,
+        "hard": 1552.53,
+        "exhard": 1865.91,
+        "fc": 2302.17
+      },
+      "LEGGENDARIA": {
+        "easy": 1604.9,
+        "normal": 1624.86,
+        "hard": 1630.95,
+        "exhard": 1899.48,
+        "fc": 2374.78
+      }
+    }
+  },
+  "Twelfth Style": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": 1518.97,
+        "normal": 1603.09,
+        "hard": 1639.68,
+        "exhard": 1966.12,
+        "fc": 2546.16
+      }
+    }
+  },
+  "rage against usual": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1458.88,
+        "normal": 1571.41,
+        "hard": 1694.04,
+        "exhard": 2035.48,
+        "fc": 2570.34
+      }
+    }
+  },
+  "冥": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1580.95,
+        "normal": 1658.51,
+        "hard": 1986.05,
+        "exhard": 2414.58,
+        "fc": 3263.85
+      }
+    }
+  },
+  "AA": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1358.02,
+        "normal": 1423.0,
+        "hard": 1476.04,
+        "exhard": 1684.59,
+        "fc": 1993.78
+      }
+    }
+  },
+  "FAKE TIME": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1513.97,
+        "normal": 1556.4,
+        "hard": 1566.8,
+        "exhard": 2031.04,
+        "fc": 2812.12
+      }
+    }
+  },
+  "RED ZONE": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": 1290.2,
+        "normal": 1409.53,
+        "hard": 1471.74,
+        "exhard": 1747.33,
+        "fc": 2152.04
+      }
+    }
+  },
+  "gigadelic": {
+    "SP": {
+      "HYPER": {
+        "easy": 1286.98,
+        "normal": 1345.16,
+        "hard": 1365.55,
+        "exhard": 1673.15,
+        "fc": 1925.24
+      },
+      "ANOTHER": {
+        "easy": 1384.95,
+        "normal": 1425.59,
+        "hard": 1437.4,
+        "exhard": 1715.81,
+        "fc": 2024.99
+      }
+    }
+  },
+  "spiral galaxy": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": 1464.19,
+        "normal": 1507.89,
+        "hard": 1526.42,
+        "exhard": 1772.14,
+        "fc": 2051.99
+      }
+    }
+  },
+  "ピアノ協奏曲第１番”蠍火”": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1547.3,
+        "normal": 1639.48,
+        "hard": 1660.44,
+        "exhard": 2085.86,
+        "fc": 3048.07
+      }
+    }
+  },
+  "Innocent Walls": {
+    "SP": {
+      "HYPER": {
+        "easy": 1143.18,
+        "normal": 1404.21,
+        "hard": 1540.65,
+        "exhard": 2028.3,
+        "fc": 2804.97
+      },
+      "ANOTHER": {
+        "easy": 1249.63,
+        "normal": 1445.76,
+        "hard": 1554.61,
+        "exhard": 1962.36,
+        "fc": 2630.84
+      }
+    }
+  },
+  "One More Lovely": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1523.18,
+        "normal": 1548.58,
+        "hard": 1554.57,
+        "exhard": 1883.69,
+        "fc": 2465.43
+      }
+    }
+  },
+  "雪月花": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1271.41,
+        "normal": 1400.08,
+        "hard": 1453.19,
+        "exhard": 1773.23,
+        "fc": 2345.24
+      }
+    }
+  },
+  "moon_child": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1346.59,
+        "normal": 1443.77,
+        "hard": 1488.69,
+        "exhard": 1762.0,
+        "fc": 2118.96
+      }
+    }
+  },
+  "one or eight": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1215.48,
+        "normal": 1422.25,
+        "hard": 1507.15,
+        "exhard": 1909.04,
+        "fc": 2599.34
+      }
+    }
+  },
+  "PLEASE DON'T GO": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1460.86,
+        "normal": 1526.3,
+        "hard": 1544.37,
+        "exhard": 1947.78,
+        "fc": 2636.2
+      }
+    }
+  },
+  "桜": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1369.08,
+        "normal": 1501.67,
+        "hard": 1581.7,
+        "exhard": 1989.98,
+        "fc": 2711.08
+      }
+    }
+  },
+  "A": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1171.93,
+        "normal": 1328.34,
+        "hard": 1423.68,
+        "exhard": 1720.23,
+        "fc": 2026.69
+      }
+    }
+  },
+  "Colors (radio edit)": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1300.34,
+        "normal": 1448.04,
+        "hard": 1520.0,
+        "exhard": 1816.85,
+        "fc": 2312.24
+      }
+    }
+  },
+  "V": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1366.21,
+        "normal": 1450.09,
+        "hard": 1494.3,
+        "exhard": 1788.06,
+        "fc": 2225.88
+      }
+    }
+  },
+  "EROICA": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1684.54,
+        "normal": 1808.23,
+        "hard": 1875.62,
+        "exhard": 2349.57,
+        "fc": 3096.1
+      }
+    }
+  },
+  "Megalara Garuda": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1359.99,
+        "normal": 1471.12,
+        "hard": 1535.58,
+        "exhard": 1795.88,
+        "fc": 2200.92
+      }
+    }
+  },
+  "ORCA": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1519.87,
+        "normal": 1584.21,
+        "hard": 1613.49,
+        "exhard": 1885.23,
+        "fc": 2409.88
+      }
+    }
+  },
+  "Smashing Wedge": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1642.25,
+        "normal": 1698.71,
+        "hard": 1715.86,
+        "exhard": 2013.03,
+        "fc": 2638.8
+      }
+    }
+  },
+  "魅惑のYUMMYスイーツ": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1503.22,
+        "normal": 1584.71,
+        "hard": 1617.14,
+        "exhard": 1917.2,
+        "fc": 2473.33
+      }
+    }
+  },
+  "Secrets": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": 1604.15,
+        "normal": 1659.66,
+        "hard": 1682.67,
+        "exhard": 1962.55,
+        "fc": 2451.03
+      }
+    }
+  },
+  "TRANOID": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": 1749.3,
+        "normal": 1793.42,
+        "hard": 1803.27,
+        "exhard": 2090.25,
+        "fc": 2621.56
+      }
+    }
+  },
+  "Dans la nuit de l'eternite": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1644.09,
+        "normal": 1738.18,
+        "hard": 1763.16,
+        "exhard": 2317.26,
+        "fc": 3230.78
+      }
+    }
+  },
+  "BIGソムタム": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1286.07,
+        "normal": 1399.07,
+        "hard": 1458.81,
+        "exhard": 1745.17,
+        "fc": 2172.82
+      }
+    }
+  },
+  "Empire of Fury": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1532.17,
+        "normal": 1606.0,
+        "hard": 1643.92,
+        "exhard": 1970.77,
+        "fc": 2540.67
+      }
+    }
+  },
+  "Fire Beat": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1394.65,
+        "normal": 1523.7,
+        "hard": 1585.83,
+        "exhard": 1910.75,
+        "fc": 2240.78
+      }
+    }
+  },
+  "THE PEERLESS UNDER HEAVEN": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1660.61,
+        "normal": 1746.31,
+        "hard": 1776.01,
+        "exhard": 2201.6,
+        "fc": 2874.52
+      }
+    }
+  },
+  "Viridian": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1470.1,
+        "normal": 1526.69,
+        "hard": 1551.81,
+        "exhard": 1807.19,
+        "fc": 2150.42
+      }
+    }
+  },
+  "Vitrum": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1509.77,
+        "normal": 1562.2,
+        "hard": 1583.42,
+        "exhard": 1878.66,
+        "fc": 2447.26
+      }
+    }
+  },
+  "rommmo": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1455.92,
+        "normal": 1551.13,
+        "hard": 1607.22,
+        "exhard": 1891.35,
+        "fc": 2371.0
+      }
+    }
+  },
+  "∀": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1649.03,
+        "normal": 1673.37,
+        "hard": 1677.11,
+        "exhard": 1942.76,
+        "fc": 2608.72
+      }
+    }
+  },
+  "世界の果てに約束の凱歌を -ReUnion-": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1571.54,
+        "normal": 1626.66,
+        "hard": 1640.12,
+        "exhard": 1936.36,
+        "fc": 2652.47
+      }
+    }
+  },
+  "水鏡の異界": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1506.78,
+        "normal": 1593.65,
+        "hard": 1633.12,
+        "exhard": 1970.97,
+        "fc": 2509.55
+      }
+    }
+  },
+  "閠槞彁の願い": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1560.15,
+        "normal": 1624.55,
+        "hard": 1650.58,
+        "exhard": 1937.78,
+        "fc": 2486.11
+      }
+    }
+  },
+  "魔法のかくれんぼ": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1452.91,
+        "normal": 1565.77,
+        "hard": 1617.24,
+        "exhard": 1951.49,
+        "fc": 2472.63
+      }
+    }
+  },
+  "お米の美味しい炊き方、そしてお米を食べることによるその効果。": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": 1709.03,
+        "normal": 1756.08,
+        "hard": 1766.45,
+        "exhard": 2045.09,
+        "fc": 2660.54
+      }
+    }
+  },
+  "Arabian Rave Night": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": 1424.07,
+        "normal": 1523.73,
+        "hard": 1573.6,
+        "exhard": 1863.67,
+        "fc": 2448.17
+      }
+    }
+  },
+  "-65℃": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1652.52,
+        "normal": 1689.87,
+        "hard": 1697.47,
+        "exhard": 1975.26,
+        "fc": 2637.09
+      }
+    }
+  },
+  "ASIAN VIRTUAL REALITIES (MELTING TOGETHER IN DAZZLING DARKNESS)": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1444.41,
+        "normal": 1545.65,
+        "hard": 1606.9,
+        "exhard": 1940.69,
+        "fc": 2568.88
+      }
+    }
+  },
+  "BLACK or WHITE?": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1627.43,
+        "normal": 1656.37,
+        "hard": 1661.24,
+        "exhard": 1924.03,
+        "fc": 2454.15
+      }
+    }
+  },
+  "MEGAERA": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1704.63,
+        "normal": 1756.31,
+        "hard": 1768.51,
+        "exhard": 2059.09,
+        "fc": 2613.92
+      }
+    }
+  },
+  "SOLID STATE SQUAD -RISEN RELIC REMIX-": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1453.38,
+        "normal": 1527.3,
+        "hard": 1557.47,
+        "exhard": 1834.64,
+        "fc": 2309.54
+      }
+    }
+  },
+  "Tiempo Loco": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1632.6,
+        "normal": 1649.82,
+        "hard": 1653.64,
+        "exhard": 1884.98,
+        "fc": 2299.21
+      }
+    }
+  },
+  "innocent revolver": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1434.43,
+        "normal": 1516.28,
+        "hard": 1559.31,
+        "exhard": 1843.58,
+        "fc": 2409.29
+      }
+    }
+  },
+  "ディスコルディア": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1668.84,
+        "normal": 1768.94,
+        "hard": 1820.17,
+        "exhard": 2302.83,
+        "fc": 2947.94
+      }
+    }
+  },
+  "バッド・スイーツ、バッド・ドリーム": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1497.71,
+        "normal": 1608.93,
+        "hard": 1671.84,
+        "exhard": 2043.19,
+        "fc": 2715.93
+      }
+    }
+  },
+  "thunder HOUSE NATION Remix": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": 1430.53,
+        "normal": 1493.17,
+        "hard": 1530.64,
+        "exhard": 1753.52,
+        "fc": 2028.56
+      }
+    }
+  },
+  "Ganymede": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": 1555.98,
+        "normal": 1641.26,
+        "hard": 1668.49,
+        "exhard": 1953.07,
+        "fc": 2459.22
+      }
+    }
+  },
+  "Be quiet": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": 1540.38,
+        "normal": 1651.77,
+        "hard": 1695.39,
+        "exhard": 2048.81,
+        "fc": 2597.28
+      }
+    }
+  },
+  "Ignis†Irae": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1675.65,
+        "normal": 1735.21,
+        "hard": 1753.93,
+        "exhard": 2119.18,
+        "fc": 2836.83
+      }
+    }
+  },
+  "Parvati": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1342.15,
+        "normal": 1451.4,
+        "hard": 1498.9,
+        "exhard": 1807.39,
+        "fc": 2330.86
+      }
+    }
+  },
+  "Sinus Iridum": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1779.02,
+        "normal": 1882.11,
+        "hard": 1939.78,
+        "exhard": 2437.26,
+        "fc": null
+      }
+    }
+  },
+  "二人ノ廃城幽踊宴": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1576.38,
+        "normal": 1652.72,
+        "hard": 1693.79,
+        "exhard": 2026.26,
+        "fc": 2595.81
+      }
+    }
+  },
+  "伐折羅-vajra-": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1600.17,
+        "normal": 1630.08,
+        "hard": 1637.4,
+        "exhard": 1884.13,
+        "fc": 2356.49
+      }
+    }
+  },
+  "STEEL NEEDLE": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": 1545.73,
+        "normal": 1674.95,
+        "hard": 1756.25,
+        "exhard": 2035.85,
+        "fc": 2541.85
+      }
+    }
+  },
+  "COSMIC RAY": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1631.48,
+        "normal": 1671.53,
+        "hard": 1678.88,
+        "exhard": 1993.37,
+        "fc": 2542.43
+      }
+    }
+  },
+  "DUAL STRIKER": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1460.97,
+        "normal": 1536.31,
+        "hard": 1578.93,
+        "exhard": 1831.98,
+        "fc": 2271.62
+      }
+    }
+  },
+  "LOCUS OF THE TRAVEL": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1570.94,
+        "normal": 1670.44,
+        "hard": 1714.46,
+        "exhard": 2108.62,
+        "fc": 2803.6
+      }
+    }
+  },
+  "Level 3": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1625.26,
+        "normal": 1681.67,
+        "hard": 1699.99,
+        "exhard": 2086.9,
+        "fc": 2849.25
+      }
+    }
+  },
+  "スーパー戦湯ババンバーン": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1437.41,
+        "normal": 1520.28,
+        "hard": 1550.27,
+        "exhard": 1849.05,
+        "fc": 2311.95
+      }
+    }
+  },
+  "Ypsilon": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": 1433.96,
+        "normal": 1504.07,
+        "hard": 1535.39,
+        "exhard": 1786.19,
+        "fc": 2172.63
+      }
+    }
+  },
+  "SAMURAI-Scramble": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": 1887.17,
+        "normal": 2002.95,
+        "hard": 2049.01,
+        "exhard": 2571.59,
+        "fc": 2977.56
+      }
+    }
+  },
+  "Sounds Of Summer": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1422.36,
+        "normal": 1502.81,
+        "hard": 1539.11,
+        "exhard": 1789.11,
+        "fc": 2147.0
+      }
+    }
+  },
+  "Marie Antoinette": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": 1619.65,
+        "normal": 1645.23,
+        "hard": 1654.69,
+        "exhard": 1981.58,
+        "fc": 2449.72
+      }
+    }
+  },
+  "2 Beasts Unchained": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1568.26,
+        "normal": 1631.15,
+        "hard": 1650.36,
+        "exhard": 2010.31,
+        "fc": 2731.24
+      }
+    }
+  },
+  "ABSOLUTE EVIL": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1497.63,
+        "normal": 1570.46,
+        "hard": 1603.93,
+        "exhard": 1883.97,
+        "fc": 2497.99
+      }
+    }
+  },
+  "ALTERNATOR": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1551.74,
+        "normal": 1610.94,
+        "hard": 1638.0,
+        "exhard": 1950.12,
+        "fc": 2510.71
+      }
+    }
+  },
+  "Aftermath": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1505.29,
+        "normal": 1554.66,
+        "hard": 1578.01,
+        "exhard": 1864.16,
+        "fc": 2374.33
+      }
+    }
+  },
+  "Angel's Ladder": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1432.98,
+        "normal": 1520.79,
+        "hard": 1566.98,
+        "exhard": 1870.34,
+        "fc": 2491.66
+      }
+    }
+  },
+  "Binary Black Hole": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1695.13,
+        "normal": 1735.72,
+        "hard": 1743.88,
+        "exhard": 2027.2,
+        "fc": 2581.67
+      }
+    }
+  },
+  "Don't believe the hype": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1537.56,
+        "normal": 1653.36,
+        "hard": 1700.27,
+        "exhard": 2116.14,
+        "fc": 2639.38
+      }
+    }
+  },
+  "Fegrix": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1344.98,
+        "normal": 1464.82,
+        "hard": 1522.19,
+        "exhard": 1821.94,
+        "fc": 2386.06
+      }
+    }
+  },
+  "GiGaGaHell": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1549.62,
+        "normal": 1677.35,
+        "hard": 1712.19,
+        "exhard": 2218.12,
+        "fc": 2999.73
+      }
+    }
+  },
+  "LIVE DRIVING!! feat. 花たん": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1395.17,
+        "normal": 1492.49,
+        "hard": 1540.35,
+        "exhard": 1817.38,
+        "fc": 2331.69
+      }
+    }
+  },
+  "One for All": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1473.48,
+        "normal": 1564.57,
+        "hard": 1601.45,
+        "exhard": 1928.63,
+        "fc": 2544.53
+      }
+    }
+  },
+  "Purple Perplex": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1559.66,
+        "normal": 1638.29,
+        "hard": 1666.26,
+        "exhard": 2044.4,
+        "fc": 2750.09
+      }
+    }
+  },
+  "Silver Bullet": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1385.77,
+        "normal": 1486.02,
+        "hard": 1536.67,
+        "exhard": 1811.93,
+        "fc": 2214.71
+      }
+    }
+  },
+  "TOMAHAWK": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1628.47,
+        "normal": 1688.15,
+        "hard": 1702.2,
+        "exhard": 2155.42,
+        "fc": 2914.05
+      }
+    }
+  },
+  "Triple Cross": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1439.21,
+        "normal": 1530.08,
+        "hard": 1572.82,
+        "exhard": 1831.63,
+        "fc": 2316.34
+      }
+    }
+  },
+  "n/a": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1834.18,
+        "normal": 1903.66,
+        "hard": 1918.96,
+        "exhard": 2334.2,
+        "fc": 3179.56
+      }
+    }
+  },
+  "禊": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1364.74,
+        "normal": 1465.16,
+        "hard": 1535.66,
+        "exhard": 1821.92,
+        "fc": 2417.02
+      }
+    }
+  },
+  "逆月": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1503.26,
+        "normal": 1566.13,
+        "hard": 1603.03,
+        "exhard": 1853.97,
+        "fc": 2348.17
+      }
+    }
+  },
+  "BroGamer": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": 1649.69,
+        "normal": 1715.45,
+        "hard": 1742.32,
+        "exhard": 2085.66,
+        "fc": 2710.16
+      }
+    }
+  },
+  "君のハートにロックオン": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": 1607.87,
+        "normal": 1675.69,
+        "hard": 1693.64,
+        "exhard": 1982.81,
+        "fc": 2570.56
+      }
+    }
+  },
+  "NEW GENERATION -もう、お前しか見えない-": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": 1537.9,
+        "normal": 1633.08,
+        "hard": 1671.01,
+        "exhard": 1955.69,
+        "fc": 2468.52
+      }
+    }
+  },
+  "Flying Castle": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1485.7,
+        "normal": 1545.39,
+        "hard": 1570.65,
+        "exhard": 1863.12,
+        "fc": 2494.85
+      }
+    }
+  },
+  "PLASMA SOUL NIGHT feat. Nana Takahashi / 709sec.": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1510.61,
+        "normal": 1568.14,
+        "hard": 1599.64,
+        "exhard": 1844.72,
+        "fc": 2286.98
+      }
+    }
+  },
+  "Push on Beats!～音ゲの国のeX-ストリーマー～": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1385.63,
+        "normal": 1515.83,
+        "hard": 1580.3,
+        "exhard": 1926.59,
+        "fc": 2457.23
+      }
+    }
+  },
+  "RAGE feat.H14 of LEONAIR": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1741.67,
+        "normal": 1863.14,
+        "hard": 1907.37,
+        "exhard": 2424.68,
+        "fc": 3002.75
+      }
+    }
+  },
+  "Smalt #28598F": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1465.57,
+        "normal": 1530.64,
+        "hard": 1558.62,
+        "exhard": 1841.87,
+        "fc": 2308.18
+      }
+    }
+  },
+  "WHA": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1653.79,
+        "normal": 1754.97,
+        "hard": 1799.44,
+        "exhard": 2268.47,
+        "fc": 2990.31
+      }
+    }
+  },
+  "天邪鬼": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1411.43,
+        "normal": 1483.01,
+        "hard": 1518.29,
+        "exhard": 1776.92,
+        "fc": 2186.73
+      }
+    }
+  },
+  "烽火連天の刃": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1519.28,
+        "normal": 1606.8,
+        "hard": 1640.02,
+        "exhard": 1944.66,
+        "fc": 2568.76
+      },
+      "LEGGENDARIA": {
+        "easy": 1801.24,
+        "normal": 1861.63,
+        "hard": 1874.31,
+        "exhard": 2244.76,
+        "fc": 2976.24
+      }
+    }
+  },
+  "REVOLVER": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": 1628.65,
+        "normal": 1695.13,
+        "hard": 1712.5,
+        "exhard": 2020.36,
+        "fc": 2694.6
+      }
+    }
+  },
+  "Phoenix": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": 1760.08,
+        "normal": 1794.27,
+        "hard": 1800.35,
+        "exhard": 2069.78,
+        "fc": 2681.0
+      }
+    }
+  },
+  "GRAVITON": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1550.04,
+        "normal": 1592.05,
+        "hard": 1609.79,
+        "exhard": 1853.89,
+        "fc": 2264.49
+      }
+    }
+  },
+  "Override": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": 1694.44,
+        "normal": 1722.2,
+        "hard": 1727.48,
+        "exhard": 1981.45,
+        "fc": 2541.52
+      }
+    }
+  },
+  "Umbral": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": 1415.39,
+        "normal": 1493.57,
+        "hard": 1528.72,
+        "exhard": 1800.61,
+        "fc": 2195.98
+      }
+    }
+  },
+  "Time to Air": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": 1786.11,
+        "normal": 1822.44,
+        "hard": 1828.7,
+        "exhard": 2207.3,
+        "fc": 2799.66
+      }
+    }
+  },
+  "華爛漫 -Flowers-": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": 1472.89,
+        "normal": 1522.46,
+        "hard": 1546.61,
+        "exhard": 1755.15,
+        "fc": 2007.6
+      }
+    }
+  },
+  "B.O.D.Y.": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1451.42,
+        "normal": 1515.58,
+        "hard": 1540.32,
+        "exhard": 1843.33,
+        "fc": 2449.28
+      }
+    }
+  },
+  "Bad Encryption": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1672.8,
+        "normal": 1739.65,
+        "hard": 1769.88,
+        "exhard": 2062.28,
+        "fc": 2669.2
+      }
+    }
+  },
+  "Hat Surprise (Season 2)": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1311.35,
+        "normal": 1425.6,
+        "hard": 1487.92,
+        "exhard": 1763.8,
+        "fc": 2215.59
+      }
+    }
+  },
+  "I": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1474.41,
+        "normal": 1543.97,
+        "hard": 1579.62,
+        "exhard": 1844.12,
+        "fc": 2364.36
+      }
+    }
+  },
+  "Meissa": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1387.26,
+        "normal": 1494.15,
+        "hard": 1545.66,
+        "exhard": 1797.14,
+        "fc": 2113.09
+      }
+    }
+  },
+  "No Border": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1424.55,
+        "normal": 1488.6,
+        "hard": 1520.39,
+        "exhard": 1783.72,
+        "fc": 2197.59
+      }
+    }
+  },
+  "Ou Legends": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1368.9,
+        "normal": 1479.69,
+        "hard": 1532.37,
+        "exhard": 1824.76,
+        "fc": 2407.35
+      }
+    }
+  },
+  "RINNE": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1439.57,
+        "normal": 1524.13,
+        "hard": 1560.8,
+        "exhard": 1829.23,
+        "fc": 2313.73
+      }
+    }
+  },
+  "TECHNOPHOBIA": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1649.01,
+        "normal": 1704.7,
+        "hard": 1718.2,
+        "exhard": 2035.44,
+        "fc": 2561.99
+      }
+    }
+  },
+  "VOLAQUAS": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1555.55,
+        "normal": 1627.63,
+        "hard": 1651.93,
+        "exhard": 1937.96,
+        "fc": 2524.65
+      }
+    }
+  },
+  "[ ]DENTITY": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1635.7,
+        "normal": 1668.19,
+        "hard": 1674.37,
+        "exhard": 2011.01,
+        "fc": 2920.88
+      }
+    }
+  },
+  "儚キ戀ノ幻想譚": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1458.43,
+        "normal": 1523.02,
+        "hard": 1554.83,
+        "exhard": 1813.12,
+        "fc": 2296.52
+      }
+    }
+  },
+  "Arkadia": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1464.18,
+        "normal": 1544.91,
+        "hard": 1594.88,
+        "exhard": 1840.49,
+        "fc": 2248.34
+      }
+    }
+  },
+  "hard-wired": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1742.88,
+        "normal": 1790.56,
+        "hard": 1799.14,
+        "exhard": 2188.31,
+        "fc": 3034.18
+      }
+    }
+  },
+  "ハイテックトキオ": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": 1411.32,
+        "normal": 1506.54,
+        "hard": 1548.39,
+        "exhard": 1875.08,
+        "fc": 2468.7
+      }
+    }
+  },
+  "ピアノ独奏無言歌 \"灰燼\"": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1703.31,
+        "normal": 1782.0,
+        "hard": 1828.38,
+        "exhard": 2194.41,
+        "fc": 2884.5
+      }
+    }
+  },
+  "雪上断火": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1394.22,
+        "normal": 1526.09,
+        "hard": 1617.91,
+        "exhard": 1998.6,
+        "fc": 2521.77
+      }
+    }
+  },
+  "Illegal Function Call": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": 1846.97,
+        "normal": 1925.39,
+        "hard": 1936.39,
+        "exhard": 2383.32,
+        "fc": 3195.74
+      }
+    }
+  },
+  "Anisakis -somatic mutation type\"Forza\"-": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": 1646.54,
+        "normal": 1694.12,
+        "hard": 1707.67,
+        "exhard": 1963.1,
+        "fc": 2457.78
+      }
+    }
+  },
+  "ミラージュ・レジデンス": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": 1501.75,
+        "normal": 1581.15,
+        "hard": 1620.97,
+        "exhard": 1905.53,
+        "fc": 2393.84
+      }
+    }
+  },
+  "BIGWAVERS": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1470.91,
+        "normal": 1542.64,
+        "hard": 1576.91,
+        "exhard": 1847.91,
+        "fc": 2362.18
+      }
+    }
+  },
+  "Beyond Evolution": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1790.83,
+        "normal": 1898.58,
+        "hard": 1994.46,
+        "exhard": 2495.63,
+        "fc": null
+      }
+    }
+  },
+  "Chaotoxin": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1390.83,
+        "normal": 1495.07,
+        "hard": 1550.27,
+        "exhard": 1805.47,
+        "fc": 2285.37
+      }
+    }
+  },
+  "LOUDER ROLLING THUNDER": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1621.15,
+        "normal": 1694.03,
+        "hard": 1720.02,
+        "exhard": 2071.28,
+        "fc": 2713.45
+      }
+    }
+  },
+  "Level 4": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1617.75,
+        "normal": 1736.38,
+        "hard": 1804.23,
+        "exhard": 2234.78,
+        "fc": 2845.17
+      }
+    }
+  },
+  "ONE AND ONLY": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1322.22,
+        "normal": 1441.72,
+        "hard": 1507.57,
+        "exhard": 1786.75,
+        "fc": 2263.56
+      }
+    }
+  },
+  "Peaktime Booster": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1418.1,
+        "normal": 1566.77,
+        "hard": 1638.17,
+        "exhard": 2033.14,
+        "fc": 2623.77
+      }
+    }
+  },
+  "Somnidiscotheque": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1877.13,
+        "normal": 1943.37,
+        "hard": 1952.59,
+        "exhard": 2403.92,
+        "fc": 3107.26
+      }
+    }
+  },
+  "Super Freak": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1347.76,
+        "normal": 1465.6,
+        "hard": 1517.17,
+        "exhard": 1814.8,
+        "fc": 2341.59
+      }
+    }
+  },
+  "The Clown of 24stairs": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1588.17,
+        "normal": 1672.21,
+        "hard": 1707.58,
+        "exhard": 1998.46,
+        "fc": 2616.87
+      }
+    }
+  },
+  "dica dica": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1302.02,
+        "normal": 1435.75,
+        "hard": 1497.16,
+        "exhard": 1851.83,
+        "fc": 2580.53
+      }
+    }
+  },
+  "glacia": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1270.86,
+        "normal": 1397.18,
+        "hard": 1452.64,
+        "exhard": 1710.82,
+        "fc": 2049.69
+      }
+    }
+  },
+  "kors k's How to make OTOGE CORE 「LONG」": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1475.51,
+        "normal": 1568.14,
+        "hard": 1612.88,
+        "exhard": 1951.21,
+        "fc": 2692.17
+      }
+    }
+  },
+  "恋愛＝精度×認識力": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1540.79,
+        "normal": 1667.55,
+        "hard": 1773.77,
+        "exhard": 2383.9,
+        "fc": 2933.66
+      }
+    }
+  },
+  "栄冠のカンパネラ": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1690.29,
+        "normal": 1757.96,
+        "hard": 1789.97,
+        "exhard": 2082.75,
+        "fc": 2682.06
+      }
+    }
+  },
+  "Burning Flame": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": 1450.63,
+        "normal": 1542.46,
+        "hard": 1593.38,
+        "exhard": 1909.19,
+        "fc": 2486.0
+      }
+    }
+  },
+  "龍王の霊廟(Mausoleum Of The Primal Dragon)": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": 1429.45,
+        "normal": 1504.45,
+        "hard": 1543.9,
+        "exhard": 1795.25,
+        "fc": 2251.12
+      }
+    }
+  },
+  "Elektrick U-Phoria": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": 1612.16,
+        "normal": 1674.33,
+        "hard": 1698.68,
+        "exhard": 1952.47,
+        "fc": 2456.86
+      }
+    }
+  },
+  "four pieces of heaven": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": 1582.15,
+        "normal": 1683.32,
+        "hard": 1734.99,
+        "exhard": 1985.67,
+        "fc": 2394.81
+      }
+    }
+  },
+  "Dahlia": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1339.08,
+        "normal": 1468.71,
+        "hard": 1540.63,
+        "exhard": 1819.43,
+        "fc": 2279.09
+      }
+    }
+  },
+  "GAME ON": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1297.97,
+        "normal": 1476.34,
+        "hard": 1556.14,
+        "exhard": 1953.36,
+        "fc": 2614.62
+      }
+    }
+  },
+  "Ghost Pulse": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1423.82,
+        "normal": 1494.1,
+        "hard": 1535.9,
+        "exhard": 1773.42,
+        "fc": 2061.2
+      }
+    }
+  },
+  "JUSTICE/GUILTY feat. Nana Takahashi & 709sec.": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1343.18,
+        "normal": 1449.36,
+        "hard": 1515.92,
+        "exhard": 1787.68,
+        "fc": 2226.76
+      }
+    }
+  },
+  "SOLAR ECLIPSE": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1549.43,
+        "normal": 1672.32,
+        "hard": 1755.2,
+        "exhard": 2186.05,
+        "fc": 2959.4
+      }
+    }
+  },
+  "frequent": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1365.36,
+        "normal": 1457.19,
+        "hard": 1506.68,
+        "exhard": 1774.67,
+        "fc": 2211.58
+      }
+    }
+  },
+  "摩天楼": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1508.72,
+        "normal": 1554.27,
+        "hard": 1574.39,
+        "exhard": 1849.46,
+        "fc": 2354.68
+      }
+    }
+  },
+  "#CMFLG": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1345.36,
+        "normal": 1447.22,
+        "hard": 1499.95,
+        "exhard": 1767.28,
+        "fc": 2222.12
+      }
+    }
+  },
+  "24h Endurance Race": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1423.33,
+        "normal": 1545.4,
+        "hard": 1603.31,
+        "exhard": 1935.87,
+        "fc": 2500.75
+      }
+    }
+  },
+  "Always We Trust In You": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1374.33,
+        "normal": 1493.16,
+        "hard": 1556.17,
+        "exhard": 1843.48,
+        "fc": 2325.91
+      }
+    }
+  },
+  "MAX 360": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1450.0,
+        "normal": 1550.75,
+        "hard": 1598.02,
+        "exhard": 1907.83,
+        "fc": 2483.76
+      }
+    }
+  },
+  "VØID": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1694.03,
+        "normal": 1772.15,
+        "hard": 1815.87,
+        "exhard": 2210.76,
+        "fc": 2744.53
+      }
+    }
+  },
+  "Xerulean": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1724.8,
+        "normal": 1776.37,
+        "hard": 1792.45,
+        "exhard": 2191.85,
+        "fc": 2902.8
+      }
+    }
+  },
+  "suspicions": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1621.88,
+        "normal": 1647.92,
+        "hard": 1656.76,
+        "exhard": 1933.5,
+        "fc": 2433.75
+      }
+    }
+  },
+  "ぞうしょく！？マイデンティティ": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1521.86,
+        "normal": 1585.56,
+        "hard": 1618.8,
+        "exhard": 1896.62,
+        "fc": 2399.75
+      }
+    }
+  },
+  "神のシナリオ": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1253.86,
+        "normal": 1418.35,
+        "hard": 1503.37,
+        "exhard": 1795.47,
+        "fc": 2312.17
+      }
+    }
+  },
+  "CODE:0": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": 1644.94,
+        "normal": 1706.25,
+        "hard": 1720.06,
+        "exhard": 2177.7,
+        "fc": 2822.26
+      }
+    }
+  },
+  "Violet Pulse": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": 1584.0,
+        "normal": 1647.1,
+        "hard": 1679.4,
+        "exhard": 1964.4,
+        "fc": 2528.24
+      }
+    }
+  },
+  "ATHER": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": 1157.97,
+        "normal": 1511.58,
+        "hard": 1645.41,
+        "exhard": 2034.41,
+        "fc": 2573.39
+      }
+    }
+  },
+  "yellow head joe": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": 1526.89,
+        "normal": 1574.7,
+        "hard": 1591.42,
+        "exhard": 1840.3,
+        "fc": 2266.02
+      }
+    }
+  },
+  "MAX 300": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1552.08,
+        "normal": 1622.1,
+        "hard": 1655.86,
+        "exhard": 1942.04,
+        "fc": 2459.31
+      }
+    }
+  },
+  "ACT0": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1341.9,
+        "normal": 1460.64,
+        "hard": 1514.82,
+        "exhard": 1800.19,
+        "fc": 2339.06
+      }
+    }
+  },
+  "Ambivalent Vermilia": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1695.01,
+        "normal": 1759.86,
+        "hard": 1782.45,
+        "exhard": 2071.3,
+        "fc": 2738.22
+      }
+    }
+  },
+  "CADENZA": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1598.75,
+        "normal": 1655.5,
+        "hard": 1689.55,
+        "exhard": 1959.74,
+        "fc": 2604.91
+      }
+    }
+  },
+  "Demon March": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1548.19,
+        "normal": 1606.66,
+        "hard": 1627.56,
+        "exhard": 1890.11,
+        "fc": 2501.18
+      }
+    }
+  },
+  "Glitch N Ride": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1644.64,
+        "normal": 1715.41,
+        "hard": 1758.26,
+        "exhard": 2108.19,
+        "fc": 2665.39
+      }
+    }
+  },
+  "MAXIMUM CHEAT GIRL": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1483.2,
+        "normal": 1557.9,
+        "hard": 1588.61,
+        "exhard": 1876.54,
+        "fc": 2416.07
+      }
+    }
+  },
+  "Million Dollar": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1384.96,
+        "normal": 1475.37,
+        "hard": 1545.2,
+        "exhard": 1827.52,
+        "fc": 2383.99
+      }
+    }
+  },
+  "Out of Control": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1345.39,
+        "normal": 1472.25,
+        "hard": 1539.65,
+        "exhard": 1862.75,
+        "fc": 2507.38
+      }
+    }
+  },
+  "Sirius": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1318.55,
+        "normal": 1427.23,
+        "hard": 1485.77,
+        "exhard": 1758.14,
+        "fc": 2270.9
+      }
+    }
+  },
+  "Stereo Beasts": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1406.19,
+        "normal": 1469.88,
+        "hard": 1505.76,
+        "exhard": 1759.09,
+        "fc": 2171.85
+      }
+    }
+  },
+  "Sword of Vengeance": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1331.16,
+        "normal": 1446.25,
+        "hard": 1507.67,
+        "exhard": 1793.68,
+        "fc": 2328.6
+      }
+    }
+  },
+  "Vermilion Carol": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1460.79,
+        "normal": 1537.35,
+        "hard": 1583.95,
+        "exhard": 1829.05,
+        "fc": 2327.66
+      }
+    }
+  },
+  "Xb10r": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1451.9,
+        "normal": 1537.08,
+        "hard": 1574.9,
+        "exhard": 1856.12,
+        "fc": 2426.44
+      }
+    }
+  },
+  "《PL|RAYER》": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1300.18,
+        "normal": 1398.03,
+        "hard": 1436.01,
+        "exhard": 1703.16,
+        "fc": 2027.33
+      }
+    }
+  },
+  "惑星鉄道": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1873.89,
+        "normal": 1953.3,
+        "hard": 1962.38,
+        "exhard": 2428.7,
+        "fc": 3104.03
+      }
+    }
+  },
+  "灼熱Beach Side Bunny (かめりあ's \"Summertime D'n'B\" Remix)": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1422.4,
+        "normal": 1574.34,
+        "hard": 1664.4,
+        "exhard": 2092.13,
+        "fc": 2626.83
+      }
+    }
+  },
+  "終焔のClaudia": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1376.37,
+        "normal": 1470.11,
+        "hard": 1516.03,
+        "exhard": 1788.16,
+        "fc": 2197.05
+      }
+    }
+  },
+  "電光": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1347.62,
+        "normal": 1457.29,
+        "hard": 1514.58,
+        "exhard": 1860.62,
+        "fc": 2502.1
+      }
+    }
+  },
+  "電腦都市": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1462.37,
+        "normal": 1554.22,
+        "hard": 1608.29,
+        "exhard": 1913.0,
+        "fc": 2628.08
+      }
+    }
+  },
+  "KING": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": 1311.78,
+        "normal": 1412.0,
+        "hard": 1475.23,
+        "exhard": 1734.45,
+        "fc": 2098.24
+      }
+    }
+  },
+  "O/D*20": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": 1550.45,
+        "normal": 1604.78,
+        "hard": 1634.41,
+        "exhard": 1899.96,
+        "fc": 2465.84
+      }
+    }
+  },
+  "Miracle 5ympho X": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": 1521.06,
+        "normal": 1712.11,
+        "hard": 1823.82,
+        "exhard": 2324.12,
+        "fc": 2939.35
+      }
+    }
+  },
+  "Saturn": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": 1683.1,
+        "normal": 1725.22,
+        "hard": 1737.21,
+        "exhard": 2089.2,
+        "fc": 2777.25
+      }
+    }
+  },
+  "華蝶風雪": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": 1381.6,
+        "normal": 1462.88,
+        "hard": 1515.41,
+        "exhard": 1770.26,
+        "fc": 2283.33
+      }
+    }
+  },
+  "Bring The Fire": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1475.69,
+        "normal": 1522.54,
+        "hard": 1544.69,
+        "exhard": 1794.0,
+        "fc": 2203.18
+      }
+    }
+  },
+  "COSMIC V3LOCITY": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1389.54,
+        "normal": 1484.74,
+        "hard": 1530.87,
+        "exhard": 1781.15,
+        "fc": 2229.15
+      }
+    }
+  },
+  "Drop Syndicate": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1423.64,
+        "normal": 1558.23,
+        "hard": 1626.69,
+        "exhard": 1924.68,
+        "fc": 2515.1
+      }
+    }
+  },
+  "Here We Go Now": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1478.16,
+        "normal": 1535.76,
+        "hard": 1571.03,
+        "exhard": 1824.04,
+        "fc": 2317.27
+      }
+    }
+  },
+  "Lightspeed": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1451.55,
+        "normal": 1558.86,
+        "hard": 1607.99,
+        "exhard": 1887.08,
+        "fc": 2412.52
+      }
+    }
+  },
+  "NOIXIA": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1598.43,
+        "normal": 1642.13,
+        "hard": 1656.37,
+        "exhard": 1946.65,
+        "fc": 2682.65
+      }
+    }
+  },
+  "Satellite Burst": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1578.64,
+        "normal": 1641.4,
+        "hard": 1665.36,
+        "exhard": 1924.66,
+        "fc": 2414.18
+      }
+    }
+  },
+  "destination": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1427.69,
+        "normal": 1503.53,
+        "hard": 1537.17,
+        "exhard": 1776.38,
+        "fc": 2148.47
+      }
+    }
+  },
+  "u gotta beat": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1407.14,
+        "normal": 1513.05,
+        "hard": 1568.84,
+        "exhard": 1850.74,
+        "fc": 2451.58
+      }
+    }
+  },
+  "スパークリング☆彡ハイパーチューン！！": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1200.5,
+        "normal": 1346.03,
+        "hard": 1424.87,
+        "exhard": 1701.19,
+        "fc": 2027.9
+      }
+    }
+  },
+  "灼熱 Lost Summer Dayz": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1208.03,
+        "normal": 1444.53,
+        "hard": 1593.17,
+        "exhard": 2025.02,
+        "fc": 2595.72
+      }
+    }
+  },
+  "BLAZING_LAZER": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1364.01,
+        "normal": 1468.0,
+        "hard": 1536.22,
+        "exhard": 1815.6,
+        "fc": 2416.22
+      }
+    }
+  },
+  "Cult Invitation": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1550.13,
+        "normal": 1640.42,
+        "hard": 1681.2,
+        "exhard": 2065.77,
+        "fc": 2680.69
+      }
+    }
+  },
+  "Level 5": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1798.39,
+        "normal": 1889.63,
+        "hard": 1912.83,
+        "exhard": 2383.18,
+        "fc": 2883.82
+      }
+    }
+  },
+  "Resonant": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1500.39,
+        "normal": 1579.64,
+        "hard": 1619.97,
+        "exhard": 1873.82,
+        "fc": 2371.21
+      }
+    }
+  },
+  "Seven Times Four": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1423.3,
+        "normal": 1498.44,
+        "hard": 1540.2,
+        "exhard": 1806.01,
+        "fc": 2235.52
+      }
+    }
+  },
+  "The Last Apocalypse": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1389.12,
+        "normal": 1491.04,
+        "hard": 1544.84,
+        "exhard": 1810.05,
+        "fc": 2403.01
+      }
+    }
+  },
+  "The Onlyonez": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1138.11,
+        "normal": 1386.54,
+        "hard": 1499.51,
+        "exhard": 1808.3,
+        "fc": 2369.88
+      }
+    }
+  },
+  "Vulnerability": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1668.8,
+        "normal": 1719.67,
+        "hard": 1730.98,
+        "exhard": 2065.3,
+        "fc": 2762.34
+      }
+    }
+  },
+  "今宵、ロマンス横丁。": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1511.96,
+        "normal": 1588.54,
+        "hard": 1624.62,
+        "exhard": 1882.19,
+        "fc": 2383.23
+      }
+    }
+  },
+  "未完成ノ蒸氣驅動乙女": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1399.64,
+        "normal": 1510.65,
+        "hard": 1567.96,
+        "exhard": 1865.27,
+        "fc": 2451.77
+      }
+    }
+  },
+  "残像ニ繋ガレタ追憶ノHIDEAWAY": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1212.17,
+        "normal": 1318.42,
+        "hard": 1403.45,
+        "exhard": 1641.42,
+        "fc": 1911.3
+      }
+    }
+  },
+  "SOLID WYVERN": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": 1635.78,
+        "normal": 1665.39,
+        "hard": 1670.49,
+        "exhard": 1924.57,
+        "fc": 2387.44
+      }
+    }
+  },
+  "Lost Souls": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": 1769.74,
+        "normal": 1792.44,
+        "hard": 1794.53,
+        "exhard": 2037.84,
+        "fc": 2555.71
+      }
+    }
+  },
+  "GUILTY": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": 1470.85,
+        "normal": 1541.22,
+        "hard": 1592.42,
+        "exhard": 1827.24,
+        "fc": 2200.82
+      }
+    }
+  },
+  "ALBA -黎明-": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": 1558.43,
+        "normal": 1635.96,
+        "hard": 1671.74,
+        "exhard": 1973.22,
+        "fc": 2627.44
+      }
+    }
+  },
+  "MAD ATTACK": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": 1367.11,
+        "normal": 1493.8,
+        "hard": 1613.69,
+        "exhard": 2034.52,
+        "fc": 2578.11
+      }
+    }
+  },
+  "カジノファイヤーことみちゃん": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": 1514.4,
+        "normal": 1689.31,
+        "hard": 1780.73,
+        "exhard": 2179.6,
+        "fc": 2883.76
+      }
+    }
+  },
+  "Scripted Connection⇒ H mix": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": 1341.85,
+        "normal": 1463.33,
+        "hard": 1508.95,
+        "exhard": 1804.43,
+        "fc": 2277.66
+      }
+    }
+  },
+  "2 Be Continued": {
+    "SP": {
+      "ANOTHER": {
+        "easy": null,
+        "normal": null,
+        "hard": null,
+        "exhard": null,
+        "fc": null
+      }
+    }
+  },
+  "Disco Killer Music Lover": {
+    "SP": {
+      "ANOTHER": {
+        "easy": null,
+        "normal": null,
+        "hard": null,
+        "exhard": null,
+        "fc": null
+      }
+    }
+  },
+  "From Human Blood": {
+    "SP": {
+      "ANOTHER": {
+        "easy": null,
+        "normal": null,
+        "hard": null,
+        "exhard": null,
+        "fc": null
+      }
+    }
+  },
+  "Makin' It": {
+    "SP": {
+      "ANOTHER": {
+        "easy": null,
+        "normal": null,
+        "hard": null,
+        "exhard": null,
+        "fc": null
+      }
+    }
+  },
+  "Memoria Obscura": {
+    "SP": {
+      "ANOTHER": {
+        "easy": null,
+        "normal": null,
+        "hard": null,
+        "exhard": null,
+        "fc": null
+      }
+    }
+  },
+  "RALLY '25": {
+    "SP": {
+      "ANOTHER": {
+        "easy": null,
+        "normal": null,
+        "hard": null,
+        "exhard": null,
+        "fc": null
+      }
+    }
+  },
+  "Regina vespaE": {
+    "SP": {
+      "ANOTHER": {
+        "easy": null,
+        "normal": null,
+        "hard": null,
+        "exhard": null,
+        "fc": null
+      }
+    }
+  },
+  "Space Battleship S4TO": {
+    "SP": {
+      "ANOTHER": {
+        "easy": null,
+        "normal": null,
+        "hard": null,
+        "exhard": null,
+        "fc": null
+      }
+    }
+  },
+  "chaplet -IIDX re:build-": {
+    "SP": {
+      "ANOTHER": {
+        "easy": null,
+        "normal": null,
+        "hard": null,
+        "exhard": null,
+        "fc": null
+      }
+    }
+  },
+  "ιgniЯRuina": {
+    "SP": {
+      "ANOTHER": {
+        "easy": null,
+        "normal": null,
+        "hard": null,
+        "exhard": null,
+        "fc": null
+      }
+    }
+  },
+  "ビビッド ☆+*。キラキライム": {
+    "SP": {
+      "ANOTHER": {
+        "easy": null,
+        "normal": null,
+        "hard": null,
+        "exhard": null,
+        "fc": null
+      }
+    }
+  },
+  "1116": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1461.45,
+        "normal": 1569.44,
+        "hard": 1625.56,
+        "exhard": 1911.6,
+        "fc": 2483.08
+      }
+    }
+  },
+  "Aqvion": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1357.73,
+        "normal": 1448.99,
+        "hard": 1513.82,
+        "exhard": 1744.51,
+        "fc": 2169.08
+      }
+    }
+  },
+  "Cross Fire": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1639.96,
+        "normal": 1674.95,
+        "hard": 1681.32,
+        "exhard": 1950.58,
+        "fc": 2601.11
+      }
+    }
+  },
+  "DIVINE JUDGEMENT": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1416.82,
+        "normal": 1507.75,
+        "hard": 1550.4,
+        "exhard": 1808.76,
+        "fc": 2345.32
+      }
+    }
+  },
+  "EX-MASSIVE FIGHTER": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1459.88,
+        "normal": 1532.83,
+        "hard": 1568.88,
+        "exhard": 1810.97,
+        "fc": 2286.72
+      }
+    }
+  },
+  "EYE OF THE HEAVEN": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1444.25,
+        "normal": 1517.46,
+        "hard": 1546.33,
+        "exhard": 1788.67,
+        "fc": 2271.31
+      }
+    }
+  },
+  "Flamingo": {
+    "SP": {
+      "ANOTHER": {
+        "easy": null,
+        "normal": null,
+        "hard": null,
+        "exhard": null,
+        "fc": null
+      }
+    }
+  },
+  "FlyAway": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1358.11,
+        "normal": 1464.91,
+        "hard": 1517.77,
+        "exhard": 1817.49,
+        "fc": 2353.72
+      }
+    }
+  },
+  "God Mind": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1577.87,
+        "normal": 1673.01,
+        "hard": 1714.33,
+        "exhard": 2045.38,
+        "fc": 2914.0
+      }
+    }
+  },
+  "MARLIN": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1416.13,
+        "normal": 1509.71,
+        "hard": 1567.79,
+        "exhard": 1814.91,
+        "fc": 2293.45
+      }
+    }
+  },
+  "Mid-Corner (Magic Maker)": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1430.2,
+        "normal": 1521.33,
+        "hard": 1564.85,
+        "exhard": 1848.05,
+        "fc": 2438.68
+      }
+    }
+  },
+  "Pinky Happy Crazy": {
+    "SP": {
+      "ANOTHER": {
+        "easy": null,
+        "normal": null,
+        "hard": null,
+        "exhard": null,
+        "fc": null
+      }
+    }
+  },
+  "Roar of Chronos": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1443.7,
+        "normal": 1507.08,
+        "hard": 1543.23,
+        "exhard": 1772.53,
+        "fc": 2166.65
+      }
+    }
+  },
+  "SISYPHUS": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1423.46,
+        "normal": 1548.7,
+        "hard": 1594.65,
+        "exhard": 1932.9,
+        "fc": 2454.87
+      }
+    }
+  },
+  "Skratch Education Lv-1": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1942.95,
+        "normal": 2005.09,
+        "hard": 2022.94,
+        "exhard": 2453.15,
+        "fc": 3095.56
+      }
+    }
+  },
+  "SμG@R RU$#": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1871.29,
+        "normal": 1959.24,
+        "hard": 1972.94,
+        "exhard": 2438.79,
+        "fc": null
+      }
+    }
+  },
+  "Uaigh Gealai": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1561.69,
+        "normal": 1614.57,
+        "hard": 1630.36,
+        "exhard": 1877.07,
+        "fc": 2388.54
+      }
+    }
+  },
+  "Without Heaven": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1495.13,
+        "normal": 1558.66,
+        "hard": 1583.97,
+        "exhard": 1886.3,
+        "fc": 2456.05
+      }
+    }
+  },
+  "XHRONOXAPSULΞ": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1826.14,
+        "normal": 1908.26,
+        "hard": 1934.27,
+        "exhard": 2410.6,
+        "fc": 3962.41
+      }
+    }
+  },
+  "hora de verdad": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1425.72,
+        "normal": 1532.05,
+        "hard": 1599.73,
+        "exhard": 1895.09,
+        "fc": 2374.13
+      }
+    }
+  },
+  "uen": {
+    "SP": {
+      "ANOTHER": {
+        "easy": null,
+        "normal": null,
+        "hard": null,
+        "exhard": null,
+        "fc": null
+      }
+    }
+  },
+  "アラビアン ハイパー ナイト": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1461.43,
+        "normal": 1552.95,
+        "hard": 1590.33,
+        "exhard": 1839.77,
+        "fc": 2383.1
+      }
+    }
+  },
+  "スキッテイエェエエェ!!!!": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1673.61,
+        "normal": 1749.7,
+        "hard": 1782.85,
+        "exhard": 2065.98,
+        "fc": 2650.14
+      }
+    }
+  },
+  "天使のカンタータ -Cantata of Angels-": {
+    "SP": {
+      "ANOTHER": {
+        "easy": 1722.07,
+        "normal": 1754.52,
+        "hard": 1762.44,
+        "exhard": 2037.53,
+        "fc": 2663.79
+      }
+    }
+  },
+  "フォニイ": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": 1332.75,
+        "normal": 1420.32,
+        "hard": 1476.54,
+        "exhard": 1719.76,
+        "fc": 2055.48
+      }
+    }
+  },
+  "CUE CUE RESCUE": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": 1241.84,
+        "normal": 1338.14,
+        "hard": 1408.78,
+        "exhard": 1654.62,
+        "fc": 1962.91
+      }
+    }
+  },
+  "Caldwell 99": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": 1335.32,
+        "normal": 1514.66,
+        "hard": 1605.57,
+        "exhard": 1965.09,
+        "fc": 2590.63
+      }
+    }
+  },
+  "≡+≡": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": null,
+        "normal": null,
+        "hard": null,
+        "exhard": null,
+        "fc": null
+      }
+    }
+  },
+  "神っぽいな": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": 1357.68,
+        "normal": 1473.22,
+        "hard": 1536.83,
+        "exhard": 1841.79,
+        "fc": 2464.61
+      }
+    }
+  },
+  "グッバイ宣言": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": 1396.62,
+        "normal": 1471.52,
+        "hard": 1512.34,
+        "exhard": 1771.44,
+        "fc": 2254.27
+      }
+    }
+  },
+  "POLKAMANIA": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": null,
+        "normal": null,
+        "hard": null,
+        "exhard": null,
+        "fc": null
+      }
+    }
+  },
+  "新宝島": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": 1456.52,
+        "normal": 1524.95,
+        "hard": 1560.25,
+        "exhard": 1813.35,
+        "fc": 2272.66
+      }
+    }
+  },
+  "Bow shock!!": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": 1653.33,
+        "normal": 1691.77,
+        "hard": 1705.56,
+        "exhard": 1953.62,
+        "fc": 2529.7
+      }
+    }
+  },
+  "ChaserXX": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": 1617.8,
+        "normal": 1690.1,
+        "hard": 1706.62,
+        "exhard": 2044.98,
+        "fc": 2753.28
+      }
+    }
+  },
+  "Nothing but Theory": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": 1353.73,
+        "normal": 1428.57,
+        "hard": 1474.9,
+        "exhard": 1725.47,
+        "fc": 2136.01
+      }
+    }
+  },
+  "#The_Relentless": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": 1745.6,
+        "normal": 1780.54,
+        "hard": 1790.72,
+        "exhard": 2077.68,
+        "fc": 2723.71
+      }
+    }
+  },
+  "HYENA": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": 1654.32,
+        "normal": 1688.51,
+        "hard": 1697.69,
+        "exhard": 1985.13,
+        "fc": 2593.92
+      }
+    }
+  },
+  "A MINSTREL ～ ver. short-scape ～": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": 1524.61,
+        "normal": 1556.95,
+        "hard": 1567.38,
+        "exhard": 1809.07,
+        "fc": 2185.42
+      }
+    }
+  },
+  "蛇神": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": 1672.33,
+        "normal": 1725.98,
+        "hard": 1746.49,
+        "exhard": 2026.01,
+        "fc": 2580.62
+      }
+    }
+  },
+  "CaptivAte～浄化～": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": 1520.11,
+        "normal": 1560.41,
+        "hard": 1573.92,
+        "exhard": 1807.89,
+        "fc": 2281.19
+      }
+    }
+  },
+  "INAZUMA": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": null,
+        "normal": null,
+        "hard": null,
+        "exhard": null,
+        "fc": null
+      }
+    }
+  },
+  "garden": {
+    "SP": {
+      "LEGGENDARIA": {
+        "easy": 1439.52,
+        "normal": 1494.39,
+        "hard": 1511.33,
+        "exhard": 1786.5,
+        "fc": 2288.96
+      }
+    }
+  }
+}

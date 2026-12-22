@@ -1,0 +1,9 @@
+{
+  "resolution": [1920, 1080],
+  "sp_badge": [20, 125, 158, 218],
+  "selected_row": [1215, 515, 1850, 565],
+  "selected_row_subrects": {
+    "level_badge": [20, 4, 92, 46],
+    "song_title": [94, 4, 598, 46]
+  }
+}

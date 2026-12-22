@@ -1,0 +1,36 @@
+# Build and runtime artifacts
+dist/
+build/
+release/
+__pycache__/
+*.pyc
+*.log
+*.bak
+
+# Local settings and fetched data
+/config.json
+.env
+/data/chart_cache/
+/data/textage_cache/
+/data/song_db.json
+/data/debug_*
+/data/*_report.json
+/data/*_remaining.json
+
+# Third-party sources
+titletbl.js
+actbl.js
+bms2jsh.js
+a_amuro.html
+cpi_scores.html
+infnotebook/
+
+# Root captures only
+/*.png
+/*.jpg
+/*.jpeg
+/*.heic
+/*.mov
+
+debug_*/
+AGENTS.md
