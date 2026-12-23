@@ -1,6 +1,7 @@
 """Single-worker Textage import. Feed request() from the recognition poll."""
 from concurrent.futures import Future
 import json
+from html import unescape
 from pathlib import Path
 from app_paths import runtime_root
 import re
@@ -19,6 +20,8 @@ CASE_TITLES = {"shooting star", "take me higher", "zenith"}
 
 
 def normalize(name):
+    name = re.sub(r"&(?:#\d+|#[xX][\da-fA-F]+|[A-Za-z][A-Za-z0-9]+);",
+                  lambda m: unescape(m[0]), name)
     text = unicodedata.normalize("NFKC", name).strip()
     folded = text.casefold()
     return text if folded in CASE_TITLES else folded
@@ -69,6 +72,17 @@ def matches_title(title, key, index):
     return page in index and other in index and index[page] == index[other]
 
 
+def page_problem(charts, base, page_key, index, diff):
+    """Validate page identity separately from availability of the requested SP chart."""
+    for chart in charts.values():
+        if not (matches_title(chart["song"], base, index) or
+                (page_key != base and matches_title(chart["song"], page_key, index))):
+            return "title"
+        if not all(chart["checks"].values()):
+            return "integrity"
+    return None if diff in charts else "difficulty"
+
+
 class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, *args):
         return None
@@ -109,6 +123,7 @@ class TextageAutoFetcher:
         self.failure_messages = {}
         self.failed = {}
         self.done = set()
+        self._separate_leg = set()
         self.next_fetch = 0
         self.timeout = 5.0
         self._http_deadline = None
@@ -145,6 +160,8 @@ class TextageAutoFetcher:
 
     def request(self, song, diff, *, enabled=False):
         """Repeat while selection is stable. OFF permits only explicit local imports."""
+        if diff == "X":
+            diff = "LEGGENDARIA"
         key = normalize(song)
         target = (key, diff, enabled is True)
         with self.lock:
@@ -154,13 +171,13 @@ class TextageAutoFetcher:
                 self._queued = None
                 self.pending, self.since = target, now
                 self._local_miss = self._network_ready = False
-                if key in self.failed:
-                    self.status = self.failure_messages[key]
+                if (key, diff) in self.failure_messages:
+                    self.status = self.failure_messages[key, diff]
                 elif (key, diff) in self.done:
                     self.status = f"取得完了: {song}"
                 else:
                     self.status = f"待機中（滞在待ち）: {song}" if enabled and key and diff else "待機中"
-            if not key or not diff or key in self.failed or (key, diff) in self.done:
+            if not key or not diff or (key, diff) in self.failure_messages or (key, diff) in self.done:
                 return
             # Disk reads need no debounce. A queued selection may already have
             # settled by the time the previous HTTP call returns.
@@ -184,7 +201,7 @@ class TextageAutoFetcher:
                 self._running = False
                 self._queued = None
                 self.failed[key] = type(exc).__name__
-                self.status = self.failure_messages[key] = f"失敗: {song} (起動 / {type(exc).__name__})"
+                self.status = self.failure_messages[key, diff] = f"失敗: {song} (起動 / {type(exc).__name__})"
             return delay
 
     def _drain(self):
@@ -196,9 +213,9 @@ class TextageAutoFetcher:
                 target, song = self._queued
                 self._queued = None
                 key, diff, enabled = target
-                if key in self.failed or (key, diff) in self.done:
+                if (key, diff) in self.failure_messages or (key, diff) in self.done:
                     if self.pending is target:
-                        self.status = self.failure_messages.get(key, f"取得完了: {song}")
+                        self.status = self.failure_messages.get((key, diff), f"取得完了: {song}")
                     continue
                 self._network_ready = enabled and self.clock() >= max(
                     self.since + self.debounce, self.next_fetch)
@@ -210,6 +227,21 @@ class TextageAutoFetcher:
                 with self.lock:
                     if self.pending is target:
                         self.status = f"失敗: {song} (完了通知エラー)"
+
+    def _report_mismatch(self, tag, song, diff, charts, reason):
+        record = dict(tag=tag, reason=reason, expected=dict(title=song, difficulty=diff),
+                      actual=dict(titles=sorted({v["song"] for v in charts.values()}),
+                                  difficulties=sorted(charts),
+                                  failed_checks={k: [n for n, ok in v["checks"].items() if not ok]
+                                                 for k, v in charts.items() if not all(v["checks"].values())}))
+        try:
+            with (self.data / "debug_chart_mismatch.log").open("a", encoding="utf8") as log:
+                log.write(json.dumps(record, ensure_ascii=False) + "\n")
+        except OSError:
+            pass
+        if reason == "difficulty":
+            raise ValueError("SP譜面未収録: " + diff)
+        raise ValueError("Chart mismatch: " + reason)
 
     def _run(self, target, song):
         key, diff, enabled = target
@@ -228,17 +260,35 @@ class TextageAutoFetcher:
                 return
             stage = "インデックス読込"
             index = json.loads((self.data / "textage_index.json").read_text("utf-8-sig"))
-            page_key = lookup_key(key, index)
+            # X is a client-side selector (a + kuro), not a different HTTP URL.
+            # Prefer the shared page. Some older indices have a distinct † page.
+            leg = diff == "LEGGENDARIA"
+            base = key.removesuffix("†").rstrip() if leg else key
+            page_key = lookup_key(base, index)
+            dagger = page_key + "†"
+            if leg and dagger in index:
+                def cached(name):
+                    tag = index.get(name, {}).get("tag", "")
+                    return bool(re.fullmatch(r"[A-Za-z0-9_-]+", tag) and
+                                any((self.data / "textage_cache" / (prefix + tag + ".html")).is_file()
+                                    for prefix in ("", "failed_")))
+
+                if (page_key not in index or key in self._separate_leg
+                        or (cached(dagger) and not cached(page_key))):
+                    page_key = dagger
+            separate = leg and page_key == dagger
             matches = [v for name, v in index.items() if normalize(name) == page_key]
             if not matches:
                 with self.lock:
                     if self.pending is not target:
                         return
                     self.failed[key] = "NotIndexed"
-                    self.failure_messages[key] = f"失敗: インデックス未登録: {song}"
-                    self.status = self.failure_messages[key]
+                    self.failure_messages[key, diff] = f"失敗: インデックス未登録: {song}"
+                    self.status = self.failure_messages[key, diff]
                 return
-            entry, = matches
+            entry = matches[0]
+            if any(v != entry for v in matches[1:]):
+                raise ValueError("Ambiguous index entry")
             tag, version = entry["tag"], entry["version_dir"]
             if not all(re.fullmatch(r"[A-Za-z0-9_-]+", v) for v in (tag, version)):
                 raise ValueError("Invalid index path")
@@ -246,7 +296,20 @@ class TextageAutoFetcher:
             if entry.get("url", url) != url:
                 raise ValueError("Unexpected score URL")
             path = self.data / "textage_cache" / (tag + ".html")
-            if path.is_file():
+            # Reuse a repaired first-failure sample only if it now validates.
+            recovered = None
+            failed_path = path.with_name("failed_" + path.name)
+            if not path.is_file() and failed_path.is_file():
+                try:
+                    candidate = extract_all(decode(failed_path.read_bytes()))
+                    problem = page_problem(candidate, base, page_key, index, diff)
+                    if problem is None or not enabled or (problem == "difficulty" and leg and dagger in index):
+                        recovered = candidate
+                except (ValueError, OSError):
+                    pass
+            if recovered is not None:
+                stage = "HTML解析"
+            elif path.is_file():
                 stage = "HTML読込"
                 raw = path.read_bytes()
             else:
@@ -278,14 +341,19 @@ class TextageAutoFetcher:
                 if self.pending is not target:
                     return
                 self.status = f"解析中: {song}"
-            charts = extract_all(decode(raw))
-            if diff not in charts or not all((matches_title(c["song"], key, index) or
-                    (page_key != key and normalize(c["song"]) == page_key)) and
-                    all(c["checks"].values()) for c in charts.values()):
-                raise ValueError("Chart mismatch")
+            charts = recovered if recovered is not None else extract_all(decode(raw))
+            problem = page_problem(charts, base, page_key, index, diff)
             with self.lock:
                 if self.pending is not target:
                     return
+            if problem:
+                if problem == "difficulty" and leg and not separate and dagger in index and index[dagger] != entry:
+                    self._separate_leg.add(key)
+                    return self._run(target, song)
+                self._report_mismatch(tag, song, diff, charts, problem)
+            if separate or (leg and key != base):
+                # Never overwrite regular charts from a dedicated page.
+                charts = {diff: charts[diff]}
             if fetched:
                 stage = "HTML保存"
                 path.parent.mkdir(exist_ok=True)
@@ -335,8 +403,8 @@ class TextageAutoFetcher:
                 if self.pending is not target:
                     return
                 self.failed[key] = type(exc).__name__
-                self.failure_messages[key] = f"失敗: {song} ({stage} / {reason}{save_error})"
-                self.status = self.failure_messages[key]
+                self.failure_messages[key, diff] = f"失敗: {song} ({stage} / {reason}{save_error})"
+                self.status = self.failure_messages[key, diff]
             return
         with self.lock:
             if self.pending is not target:

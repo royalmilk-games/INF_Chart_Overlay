@@ -59,7 +59,7 @@ def expand(array, base, size):
         if ref:
             index = int(ref[1])
             bars.append(base[index] if 0 < index < len(base) else None)
-        elif not token or token in ('""', "''", "null", "undefined"):
+        elif not token or token in ('""', "''", "null", "undefined", "0"):
             bars.append(None)
         elif re.fullmatch(r'"[#@A-Za-z0-9+/_-]+"', token):
             bars.append(token[1:-1])
@@ -142,6 +142,7 @@ def count_bar(bar, length=384):
 
 
 def measure_lengths(header, size):
+    header = re.sub(r"\bmeasure\b", str(size), header)
     default = 384
     values = [0] * (size + 1)
     pattern = (r"\bLNDEF\s*=\s*(\d+)|"
@@ -167,6 +168,7 @@ def measure_lengths(header, size):
 
 
 def tempo_events(text, size):
+    text = re.sub(r"\bmeasure\b", str(size), text)
     events = {}
     pattern = (r"((?:\btc\s*\[\s*\d+\s*\]\s*=\s*)+)"
                r"(\[[^\]]*\]|tc\s*\[\s*\d+\s*\])")
@@ -226,6 +228,17 @@ def sp_source(text, branch=0):
     raise ValueError("Unclosed SP branch")
 
 
+def charge_number(match):
+    # Only literal positive sums and ratios, never evaluate JavaScript.
+    total = 0
+    for term in match[1].split("+"):
+        n, divider, d = term.partition("/")
+        if divider and not int(d):
+            raise ValueError("Invalid charge denominator")
+        total += int(n) / int(d) if divider else int(n)
+    return str(total)
+
+
 def decode_measures(body, base, size, lengths=None, inherited=None, save_charges=None):
     """Read array literals and indexed assignments without executing JavaScript."""
     size = measure_extent(body, size)
@@ -234,17 +247,40 @@ def decode_measures(body, base, size, lengths=None, inherited=None, save_charges
     bars.extend([None] * (size + 1 - len(bars)))
     charges.extend([None] * (size + 1 - len(charges)))
     body = re.sub(r"\b(sp|c1)\s*\[\s*(\d+)\s*\]", r"\1[\2]", body)
+    # Only bind a literal when the JS explicitly assigns that array to sp.
+    # Never infer SP from an unused variable or execute the source.
+    aliases = {}
     for statement in body.split(";"):
         statement = statement.strip()
         # Some charts clear one unused slot beyond the last measure.
         if not statement:
             continue
+        # Display hints do not add notes. An empty slot zero is a sentinel.
+        if re.fullmatch(r'(?:sp\[0\]\s*=\s*""|hcn\s*=\s*[01]|'
+                        r'(?:sc32(?:base)?\[\d+\]\s*=\s*)+\d+)', statement):
+            continue
         if re.fullmatch(r"(?:var\s+)?c1\s*=\s*(?:\[\s*\]|new\s+Array\(\s*\))", statement):
             charges = [None] * (size + 1)
             continue
-        array = re.fullmatch(r"(?:var\s+)?sp\s*=\s*\[(.*?)\]", statement, re.S)
+        array = re.fullmatch(
+            r"(?:(?:var|let|const)\s+)?(\w+)\s*=\s*(?:\[(.*?)\]|new\s+Array\s*\((.*?)\))",
+            statement, re.S)
         if array:
-            bars = expand(array[1], bars, size)
+            name, literal, args = array.groups()
+            if name != "sp" and (name in ("c1", "dp") or not re.search(
+                    r"\bsp\s*=\s*" + re.escape(name) + r"\s*(?:;|$)", body)):
+                raise ValueError("Unsupported SP array")
+            if args is not None:
+                literal = "" if args.strip().isdigit() else args
+            values = expand(literal, bars, size)
+            if name == "sp":
+                bars = values
+            else:
+                aliases[name] = values
+            continue
+        bind = re.fullmatch(r"(?:var\s+)?sp\s*=\s*(\w+)", statement)
+        if bind and bind[1] in aliases:
+            bars = aliases[bind[1]]
             continue
         *targets, value = map(str.strip, statement.split("="))
         if not targets:
@@ -257,12 +293,15 @@ def decode_measures(body, base, size, lengths=None, inherited=None, save_charges
                 raise ValueError("Invalid SP assignment")
             values = bars if ref[1] == "sp" else charges
             source = re.fullmatch(ref[1] + r"\[\s*(\d+)\s*\]", value)
-            if value in ("null", "undefined"):
+            if value in ("null", "undefined") or (values is bars and value == "0"):
                 item = None
             elif source:
                 index = int(source[1])
                 item = values[index] if 0 < index <= size else None
             else:
+                if values is charges and ("+" in value or "/" in value):
+                    value = re.sub(r"(?<=[\[,])\s*(\d+(?:\s*[+/]\s*\d+)+)\s*(?=[,\]])",
+                                   charge_number, value)
                 item = json.loads(value)
                 if not isinstance(item, str if values is bars else list):
                     raise ValueError("Invalid measure literal")
@@ -276,7 +315,8 @@ def decode_measures(body, base, size, lengths=None, inherited=None, save_charges
     for row, events in zip(rows, charges[1:]):
         for event in events or ():
             if (not isinstance(event, list) or len(event) not in (2, 3, 4)
-                    or not all(type(n) is int for n in event)):
+                    or not all(type(n) is int or (i in (1, 2) and type(n) is float
+                           and 0 <= n < float("inf")) for i, n in enumerate(event))):
                 raise ValueError("Unsupported charge note")
             code = event[0]
             lanes = (code,) if code < 10 else divmod(code, 10)
@@ -289,17 +329,36 @@ def decode_measures(body, base, size, lengths=None, inherited=None, save_charges
     return bars, rows
 
 
+# Difficulty-specific settings can appear before if(k) or after notes=.
+SETTING = re.compile(
+    r'\s*(?:(?:bpm\s*=\s*(?:"[^"]*"|\x27[^\x27]*\x27|\d+(?:\.\d+)?)|'
+    r'(?:measure|LNDEF)\s*=\s*\d+|tc\s*=\s*\[\s*\]|'
+    r'(?:(?:tc|ln)\s*\[\s*(?:\d+|measure)\s*\]\s*=\s*)+'
+    r'(?:\[[^\]]*\]|\d+|LNDEF|tc\s*\[\s*\d+\s*\]))\s*;\s*)+')
+
+
 def extract_all(text):
     """Decode SP only. l is Light (NORMAL), not LEGGENDARIA."""
     header, rest = sp_source(text)
     # Some pages put a separate kuro SP/DP pair before the regular charts.
-    standalone = bool(re.search(r"if\s*\(\s*kuro\s*\)\s*\{\s*$", header))
+    standalone = re.search(
+        r"if\s*\(\s*kuro\s*\)\s*\{\s*(?:hcn\s*=\s*1\s*;\s*)?(?:measure\s*=\s*(\d+)\s*;\s*)?$",
+        header)
     if standalone:
         special = re.fullmatch(r"if\s*\(\s*a\s*\)\s*\{([^{}]*)\}", rest)
         if not special:
             raise ValueError("Unsupported kuro SP branch")
         _, regular = sp_source(text, 1)
         rest = regular + "\nif(leg){" + special[1] + "}"
+
+    overrides = {}
+    def collect_settings(m):
+        if not SETTING.fullmatch(m[2]):
+            return m[0]
+        overrides[m[1]] = overrides.get(m[1], "") + m[2]
+        return ""
+    header = re.sub(r"\bif\s*\(\s*(l|a|kuro|g)\s*\)\s*\{([^{}]*)\}",
+                    collect_settings, header)
 
     def field(name, pattern):
         found = re.search(r"(?<![\w$.])" + name + r"\s*=\s*(" + pattern + r")\s*[,;]", header)
@@ -312,20 +371,32 @@ def extract_all(text):
     if not title:
         raise ValueError("Empty title")
     bpm = field("bpm", quoted + r"|\d+(?:\.\d+)?").strip("'\"")
-    size = int(field("measure", r"\d+"))
-    declared_size = size
-    size = measure_extent(rest, size)
+    # X sets both a and kuro in bms2jsh. Do not count the common chart's
+    # extra trailing bar when the ANOTHER branch declares a shorter range.
+    measure = field("measure", r"(?:\(\s*a\s*\)|a)\s*\?\s*\d+\s*:\s*\d+|\d+")
+    sizes = [int(n) for n in re.findall(r"\d+", measure)]
+    if not all(1 <= n <= 4096 for n in sizes):
+        raise ValueError("Invalid measure count")
+    # A rendered pickup b(0) occupies its own slot. Shift both array
+    # references and indexed overrides into the decoder's 1-based space.
+    if re.search(r"\bb\(\s*0\s*\)", text) and "sp[0]" in rest:
+        rest = re.sub(r"\b(sp|c1)\[(\d+)\]",
+                      lambda m: f"{m[1]}[{int(m[2])+1}]", rest)
+        rest = re.sub(r"\bsp\s*=\s*\[", "sp=[,", rest)
+        sizes = [n + 1 for n in sizes]
+    extent = measure_extent(regular if standalone else rest, max(sizes))
     limits = [float(n) for n in re.findall(r"\d+(?:\.\d+)?", bpm)]
     if not limits:
         raise ValueError("Invalid bpm")
-    tempos = []
-    series = measure_bpms(header, size, limits[0], tempos)
-    tempos.extend(series)
     names = {"l": "NORMAL", "a": "ANOTHER", "leg": "LEGGENDARIA",
              "leggendaria": "LEGGENDARIA", "kuro": "LEGGENDARIA"}
     charts = {}
     states = {}
-    lengths = measure_lengths(header, size)
+    timing = {}
+    default_limits = limits
+    # Only explicit difficulty selectors; x is also used for bar numbers.
+    rest = re.sub(r"""if\s*\(\s*(?:X|char2\s*===?\s*["']X["']|a\s*&&\s*kuro)\s*\)""",
+                  "if(kuro)", rest)
     rest = re.sub(r"'([#@A-Za-z0-9+/_-]+)'", r'"\1"', rest)
     record = re.compile(r"(?:var\s+)?notes\s*=\s*(\d+)\s*[,;]\s*(.*)", re.S)
     # A nested kuro block provides its own chart inside ANOTHER.
@@ -351,7 +422,7 @@ def extract_all(text):
         declared = int(match[1])
         # X selects ANOTHER plus kuro. A separate outer kuro branch starts clean.
         condition = sections[i-1].lower() if i else ""
-        parent = "ANOTHER" if condition == "nested_kuro" else "HYPER"
+        parent = "ANOTHER" if condition in ("nested_kuro", "kuro") and "ANOTHER" in states else "HYPER"
         if condition == "pty":
             parent = "BEGINNER"
         if condition == "g":
@@ -359,13 +430,48 @@ def extract_all(text):
         if standalone and condition == "leg":
             parent = None
         base, inherited = states.get(parent, ([], []))
+        payload = match[2]
+        settings = overrides.get("kuro" if diff == "LEGGENDARIA" else condition, "")
+        prefix = SETTING.match(payload)
+        if prefix:
+            settings += prefix[0]
+            payload = payload[prefix.end():]
+        declared_size = sizes[0] if diff in ("ANOTHER", "LEGGENDARIA") else sizes[-1]
+        size = declared_size if len(sizes) == 2 else extent
+        local = re.findall(r"\bmeasure\s*=\s*(\d+)", settings)
+        if standalone and diff == "LEGGENDARIA" and standalone[1]:
+            local.append(standalone[1])
+        if local:
+            size = declared_size = int(local[-1])
+        elif parent in ("NORMAL", "ANOTHER", "BEGINNER") and parent in charts:
+            size = declared_size = charts[parent]["measures"]
+        elif overrides or re.search(r"\bmeasure\s*=", rest):
+            # A longer sibling must not inflate this chart's trailing bars.
+            size = measure_extent(payload, declared_size)
+        if not 1 <= size <= 4096:
+            continue
+        context, limits = timing.get(parent, (header, default_limits))
+        context += "\n" + settings
+        bpm_values = re.findall(r"\bbpm\s*=\s*([^;]+)", settings)
+        if bpm_values:
+            limits = [float(n) for n in re.findall(r"\d+(?:\.\d+)?", bpm_values[-1])]
+            if not limits:
+                continue
+        lengths = measure_lengths(context, size)
+        tempos = []
+        tempo_source = re.split(r"\btc\s*=\s*\[\s*\]\s*;", context)[-1]
+        series = measure_bpms(tempo_source, size, limits[0], tempos)
+        tempos.extend(series)
+        timing[diff] = context, limits
         charges = []
         try:
-            bars, rows = decode_measures(match[2], base, size, lengths, inherited, charges)
+            body = re.sub(r"\[\s*measure\s*\]", f"[{size}]", payload)
+            bars, rows = decode_measures(body, base, size, lengths, inherited, charges)
         except ValueError:
             # A broken optional difficulty need not invalidate its siblings.
             continue
         states[diff] = bars, charges
+        rows = rows[:size]
         lanes = dict(zip(LANES, map(sum, zip(*rows))))
         density = list(map(sum, rows))
         scratch = [row[0] for row in rows]

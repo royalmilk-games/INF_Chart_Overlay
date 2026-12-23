@@ -25,7 +25,7 @@ class RecogSnapshot:
 def normalize_difficulty(raw: str | None) -> str | None:
     s = (raw or "").strip().upper()
     return {"B": "BEGINNER", "N": "NORMAL", "H": "HYPER", "A": "ANOTHER",
-            "L": "LEGGENDARIA", "LEG": "LEGGENDARIA"}.get(s, s or None)
+            "X": "LEGGENDARIA", "L": "LEGGENDARIA", "LEG": "LEGGENDARIA"}.get(s, s or None)
 
 
 def _validate_frame(frame: object) -> np.ndarray | None:

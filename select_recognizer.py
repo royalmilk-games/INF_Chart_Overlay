@@ -1,5 +1,5 @@
 """Static 1080p RGB music-select recognition. No capture or result-screen APIs."""
-import os
+import ocr_worker
 import difflib
 import unicodedata
 from functools import lru_cache
@@ -8,7 +8,6 @@ import tempfile
 import json
 import pickle
 import pickletools
-import sys
 import subprocess
 from pathlib import Path
 from app_paths import runtime_root
@@ -40,7 +39,7 @@ def color_masks(rgb, *, dim=False):
         "HYPER": (h >= 8) & (h <= 35),
         "NORMAL": (h >= 90) & (h <= 115) & (v >= (52 if dim else 210)),
         "BEGINNER": (h >= 40) & (h <= 85),
-        "LEGGENDARIA": (h >= 145) & (h <= 172),
+        "LEGGENDARIA": (h >= 130) & (h <= 172),
     }
     return {key: eligible & band for key, band in bands.items()}
 
@@ -48,53 +47,6 @@ def color_masks(rgb, *, dim=False):
 def tight(mask):
     x, y, w, h = cv2.boundingRect(mask)
     return mask[y:y+h, x:x+w]
-
-
-PS = r"""
-# Decode a single in-memory PNG; emit only JSON.
-$ErrorActionPreference = 'Stop'
-[Console]::OutputEncoding = [Text.UTF8Encoding]::new($false)
-Add-Type -AssemblyName System.Runtime.WindowsRuntime
-Add-Type -AssemblyName System.Drawing
-$engineType = [Windows.Media.Ocr.OcrEngine,Windows.Foundation,ContentType=WindowsRuntime]
-$languages = @($engineType::AvailableRecognizerLanguages)
-
-if (!$languages.Count) { throw 'No OCR languages available' }
-$decoderType = [Windows.Graphics.Imaging.BitmapDecoder,Windows.Graphics.Imaging,ContentType=WindowsRuntime]
-$bitmapType = [Windows.Graphics.Imaging.SoftwareBitmap,Windows.Graphics.Imaging,ContentType=WindowsRuntime]
-$resultType = [Windows.Media.Ocr.OcrResult,Windows.Foundation,ContentType=WindowsRuntime]
-$asTask = [System.WindowsRuntimeSystemExtensions].GetMethods() | Where-Object {
-    $_.Name -eq 'AsTask' -and $_.IsGenericMethod -and $_.GetParameters().Count -eq 1 -and
-    $_.GetParameters()[0].ParameterType.Name -eq 'IAsyncOperation' + [char]96 + '1'
-} | Select-Object -First 1
-
-function Wait-OcrOperation($operation, [type]$type) {
-    $task = $asTask.MakeGenericMethod($type).Invoke($null, @($operation))
-    $task.GetAwaiter().GetResult()
-}
-
-function Read-OcrImage($stream) {
-    $stream.Position = 0
-    $random = [System.IO.WindowsRuntimeStreamExtensions]::AsRandomAccessStream($stream)
-    try {
-        $decoder = Wait-OcrOperation ($decoderType::CreateAsync($random)) $decoderType
-        $bitmap = Wait-OcrOperation ($decoder.GetSoftwareBitmapAsync()) $bitmapType
-        try {
-            foreach ($tag in 'ja','en-US') {
-                $language = $languages | Where-Object { $_.LanguageTag -eq $tag }
-                if (!$language) { throw "Missing language $tag" }
-                $engine = $engineType::TryCreateFromLanguage($language)
-                $result = Wait-OcrOperation ($engine.RecognizeAsync($bitmap)) $resultType
-                $outputs[$tag] = [string]$result.Text
-            }
-        } finally { $bitmap.Dispose() }
-    } finally { $random.Dispose() }
-}
-$png = [IO.File]::ReadAllBytes($env:INF_OCR_PNG)
-$outputs = @{}
-Read-OcrImage ([IO.MemoryStream]::new($png))
-$outputs | ConvertTo-Json -Compress
-"""
 
 
 def normalize(text):
@@ -205,7 +157,14 @@ def title_ink(title):
     light = (low > 110) | ((low >= 75) & (high >= 160) & (high - low <= 130))
     # Ignore broad, bright bands without a local dark edge.
     floor = cv2.erode(low, np.ones((13, 13), np.uint8))
-    return light & (low - floor >= 42)
+    hue, sat, val = cv2.split(cv2.cvtColor(rgb, cv2.COLOR_RGB2HSV))
+    red = rgb[:, :, 0]
+    pink = ((hue >= 145) & (hue <= 178) & (sat >= 45) & (val >= 115)
+            & (cv2.subtract(red, rgb[:, :, 1]) > 25))
+    # A blue backdrop can have the same minimum channel as the pink fill.
+    red_floor = cv2.erode(red, np.ones((13, 13), np.uint8))
+    blue = (hue >= 85) & (hue <= 130) & (sat >= 45)
+    return (light & ~blue & (low - floor >= 42)) | (pink & (red - red_floor >= 42))
 
 
 def dim_ink(title):
@@ -240,12 +199,15 @@ def windows_ocr(title):
     with tempfile.TemporaryDirectory(prefix="inf_ocr_") as tmp:
         png = Path(tmp) / "title.png"
         gray.resize((gray.width*3, gray.height*3), Image.Resampling.BICUBIC).save(png)
-        raw = subprocess.check_output(
-            ["powershell.exe", "-NoProfile", "-NonInteractive", "-Command", PS],
-            env={**os.environ, "INF_OCR_PNG": str(png)}, stdin=subprocess.DEVNULL,
-            creationflags=subprocess.CREATE_NO_WINDOW if sys.platform == "win32" else 0,
-            timeout=30, stderr=subprocess.PIPE)
-    return json.loads(raw.decode("utf-8-sig"))
+        return ocr_worker.worker.recognize(png)
+
+
+def warm_ocr():
+    try:
+        windows_ocr(np.zeros((24, 80), dtype=np.uint8))
+    except (OSError, ValueError, subprocess.SubprocessError):
+        # Startup is best effort. Real requests retry with a fresh worker.
+        pass
 
 
 def ocr_title(title, debug=None, *, difficulty=None, level=None):
@@ -302,6 +264,68 @@ def log_hold(result, debug, title):
         path.write_text(json.dumps(debug, ensure_ascii=False), encoding="utf-8")
     except OSError:
         pass
+
+
+@lru_cache(maxsize=1)
+def center_metadata():
+    from textage_auto_fetcher import normalize as index_key
+    index = json.loads((ROOT / "data/textage_index.json").read_bytes())
+    table = json.loads((ROOT / "center_metadata.json").read_bytes())
+    return {name: tuple(normalize(t) for t in table[tag])
+            for name in music_table()
+            if (tag := index.get(index_key(name), {}).get("tag")) in table}
+
+
+def center_read(rgb, colored=False):
+    low = rgb.min(axis=2)
+    edge = cv2.erode(low, np.ones((21, 21), np.uint8))
+    ink = (low >= 135) & (low - edge >= 45)
+    if colored:
+        red = rgb[:, :, 0]
+        floor = cv2.erode(red, np.ones((21, 21), np.uint8))
+        ink |= ((red >= 115) & (cv2.subtract(red, rgb[:, :, 1]) > 25)
+                & (red - floor >= 45))
+    if ink.sum() < 24:
+        return set()
+    return {normalize(v) for v in windows_ocr(ink.astype(np.uint8)*255).values() if v}
+
+
+def center_match(frame, rects, difficulty, level):
+    pool = level_candidates(difficulty, level)
+    if not pool:
+        return None
+    def read(part):
+        return center_read(crop(frame, rects["center_" + part]), part == "title")
+
+    titles = read("title")
+    exact = [n for n in pool if catalog()[n] and catalog()[n] in titles]
+    if len(exact) == 1:
+        return exact[0], 1.0, 1.0, "center_title"
+    genres = read("genre")
+    if not genres:
+        return None
+    artists = read("artist")
+    if not artists:
+        return None
+
+    def score(values, target):
+        return max((difflib.SequenceMatcher(None, v, target).ratio()
+                    for v in values if v and target), default=0.0)
+
+    metadata = center_metadata()
+    ranked = []
+    for name in pool:
+        if name in metadata:
+            genre, artist = metadata[name]
+            g, a = score(genres, genre), score(artists, artist)
+            ranked.append(((g + a) / 2, min(g, a), name))
+    if ranked:
+        ranked.sort(reverse=True)
+        top, weaker, name = ranked[0]
+        gap = top - (ranked[1][0] if len(ranked) > 1 else 0)
+        if top >= 0.90 and weaker >= 0.82 and gap >= 0.08 and (not exact or name in exact):
+            return name, top, gap, "center_metadata"
+    return None
 
 
 def recognize_select_image(img_rgb):
@@ -366,6 +390,15 @@ def recognize_select_image(img_rgb):
             result.update(songname=name, title_score=score, title_gap=gap,
                           method="ocr_fuzzy" if name else "ocr_rejected")
     if not result["songname"]:
+        if result["method"] in ("ocr_rejected", "no_title") and result["level"]:
+            try:
+                hit = center_match(img_rgb, rects, result["difficulty"], result["level"])
+            except (OSError, subprocess.SubprocessError, ValueError, KeyError, pickle.UnpicklingError):
+                hit = None
+            if hit:
+                name, score, gap, method = hit
+                result.update(songname=name, title_score=score, title_gap=gap, method=method)
+                return result
         log_hold(result, debug, title)
     return result
 

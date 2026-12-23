@@ -15,15 +15,19 @@ from zipfile import ZipFile
 
 from packaging.version import Version, InvalidVersion
 
-VERSION = "1.0"
-DEFAULTS = dict(check_on_startup=True, include_prerelease=False, github_repo="")
+VERSION = "1.1.0"
+DISPLAY_VERSION = VERSION.removesuffix(".0")
+DEFAULTS = dict(check_on_startup=True, include_prerelease=False, github_repo="royalmilk-games/INF_Chart_Overlay")
 EXE = "INF_Chart_Overlay.exe"
 LIMIT = 512 * 1024 * 1024
 
 
 def options(cfg):
     section = cfg.get("update")
-    return {**DEFAULTS, **(section if isinstance(section, dict) else {})}
+    settings = {**DEFAULTS, **(section if isinstance(section, dict) else {})}
+    if not settings["github_repo"]:
+        settings["github_repo"] = DEFAULTS["github_repo"]
+    return settings
 
 
 def choose(releases, repo, prerelease=False, current=VERSION):
@@ -33,7 +37,7 @@ def choose(releases, repo, prerelease=False, current=VERSION):
         if release.get("draft"):
             continue
         try:
-            version = Version(str(release.get("tag_name")))
+            version = Version(re.sub(r"^ver(?=[0-9])", "", str(release.get("tag_name")), flags=re.I))
         except InvalidVersion:
             continue
         if version <= best or (not prerelease and (version.is_prerelease or release.get("prerelease"))):

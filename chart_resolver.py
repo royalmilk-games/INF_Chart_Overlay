@@ -97,12 +97,22 @@ class ChartResolver:
     def resolve(self, songname: str, playmode: str = "SP", difficulty: str = "",
                 level: int | str | None = None) -> ChartData:
         mode, diff = playmode.upper(), difficulty.upper()
+        if diff == "X":
+            diff = "LEGGENDARIA"
         if mode != "SP":
             return ChartData(songname, mode, diff)
         song = _mapping(self.db.get(songname))
         entry = _mapping(song.get(mode)).get(diff)
+        title = songname
+        if diff == "LEGGENDARIA":
+            title = songname.removesuffix("†").rstrip()
+            other = title if title != songname else title + "†"
+            alternate = _mapping(self.db.get(other))
+            leg = _mapping(alternate.get(mode)).get(diff)
+            if not _mapping(entry).get("density") and _mapping(leg).get("density"):
+                song, entry = alternate, leg
         chart = _mapping(entry)
-        music = _mapping(self.musics.get(songname))
+        music = _mapping(self.musics.get(title))
         table_level = _mapping(music.get(mode)).get(diff)
         resolved_level = _level(level) or _level(chart.get("level")) or _level(table_level)
         source = "song_db" if isinstance(entry, dict) else (
@@ -110,7 +120,7 @@ class ChartResolver:
         return ChartData(
             songname, mode, diff,
             level=resolved_level,
-            cpi=self._cpi(songname, diff) if resolved_level == 12 else None,
+            cpi=self._cpi(title, diff) if resolved_level == 12 else None,
             version=song.get("version") or music.get("version"),
             bpm=chart.get("bpm"), total_notes=chart.get("total_notes"),
             scratch_notes=chart.get("scratch_notes"), chord_notes=chart.get("chord_notes"),

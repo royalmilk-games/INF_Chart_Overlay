@@ -26,7 +26,17 @@ def decode(raw):
     raise ValueError("Unsupported encoding")
 
 
-def parse(text, metadata=None):
+def build_center_metadata():
+    """Generate the offline overlay sidecar from the local title table."""
+    center = {}
+    for _ in parse(decode((ROOT / "titletbl.js").read_bytes())[0], center=center):
+        pass
+    path = ROOT / "center_metadata.json"
+    path.write_text(json.dumps(center, ensure_ascii=False), encoding="utf8")
+    assert json.loads(path.read_bytes()) == {tag: list(pair) for tag, pair in center.items()}
+
+
+def parse(text, metadata=None, center=None):
     body = re.search(r"titletbl\s*=\s*\{(.*?)\};", text, re.S)
     if not body:
         raise ValueError("Incomplete titletbl")
@@ -48,9 +58,13 @@ def parse(text, metadata=None):
         title = html.unescape(re.sub(r"</?[A-Za-z][^>]*>", "", "".join(fields[5:])))
         if not title.strip() or not re.fullmatch(r"s|[0-9]+", version):
             raise ValueError(f"Invalid entry: {tag}")
-        if metadata is not None:
+        if metadata is not None or center is not None:
             artist = html.unescape(re.sub(r"</?[A-Za-z][^>]*>", "", fields[4])).strip()
-            metadata[tag] = (normalize(title), artist)
+            if metadata is not None:
+                metadata[tag] = (normalize(title), artist)
+            if center is not None:
+                genre = html.unescape(re.sub(r"</?[A-Za-z][^>]*>", "", fields[3])).strip()
+                center[tag] = (genre, artist)
         yield normalize(title), dict(tag=tag, version_dir=version,
                                      url=f"https://textage.cc/score/{version}/{tag}.html")
 

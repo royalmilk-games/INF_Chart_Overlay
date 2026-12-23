@@ -8,10 +8,10 @@ import json
 import sys
 from math import isfinite
 
-from PyQt6.QtCore import QPointF, QIODevice, QSaveFile, Qt, QTimer, pyqtSignal
+from PyQt6.QtCore import QEvent, QPointF, QIODevice, QSaveFile, Qt, QTimer, pyqtSignal
 from PyQt6.QtGui import QColor, QFont, QPainter, QPen, QPolygonF
 from PyQt6.QtWidgets import (
-    QApplication,
+    QApplication, QSizePolicy,
     QStyle, QStyleOptionSpinBox, QStyleOptionComboBox,
     QButtonGroup, QGridLayout, QGroupBox, QSpinBox, QComboBox, QMenuBar,
     QDialog, QDialogButtonBox, QMessageBox,
@@ -647,7 +647,7 @@ class SettingsDialog(QDialog):
             w.save_capture(mode, self.spout_sender.text(), {
                 ("update", "check_on_startup"): self.check_start.isChecked(),
                 ("update", "include_prerelease"): self.prerelease.isChecked(),
-                **({("update", "github_repo"): ""} if "github_repo" not in w.cfg.get("update", {}) else {}),
+                ("update", "github_repo"): updater.options(w.cfg)["github_repo"],
                 ("display", "position"): pos,
                 ("display", "selected_items"): keys,
                 ("display", "auto_loop", "enabled"): enabled,
@@ -749,7 +749,7 @@ class SidePanel(QWidget):
     def __init__(self, overlay):
         super().__init__()
         self.overlay = overlay
-        self.setWindowTitle(f"INF_Chart_Overlay[ver{updater.VERSION}]")
+        self.setWindowTitle(f"INF_Chart_Overlay[ver{updater.DISPLAY_VERSION}]")
         self.setAttribute(Qt.WidgetAttribute.WA_ShowWithoutActivating)
         self.setMinimumWidth(420)
         layout = QVBoxLayout(self)
@@ -964,6 +964,66 @@ class SidePanel(QWidget):
 
 def countdown_text(seconds):
     return "" if seconds is None else f"{max(0.0, seconds):.1f}sec"
+
+
+class MarqueeTitle(QLabel):
+    def __init__(self, text):
+        super().__init__(text)
+        self.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred)
+        self.offset = 0.0
+        self.timer = QTimer(self)
+        self.timer.setInterval(33)
+        self.timer.timeout.connect(self.advance)
+        self.sync()
+
+    def setText(self, text):
+        if text != self.text():
+            super().setText(text)
+            self.sync()
+
+    def clear(self):
+        self.setText("")
+
+    def sync(self):
+        self.timer.stop()
+        self.offset = 0.0
+        self.span = self.fontMetrics().horizontalAdvance(self.text()) + 48
+        if (self.isVisible() and not self.window().isMinimized()
+                and 0 < self.contentsRect().width() < self.span - 48):
+            self.started = monotonic()
+            self.timer.start()
+        self.update()
+
+    def advance(self):
+        if not self.isVisible() or self.window().isMinimized():
+            self.sync()
+            return
+        phase = (monotonic() - self.started) % (1.2 + self.span / 40)
+        offset = max(0.0, phase - 1.2) * 40
+        if offset != self.offset:
+            self.offset = offset
+            self.update()
+
+    def event(self, event):
+        result = super().event(event)
+        if hasattr(self, "timer") and event.type() in (
+                QEvent.Type.Show, QEvent.Type.Hide, QEvent.Type.Resize, QEvent.Type.FontChange):
+            self.sync()
+        return result
+
+    def paintEvent(self, event):
+        if not self.timer.isActive():
+            return super().paintEvent(event)
+        painter = QPainter(self)
+        rect = self.contentsRect()
+        painter.setClipRect(rect)
+        painter.setPen(self.palette().windowText().color())
+        metrics = self.fontMetrics()
+        baseline = rect.y() + (rect.height() - metrics.height()) / 2 + metrics.ascent()
+        x = rect.x() - self.offset
+        for start in (x, x + self.span):
+            painter.drawText(QPointF(start, baseline), self.text())
+        painter.end()
 
 
 class ChartOverlayWindow(QWidget):
@@ -1280,7 +1340,7 @@ class ChartOverlayWindow(QWidget):
             f"background-color: {theme['badge_bg']}; color: {theme['badge_fg']}; "
             "padding: 2px 8px; border-radius: 4px;"
         )
-        self.title_label = QLabel("NO SONG DETECTED")
+        self.title_label = MarqueeTitle("NO SONG DETECTED")
         self.title_label.setTextFormat(Qt.TextFormat.PlainText)
         self.title_label.setFont(QFont(font_family, 14, QFont.Weight.Bold))
 
@@ -1305,6 +1365,7 @@ class ChartOverlayWindow(QWidget):
         self.countdown.setStyleSheet("color: #77D9E9;")
         self.countdown.setAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
         self.countdown.setFixedWidth(68)
+        self.countdown.hide()
         for label, sample in ((self.wait_title, "SELECTING..."), (self.countdown, "00.0sec")):
             font = label.font()
             while label.fontMetrics().horizontalAdvance(sample) > label.width() - 2 and font.pixelSize() > 8:
@@ -1499,6 +1560,7 @@ class ChartOverlayWindow(QWidget):
                    status.startswith(("待機中（", "取得中:", "解析中:")))
         label = self.wait_title if self.selecting or waiting else self.title_label
         if self.title_stack.currentWidget() is not label:
+            self.countdown.setVisible(label is self.wait_title)
             self.title_stack.setCurrentWidget(label)
         if status != self._last_fetch_status:
             self._last_fetch_status = status
@@ -1831,6 +1893,11 @@ def capture_provider(project_root, args):
 def main() -> None:
     project_root = runtime_root()
     app = QApplication(sys.argv)
+    from threading import Thread
+    from select_recognizer import warm_ocr
+    from ocr_worker import worker
+    app.aboutToQuit.connect(worker.close)
+    Thread(target=warm_ocr, name="ocr-warmup", daemon=True).start()
     provider = capture_provider(project_root, sys.argv)
     win = ChartOverlayWindow(project_root, frame_provider=provider, capture_mode="--capture" in sys.argv)
     if not win.capture_mode:

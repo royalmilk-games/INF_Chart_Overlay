@@ -1,5 +1,8 @@
 {
   "resolution": [1920, 1080],
+  "center_genre": [280, 260, 900, 320],
+  "center_title": [280, 315, 900, 415],
+  "center_artist": [280, 410, 900, 465],
   "sp_badge": [20, 125, 158, 218],
   "selected_row": [1215, 515, 1850, 565],
   "selected_row_subrects": {
