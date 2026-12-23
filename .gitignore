@@ -34,3 +34,8 @@ infnotebook/
 
 debug_*/
 AGENTS.md
+
+test_*.py
+debug_lane_detection.py
+make_sample_textage_sp.py
+test_win_ocr.ps1
