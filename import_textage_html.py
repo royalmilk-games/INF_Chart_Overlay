@@ -119,7 +119,12 @@ def count_bar(bar, length=384):
                 continue
             # bms2jsh.js consumes whole sextets even for a partial last group.
             group = 6 if scratch else 2
-            data = take((length + group * period - 1) // (group * period))
+            width = (length + group * period - 1) // (group * period)
+            # JS substring clips at EOF. Only unused trailing padding may be absent.
+            available = min(width, len(bar) - pos)
+            if available * group < slots:
+                raise ValueError(f"Invalid or truncated data: {bar}")
+            data = take(available)
             for i in range(slots):
                 value = ALPHABET.index(data[i // group])
                 if scratch:
@@ -341,10 +346,13 @@ def extract_all(text):
     """Decode SP only. l is Light (NORMAL), not LEGGENDARIA."""
     header, rest = sp_source(text)
     # Some pages put a separate kuro SP/DP pair before the regular charts.
-    standalone = re.search(
-        r"if\s*\(\s*kuro\s*\)\s*\{\s*(?:hcn\s*=\s*1\s*;\s*)?(?:measure\s*=\s*(\d+)\s*;\s*)?$",
-        header)
+    standalone = re.search(r"\bif\s*\(\s*kuro\s*\)\s*\{([^{}]*)$", header)
+    leg_settings = ""
     if standalone:
+        leg_settings = re.sub(r"^\s*hcn\s*=\s*1\s*;", "", standalone[1]).strip()
+        if leg_settings and not SETTING.fullmatch(leg_settings):
+            raise ValueError("Unsupported kuro settings")
+        header = header[:standalone.start()]
         special = re.fullmatch(r"if\s*\(\s*a\s*\)\s*\{([^{}]*)\}", rest)
         if not special:
             raise ValueError("Unsupported kuro SP branch")
@@ -352,6 +360,12 @@ def extract_all(text):
         rest = regular + "\nif(leg){" + special[1] + "}"
 
     overrides = {}
+    # Keep non-Light timing out of NORMAL, including loop-based ln assignments.
+    non_light = []
+    def collect_non_light(m):
+        non_light.append(m[1])
+        return ""
+    header = re.sub(r"\bif\s*\(\s*!\s*l\s*\)\s*\{([^{}]*)\}", collect_non_light, header)
     def collect_settings(m):
         if not SETTING.fullmatch(m[2]):
             return m[0]
@@ -432,6 +446,10 @@ def extract_all(text):
         base, inherited = states.get(parent, ([], []))
         payload = match[2]
         settings = overrides.get("kuro" if diff == "LEGGENDARIA" else condition, "")
+        if diff in ("HYPER", "ANOTHER", "LEGGENDARIA") and parent not in timing:
+            settings = "".join(non_light) + settings
+        if standalone and condition == "leg":
+            settings = leg_settings + settings
         prefix = SETTING.match(payload)
         if prefix:
             settings += prefix[0]
@@ -439,8 +457,6 @@ def extract_all(text):
         declared_size = sizes[0] if diff in ("ANOTHER", "LEGGENDARIA") else sizes[-1]
         size = declared_size if len(sizes) == 2 else extent
         local = re.findall(r"\bmeasure\s*=\s*(\d+)", settings)
-        if standalone and diff == "LEGGENDARIA" and standalone[1]:
-            local.append(standalone[1])
         if local:
             size = declared_size = int(local[-1])
         elif parent in ("NORMAL", "ANOTHER", "BEGINNER") and parent in charts:
@@ -450,7 +466,8 @@ def extract_all(text):
             size = measure_extent(payload, declared_size)
         if not 1 <= size <= 4096:
             continue
-        context, limits = timing.get(parent, (header, default_limits))
+        timing_parent = None if non_light and diff == "NORMAL" else parent
+        context, limits = timing.get(timing_parent, (header, default_limits))
         context += "\n" + settings
         bpm_values = re.findall(r"\bbpm\s*=\s*([^;]+)", settings)
         if bpm_values:

@@ -44,12 +44,14 @@ class SpRecognitionBridge:
         self.last_valid_sp: RecogSnapshot | None = None
         self.errors: list[str] = []
 
+        self._pending_change = False
         self._regions = None
         self._previous = None
         self._snapshot = None
         self._stable = None
         self._settle_at = 0.0
         self._retry_at = 0.0
+        self._motion_log_at = 0.0
         self._invalidate = Event()
 
     def invalidate(self):
@@ -85,16 +87,49 @@ class SpRecognitionBridge:
             levels = np.stack(list(color_masks(badge_rgb, dim=True).values()))
         badge = crops[0][:, :, :3]
         cyan = (badge[:, :, 0] < 80) & (badge[:, :, 1:].min(axis=2) > 180)
+        if (levels[-1].any() or (self._snapshot and self._snapshot.difficulty == "LEGGENDARIA")):
+            from select_recognizer import dark_title_structure
+            structure = dark_title_structure(title)
+            if np.count_nonzero(structure) >= 24:
+                mask = structure
         first = self._previous is None
         row_changed = False
         same = False
         now = monotonic()
+        prior = self._snapshot
+        if first:
+            self._pending_change = False
         if not first:
             delta = np.count_nonzero(mask != self._title_mask)
             area = np.count_nonzero(mask | self._title_mask)
             row_changed = delta >= max(24, .32 * area)
+            cyan_delta = np.count_nonzero(cyan != self._cyan)
+            if row_changed and cyan_delta < 40:
+                # Binary NCC against the fixed reference preserves slow drift.
+                # Constant masks have no variance and cannot confirm a match.
+                a, b = np.count_nonzero(mask), np.count_nonzero(self._title_mask)
+                n = mask.size
+                scale = (a * b * (n - a) * (n - b)) ** .5
+                corr = ((area - delta) * n - a * b) / scale if scale else 0.0
+                dropout = (prior and prior.difficulty == "LEGGENDARIA"
+                           and min(a, b) < .25 * area)
+                if corr >= .76:
+                    row_changed = False
+                elif dropout or corr > .48:
+                    if prior and not prior.songname and prior.difficulty == "LEGGENDARIA":
+                        # Weak changes must not move the deadline on each frame.
+                        row_changed = False
+                    elif not self._pending_change and prior and prior.songname:
+                        self._pending_change = True
+                        if now >= self._motion_log_at:
+                            from select_recognizer import log_hold
+                            log_hold(dict(method="moving", title_score=None, title_gap=None,
+                                          difficulty=prior.difficulty, level=prior.level), {}, None)
+                            self._motion_log_at = now + 1.0
+                        return prior, False
+            self._pending_change = False
             if area >= 24:
-                same = (not row_changed and np.count_nonzero(cyan != self._cyan) < 40
+                same = (not row_changed and cyan_delta < 40
                         and np.count_nonzero(levels != self._levels) < 32)
             else:
                 # With no usable lettering, keep retrying on changed input.
@@ -103,7 +138,7 @@ class SpRecognitionBridge:
             on_row_change()
         if first or row_changed:
             self._retry_at = 0.0
-        elif now < self._retry_at and self._snapshot is not None:
+        elif cyan_delta < 40 and now < self._retry_at and self._snapshot is not None:
             return self._snapshot, False
         force = False
         if not same:
@@ -124,9 +159,20 @@ class SpRecognitionBridge:
         self._snapshot = None
         previous_song = self.last_valid_sp
         observation, updated = self.poll(frame)
-        # Start the delay after the blocking OCR call finishes.
-        if observation.is_sp and observation.level is not None and not observation.songname:
-            self._retry_at = monotonic() + 0.5
+        if (not first and area >= 24 and not row_changed and prior and prior.songname
+                and observation.is_sp and not observation.songname and not observation.error
+                and observation.difficulty in (None, prior.difficulty)
+                and observation.level in (None, prior.level)):
+            # Retry after the settle interval even if the badge stays unchanged.
+            self._stable = 0
+            self._settle_at = monotonic() + 0.5
+            self._snapshot = prior
+            return prior, False
+        # Preserve the post-OCR backoff for ordinary charts.
+        if (observation.is_sp and not observation.songname
+                and (observation.level is not None or observation.difficulty == "LEGGENDARIA")):
+            # Include OCR time in the initial retry budget for locked charts.
+            self._retry_at = (now if observation.difficulty == "LEGGENDARIA" else monotonic()) + 0.5
         else:
             self._retry_at = 0.0
         if row_changed and observation.is_sp:

@@ -1,4 +1,4 @@
-# INF Chart Overlay ver1.1（1.1.0）
+# INF Chart Overlay ver1.1.1
 
 beatmania IIDX INFINITAS の選曲画面から曲名・難易度・レベルを読み取り、譜面や CPI データを表示する非公式の Windows アプリです。**シングルプレー（SP）専用**で、1920 × 1080 のゲーム映像に対応しています。
 
@@ -18,7 +18,7 @@ beatmania IIDX INFINITAS の選曲画面から曲名・難易度・レベルを�
 
 ## ダウンロードと起動
 
-1. このリポジトリの **Releases** から最新版の配布用 ZIP（例：`INF_Chart_Overlay_ver1.1.zip`）をダウンロードします。
+1. このリポジトリの **Releases** から最新版の配布用 ZIP（例：`INF_Chart_Overlay_ver1.1.1.zip`）をダウンロードします。
 2. 書き込み可能なフォルダに ZIP 全体を展開し、`INF_Chart_Overlay.exe` を起動します。実行ファイルと同梱フォルダは一緒に置いてください。
 3. 初期状態の譜面データベースは空です。必要に応じて操作パネルの「未登録曲の自動取得 (textage.cc)」をオンにしてください。
 

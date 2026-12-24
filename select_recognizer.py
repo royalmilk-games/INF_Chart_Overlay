@@ -41,6 +41,9 @@ def color_masks(rgb, *, dim=False):
         "BEGINNER": (h >= 40) & (h <= 85),
         "LEGGENDARIA": (h >= 130) & (h <= 172),
     }
+    if dim:
+        purple = bands["LEGGENDARIA"] & (s >= 38) & (v >= 32)
+        eligible[:, 11:-11] |= purple[:, 11:-11]
     return {key: eligible & band for key, band in bands.items()}
 
 
@@ -164,7 +167,16 @@ def title_ink(title):
     # A blue backdrop can have the same minimum channel as the pink fill.
     red_floor = cv2.erode(red, np.ones((13, 13), np.uint8))
     blue = (hue >= 85) & (hue <= 130) & (sat >= 45)
-    return (light & ~blue & (low - floor >= 42)) | (pink & (red - red_floor >= 42))
+    # Local red excess survives a cyan wave even below the HSV value cutoff.
+    excess = cv2.subtract(red, rgb[:, :, 1])
+    faint = (hue >= 145) & (hue <= 178) & (excess >= 8) & (val < 150)
+    if faint.any():
+        local = cv2.adaptiveThreshold(excess, 255, cv2.ADAPTIVE_THRESH_MEAN_C,
+                                      cv2.THRESH_BINARY, 17, -3)
+        pink_fill = faint & (local != 0)
+    else:
+        pink_fill = False
+    return pink_fill | (light & ~blue & (low - floor >= 42)) | (pink & (red - red_floor >= 42))
 
 
 def dim_ink(title):
@@ -177,11 +189,39 @@ def dim_ink(title):
     return mask
 
 
+def dark_title_structure(rgb):
+    # Track the ink independently of the moving band behind the letters.
+    r, g, b = cv2.split(rgb)
+    excess = cv2.subtract(r, g)
+    pink = (excess >= 6) & (b > g) & (r >= b) & (r < 150)
+    local = cv2.adaptiveThreshold(excess, 255, cv2.ADAPTIVE_THRESH_MEAN_C,
+                                  cv2.THRESH_BINARY, 17, -2)
+    return pink & (local != 0)
+
+
+def purple_digits(rgb):
+    # Stretch only purple contrast, so a bright cyan background cannot set the scale.
+    r, g, b = cv2.split(rgb)
+    hue = cv2.cvtColor(rgb, cv2.COLOR_RGB2HSV)[:, :, 0]
+    score = cv2.subtract(cv2.min(r, b), g)
+    score[(hue < 130) | (hue > 172) | (score < 4)] = 0
+    score[:, :11] = score[:, -11:] = 0
+    stretched = cv2.normalize(score, None, 0, 255, cv2.NORM_MINMAX)
+    return cv2.threshold(stretched, 0, 255, cv2.THRESH_BINARY | cv2.THRESH_OTSU)[1]
+
+
 def read_badge(rgb, dim=False):
     masks = color_masks(rgb, dim=dim)
     ratios = {key: float(mask.mean()) for key, mask in masks.items()}
     peak = max(ratios.values())
     winners = [key for key, value in ratios.items() if value == peak and peak > 0]
+    if dim and (not winners or winners == ["LEGGENDARIA"]):
+        digits = purple_digits(rgb)
+        if cv2.countNonZero(digits) >= 24:
+            level, score, gap = match_level(tight(digits))
+            if level:
+                return dict(difficulty="LEGGENDARIA", difficulty_score=float((digits > 0).mean()),
+                            level=level, level_score=score, level_gap=gap)
     if len(winners) != 1:
         return {}
     difficulty = winners[0]
@@ -216,10 +256,10 @@ def ocr_title(title, debug=None, *, difficulty=None, level=None):
         preferred = level_candidates(difficulty, level) if difficulty and level else ()
     except OSError:
         preferred = ()
-    rankings = [rank(texts[tag], catalog(), preferred) for tag in ("ja", "en-US")]
+    rankings = [rank(texts.get(tag, ""), catalog(), preferred) for tag in ("ja", "en-US")]
     ranked = max(rankings, key=lambda items: items[0][0] if items else -1)
     if debug is not None:
-        debug.update(raw_ocr={k: str(texts[k])[:256] for k in ("ja", "en-US")},
+        debug.update(raw_ocr={k: str(texts.get(k, ""))[:256] for k in ("ja", "en-US")},
                      candidates=ranked[:3])
     if not ranked:
         return None, None, None
@@ -256,11 +296,14 @@ def match(glyph, folder):
 
 def log_hold(result, debug, title):
     path = ROOT / "data/debug_ocr_hold.log"
+    debug.setdefault("reason", result["method"])
+    debug.setdefault("center_ocr", {})
     debug.update(method=result["method"], score=result["title_score"],
                  gap=result["title_gap"], level=result["level"], difficulty=result["difficulty"])
     try:
         path.parent.mkdir(exist_ok=True)
-        Image.fromarray(title).save(path.with_suffix(".png"))
+        if title is not None:
+            Image.fromarray(title).save(path.with_suffix(".png"))
         path.write_text(json.dumps(debug, ensure_ascii=False), encoding="utf-8")
     except OSError:
         pass
@@ -290,22 +333,31 @@ def center_read(rgb, colored=False):
     return {normalize(v) for v in windows_ocr(ink.astype(np.uint8)*255).values() if v}
 
 
-def center_match(frame, rects, difficulty, level):
-    pool = level_candidates(difficulty, level)
+def center_match(frame, rects, difficulty, level, debug=None):
+    if level is None and difficulty == "LEGGENDARIA":
+        pool = {name for name, data in music_table().items()
+                if data.get("SP", {}).get(difficulty)}
+    else:
+        pool = level_candidates(difficulty, level)
     if not pool:
         return None
     def read(part):
-        return center_read(crop(frame, rects["center_" + part]), part == "title")
+        values = {normalize(v) for v in center_read(
+            crop(frame, rects["center_" + part]), part == "title") if v}
+        values.discard("")
+        if debug is not None:
+            debug.setdefault("center_ocr", {})[part] = [v[:48] for v in sorted(values)[:2]]
+        return values
 
     titles = read("title")
     exact = [n for n in pool if catalog()[n] and catalog()[n] in titles]
-    if len(exact) == 1:
+    if len(exact) == 1 and level is not None and difficulty != "LEGGENDARIA":
         return exact[0], 1.0, 1.0, "center_title"
     genres = read("genre")
-    if not genres:
-        return None
     artists = read("artist")
-    if not artists:
+    if not genres or not artists:
+        if len(exact) == 1 and level is not None:
+            return exact[0], 1.0, 1.0, "center_title"
         return None
 
     def score(values, target):
@@ -313,12 +365,19 @@ def center_match(frame, rects, difficulty, level):
                     for v in values if v and target), default=0.0)
 
     metadata = center_metadata()
+    if len(exact) == 1 and level is not None and exact[0] not in metadata:
+        return exact[0], 1.0, 1.0, "center_title"
+    title_scores = {name: score(titles, catalog()[name]) for name in pool if name in metadata}
+    use_title = max(title_scores.values(), default=0) >= .80
     ranked = []
     for name in pool:
         if name in metadata:
             genre, artist = metadata[name]
             g, a = score(genres, genre), score(artists, artist)
-            ranked.append(((g + a) / 2, min(g, a), name))
+            pair = (g + a) / 2
+            # A near title can break a genre/artist tie, never replace either field.
+            combined = .75 * pair + .25 * title_scores[name] if use_title else pair
+            ranked.append((combined, min(g, a), name))
     if ranked:
         ranked.sort(reverse=True)
         top, weaker, name = ranked[0]
@@ -353,7 +412,8 @@ def recognize_select_image(img_rgb):
     badge_result = read_badge(badge_rgb)
     if not badge_result.get("level"):
         relaxed = read_badge(badge_rgb, dim=True)
-        if relaxed.get("level") and badge_result.get("difficulty", relaxed["difficulty"]) == relaxed["difficulty"]:
+        if ((relaxed.get("level") or relaxed.get("difficulty") == "LEGGENDARIA")
+                and badge_result.get("difficulty", relaxed["difficulty"]) == relaxed["difficulty"]):
             badge_result = relaxed
     result.update(badge_result)
 
@@ -361,7 +421,9 @@ def recognize_select_image(img_rgb):
     ink = tight(title_ink(title).astype(np.uint8) * 255)
     debug = dict(raw_ocr=None, candidates=[])
     dim = None if ink.size else dim_ink(title)
-    if not ink.size and not dim.any():
+    if result["level"] is None and result["difficulty"] == "LEGGENDARIA":
+        result["method"] = "no_level"
+    elif not ink.size and not dim.any():
         result["method"] = "no_title"
     else:
         if ink.size and ink.shape[1] < SHORT_WIDTH:
@@ -372,6 +434,8 @@ def recognize_select_image(img_rgb):
                 return result
         if result["level"] is None:
             result["method"] = "no_level"
+            debug["reason"] = "level_none"
+            log_hold(result, debug, None)
             return result
         try:
             hints = dict(difficulty=result["difficulty"], level=result["level"])
@@ -384,22 +448,31 @@ def recognize_select_image(img_rgb):
                 if dim.any():
                     name, score, gap = ocr_title(dim.astype(np.uint8) * 255, debug, **hints)
         except (OSError, subprocess.SubprocessError, ValueError, KeyError, pickle.UnpicklingError) as exc:
-            result["error"] = f"OCR: {type(exc).__name__}"
+            reason = str(exc) if isinstance(exc, ocr_worker.OcrUnavailable) else type(exc).__name__
+            result["error"] = f"OCR: {reason}"
             result["method"] = "ocr_error"
         else:
             result.update(songname=name, title_score=score, title_gap=gap,
                           method="ocr_fuzzy" if name else "ocr_rejected")
     if not result["songname"]:
-        if result["method"] in ("ocr_rejected", "no_title") and result["level"]:
+        missing = result["level"] is None
+        debug["reason"] = "level_none" if missing else result["method"]
+        if ((result["method"] in ("ocr_rejected", "no_title", "ocr_error") and not missing)
+                or (missing and result["difficulty"] == "LEGGENDARIA")):
             try:
-                hit = center_match(img_rgb, rects, result["difficulty"], result["level"])
+                hit = center_match(img_rgb, rects, result["difficulty"], result["level"], debug)
             except (OSError, subprocess.SubprocessError, ValueError, KeyError, pickle.UnpicklingError):
                 hit = None
             if hit:
                 name, score, gap, method = hit
+                result.pop("error", None)
+                if missing:
+                    result["level"] = int(music_table()[name]["SP"][result["difficulty"]])
                 result.update(songname=name, title_score=score, title_gap=gap, method=method)
                 return result
-        log_hold(result, debug, title)
+            debug["right_reason"] = debug["reason"]
+            debug["reason"] = "center_rejected"
+        log_hold(result, debug, None if missing else title)
     return result
 
 
