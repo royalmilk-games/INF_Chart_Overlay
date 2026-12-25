@@ -33,7 +33,7 @@ def sample():
                 total_notes=sum(density), density=density, scratch_density=scratch,
                 bpm_series=[150]*42+[180]*42, lane_counts=lanes,
                 cpi=dict(easy=1450, normal=1510, hard=1580, exhard=1640, fc=1720),
-                footer="SAMPLE   |   PAGE 1/1")
+                footer="PAGE 1/1")
 
 
 def options(cfg):
@@ -291,7 +291,7 @@ function draw(s){
     text(typeof v==="number"?v.toFixed(2):v??"---",677,y,15,colors[i],"right",119);
   });
   }
-  const footer=(s.footer||"---   |   PAGE 1/1").replace(/\s*\|?\s+PAGE\s+/,"   |   PAGE ");
+  const footer=(s.footer||"").match(/PAGE \d+\/\d+$/)?.[0] || "PAGE 1/1";
   text(footer,497,223,12,muted,"left",180,false);
 }
 let pending=false, lastState=null;

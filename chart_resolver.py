@@ -3,6 +3,7 @@ from dataclasses import dataclass
 import gzip
 import json
 from pathlib import Path
+import song_identity as identity
 from app_paths import runtime_root
 import pickle
 import unicodedata
@@ -99,7 +100,7 @@ class ChartResolver:
     def resolve(self, songname: str, playmode: str = "SP", difficulty: str = "",
                 level: int | str | None = None) -> ChartData:
         mode, diff = playmode.upper(), difficulty.upper()
-        if diff == "X":
+        if diff in ("X", "L", "SPL"):
             diff = "LEGGENDARIA"
         if mode != "SP":
             return ChartData(songname, mode, diff)
@@ -113,6 +114,19 @@ class ChartResolver:
             leg = _mapping(alternate.get(mode)).get(diff)
             if not _mapping(entry).get("density") and _mapping(leg).get("density"):
                 song, entry = alternate, leg
+        if not _mapping(entry).get("density"):
+            leg_mode = diff == "LEGGENDARIA"
+            base = identity.base_title(songname) if leg_mode else songname
+            hits = identity.candidates(base, self.db, leg_mode)
+            options = [n for n in hits if _mapping(_mapping(self.db[n]).get(mode)).get(diff)]
+            if base in self.db and _mapping(self.db[base].get(mode)).get(diff):
+                options = [base]
+            if len(options) == 1:
+                candidate = self.db[options[0]]
+                replacement = candidate[mode][diff]
+                if not entry or _mapping(replacement).get("density"):
+                    song, entry = candidate, replacement
+                    title = identity.base_title(options[0]) if leg_mode else options[0]
         chart = _mapping(entry)
         music = _mapping(self.musics.get(title))
         table_level = _mapping(music.get(mode)).get(diff)

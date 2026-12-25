@@ -3,6 +3,7 @@ from concurrent.futures import Future
 import json
 from html import unescape
 from pathlib import Path
+import song_identity as identity
 from app_paths import runtime_root
 import re
 import tempfile
@@ -56,6 +57,10 @@ def lookup_key(key, index):
             continue
         if forms & aliases(name):
             pages[(entry["version_dir"], entry["tag"])] = name
+    if not pages:
+        for name in identity.candidates(key, index):
+            entry = index[name]
+            pages[(entry["version_dir"], entry["tag"])] = name
     return next(iter(pages.values())) if len(pages) == 1 else key
 
 
@@ -65,7 +70,7 @@ def matches_title(title, key, index):
         return True
     if actual in index and key in index:
         return all(index[actual][field] == index[key][field] for field in ("version_dir", "tag"))
-    if not aliases(actual) & aliases(key):
+    if not aliases(actual) & aliases(key) and not identity.unique(key, [actual], True):
         return False
     page = lookup_key(key, index)
     other = lookup_key(actual, index)
@@ -160,7 +165,7 @@ class TextageAutoFetcher:
 
     def request(self, song, diff, *, enabled=False):
         """Repeat while selection is stable. OFF permits only explicit local imports."""
-        if diff == "X":
+        if diff in ("X", "SPL", "L"):
             diff = "LEGGENDARIA"
         key = normalize(song)
         target = (key, diff, enabled is True)
@@ -263,7 +268,7 @@ class TextageAutoFetcher:
             # X is a client-side selector (a + kuro), not a different HTTP URL.
             # Prefer the shared page. Some older indices have a distinct † page.
             leg = diff == "LEGGENDARIA"
-            base = key.removesuffix("†").rstrip() if leg else key
+            base = identity.base_title(key) if leg else key
             page_key = lookup_key(base, index)
             dagger = page_key + "†"
             if leg and dagger in index:

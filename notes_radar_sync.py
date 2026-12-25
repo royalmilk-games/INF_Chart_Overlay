@@ -44,7 +44,7 @@ def atomic(path, data):
 
 
 def sync(root, cfg, manual=False):
-    path = Path(root)/"data/notes_radar.json"
+    path = notes_radar.radar_path(root)
     info = path.with_name("notes_radar_meta.json")
     repo = cfg.get("github_repo") or (cfg.get("update") or {}).get("github_repo") or DEFAULT
     if not re.fullmatch(r"[\w.-]+/[\w.-]+", repo):

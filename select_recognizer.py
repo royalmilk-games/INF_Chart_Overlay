@@ -1,8 +1,7 @@
 """Static 1080p RGB music-select recognition. No capture or result-screen APIs."""
 import ocr_worker
-from official_music_sync import OLD, MASTER
+from official_music_sync import MASTER
 import difflib
-import unicodedata
 from functools import lru_cache
 import gzip
 import tempfile
@@ -11,6 +10,7 @@ import pickle
 import pickletools
 import subprocess
 from pathlib import Path
+import song_identity as identity
 from app_paths import runtime_root
 
 import cv2
@@ -54,7 +54,7 @@ def tight(mask):
 
 
 def normalize(text):
-    return "".join(c for c in unicodedata.normalize("NFKC", text).translate(OLD).casefold() if c.isalnum())
+    return identity.loose(text)
 
 
 CONFUSABLES = str.maketrans({"o": "0", "i": "1", "l": "1", "s": "5"})
@@ -406,10 +406,14 @@ def center_match(frame, rects, difficulty, level, debug=None):
     exact = [n for n in pool if catalog()[n] and catalog()[n] in titles]
     if len(exact) == 1 and level is not None and difficulty != "LEGGENDARIA" and len(exact[0]) > 1:
         return exact[0], 1.0, 1.0, "center_title"
+    # A long unique title is sufficient when the locked badge hides the
+    # level. Never override conflicting evidence from the center panel.
+    strong = (difficulty == "LEGGENDARIA" and len(exact) == 1
+              and len(catalog()[exact[0]]) >= 6)
     genres = read("genre")
     artists = read("artist")
     if not genres or not artists:
-        if len(exact) == 1 and level is not None:
+        if strong or (len(exact) == 1 and level is not None):
             return exact[0], 1.0, 1.0, "center_title"
         return None
 
@@ -418,7 +422,7 @@ def center_match(frame, rects, difficulty, level, debug=None):
                     for v in values if v and target), default=0.0)
 
     metadata = center_metadata()
-    if len(exact) == 1 and level is not None and exact[0] not in metadata:
+    if (strong or (len(exact) == 1 and level is not None)) and exact[0] not in metadata:
         return exact[0], 1.0, 1.0, "center_title"
     # A single noisy glyph can match another title exactly.
     pairs = [n for n in pool if n in metadata and metadata[n][0] in genres
@@ -427,6 +431,10 @@ def center_match(frame, rects, difficulty, level, debug=None):
         return pairs[0], 1.0, 1.0, "center_metadata"
     if len(exact) == 1 and level is not None and difficulty != "LEGGENDARIA":
         return exact[0], 1.0, 1.0, "center_title"
+    if strong and not pairs:
+        genre, artist = metadata[exact[0]]
+        if max(score(genres, genre), score(artists, artist)) >= .9:
+            return exact[0], 1.0, 1.0, "center_title"
     title_scores = {name: score(titles, catalog()[name]) for name in pool if name in metadata}
     use_title = max(title_scores.values(), default=0) >= .80
     ranked = []

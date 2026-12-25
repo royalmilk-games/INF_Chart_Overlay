@@ -1998,7 +1998,7 @@ class ChartOverlayWindow(QWidget):
         total = len(self._panel_pages()) if self.loop_enabled else 1
         if not self.loop_enabled:
             idx = 1
-        self.footer_label.setText(f"{source}   |   PAGE {idx}/{total}")
+        self.footer_label.setText(f"PAGE {idx}/{total}")
         self._fit_panel_text(self.footer_label, 12)
 
 

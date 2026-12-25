@@ -5,6 +5,7 @@ import re
 from bisect import bisect_left
 from collections import Counter
 from pathlib import Path
+import song_identity as identity
 
 HEADER = "NOTES RADAR (EST)"
 NOTICE = (
@@ -21,15 +22,9 @@ import sys
 from functools import lru_cache
 
 
-_VARIANTS = str.maketrans(
-    "“”‘’〜舊體國學樂龍櫻變氣戀會當與眞髙﨑雙禮劍亂黑臺廣實戰靑萬壹貳參圓圖聲點寶應燈螢靈壓邊澤鐵獨覺歸戲氣處",
-    "\"\"''~旧体国学楽竜桜変気恋会当与真高崎双礼剣乱黒台広実戦青万壱弐参円図声点宝応灯蛍霊圧辺沢鉄独覚帰戯気処",
-)
-
-
 def key(title):
     text = unicodedata.normalize("NFKC", title)
-    return "".join(text.translate(_VARIANTS).split())
+    return "".join(text.translate(identity.VARIANTS).split())
 
 
 @lru_cache(maxsize=4)
@@ -44,10 +39,26 @@ def reload_cache():
 
 
 def radar_path(root):
-    path = Path(root)/"data/notes_radar.json"
-    if not path.exists() and getattr(sys, "frozen", False):
-        return Path(sys._MEIPASS)/"data/notes_radar.json"
-    return path
+    """Writable location shared with the synchronizer."""
+    base = Path(sys.executable).parent if getattr(sys, "frozen", False) else Path(root)
+    return base / "data/notes_radar.json"
+
+
+def radar_paths(root):
+    primary = radar_path(root)
+    bundle = Path(getattr(sys, "_MEIPASS", primary.parents[1] / "_internal"))
+    paths = [primary, bundle / "data/notes_radar.json",
+             Path(root) / "data/notes_radar.json",
+             Path(__file__).resolve().parent / "data/notes_radar.json"]
+    return dict.fromkeys(paths)
+
+
+DIFFICULTIES = dict(zip("BNHAL", ("BEGINNER", "NORMAL", "HYPER", "ANOTHER", "LEGGENDARIA")))
+
+
+def normalize_diff(diff):
+    name = key(diff or "").upper().removeprefix("SP")
+    return DIFFICULTIES.get(name, name)
 
 
 def display_rows(radar):
@@ -57,14 +68,35 @@ def display_rows(radar):
 
 
 def official(root, title, mode, diff):
+    mode = (mode or "").strip().upper()
+    diff = normalize_diff(diff)
+    if diff not in DIFFICULTIES.values():
+        return
+    for path in radar_paths(root):
+        result = _lookup(path, title, mode, diff)
+        if result:
+            return result
+
+
+def _lookup(path, title, mode, diff):
     try:
-        path = radar_path(root)
         data, index, playmode = _load(path, path.stat().st_mtime_ns)
         if playmode and mode != playmode:
             return
         song = data.get(title) or index.get(key(title), {})
         code = mode + diff[:1]
         row = song.get(mode, {}).get(diff) or song.get(code) or song.get(diff) or data.get(title+"|"+code)
+        if not row:
+            leg = diff == "LEGGENDARIA"
+            base = identity.base_title(title) if leg else title
+            if leg:
+                row = data.get(base, {}).get(diff) or data.get(base + "†", {}).get(diff)
+            if not row:
+                hits = identity.candidates(base, data, leg)
+                matches = [data[n][diff] for n in hits if diff in data[n]]
+                if len(matches) != 1:
+                    return
+                row = matches[0]
         values = {key: round(float(row[key]), 2) for key in AXES}
         if all(0 <= v <= 200 for v in values.values()):
             return dict(values, source="official")
@@ -75,9 +107,10 @@ def official(root, title, mode, diff):
 def cached_events(root, title, diff, chart):
     # Decode the existing local SP cache without invoking the fetcher.
     from import_textage_html import extract_all
-    from textage_auto_fetcher import decode
+    from textage_auto_fetcher import decode, lookup_key
     data = Path(root)/"data"
-    tag = json.loads((data/"textage_index.json").read_text("utf-8-sig"))[title]["tag"]
+    index = json.loads((data/"textage_index.json").read_text("utf-8-sig"))
+    tag = index[lookup_key(identity.base_title(title) if diff == "LEGGENDARIA" else title, index)]["tag"]
     if not re.fullmatch(r"[\w-]+", tag):
         return {}
     raw = (data/"textage_cache"/(tag+".html")).read_bytes()
