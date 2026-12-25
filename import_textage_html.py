@@ -342,9 +342,80 @@ SETTING = re.compile(
     r'(?:\[[^\]]*\]|\d+|LNDEF|tc\s*\[\s*\d+\s*\]))\s*;\s*)+')
 
 
-def extract_all(text):
+def chart_timing(bars, initial, tempos, hcn, include_notes):
+    notes, holds, changes = [], [], []
+    time = 0
+    active = {}
+    bpm = initial
+    compressed = False
+    for i, (bar, charges, length, _) in enumerate(bars, 1):
+        # Textage c1 and tc offsets use 128 units per four beats.
+        segments = [(0, time, bpm)]
+        for offset, tempo in tempos.get(i, ()):
+            tick = offset*3
+            last, start_time, rate = segments[-1]
+            segments.append((tick, start_time+(tick-last)*60/(96*rate), tempo))
+        def at(tick):
+            offset, start_time, rate = next(x for x in reversed(segments) if x[0]<=tick)
+            return start_time+(tick-offset)*60/(96*rate)
+        bpm = segments[-1][2]
+        for _, instant, rate in segments:
+            if changes and changes[-1][0] == instant:
+                changes.pop()
+            changes.append((instant, rate))
+        bar = bar or ""
+        if bar.startswith("#"):
+            compressed = True
+            bar = ""
+        if not include_notes:
+            bar = ""
+        sparse = bar.startswith("x")
+        tokens = re.findall(r"@?..", bar[4:] if sparse else bar)
+        slots = int(bar[1:4], 16) if sparse else len(tokens)
+        pos = 0
+        for token in tokens:
+            if token.startswith("@"):
+                pos += int(token[1:], 16)
+                continue
+            mask = int(token, 16)
+            notes.extend((at(pos*length/slots), lane)
+                         for lane in range(8) if mask & (1 << lane))
+            pos += 1
+        for event in charges or ():
+            code, start = event[:2]
+            end = start+(event[2] if len(event)>2 else 14)
+            flags = event[3] if len(event)>3 else 3
+            for lane in ((code,) if code<10 else divmod(code,10)):
+                if flags & 1:
+                    active[lane] = at(start*3)
+                    notes.append((active[lane], lane))
+                if flags & 2:
+                    tail = at(end*3)
+                    notes.append((tail, lane))
+                    head = active.pop(lane, None)
+                    if head is not None and tail > head:
+                        holds.append(dict(start=head, end=tail, lane=lane,
+                                          kind="BSS" if lane == 0 else "HCN" if hcn else "CN"))
+        time = at(length)
+    if compressed:
+        notes = []
+    result = dict(charges=holds, duration=time)
+    if include_notes:
+        result.update(notes=notes, bpm_changes=changes)
+    return result
+
+
+def extract_all(text, *, radar=False):
     """Decode SP only. l is Light (NORMAL), not LEGGENDARIA."""
     header, rest = sp_source(text)
+    # XT is a triplet subdivision in charge positions and lengths.
+    if re.search(r"\bXT\s*=\s*16/3\s*;", header):
+        def triplet(m):
+            ticks = int(m[2])*16/3
+            if m[1]:
+                ticks = int(m[1])-ticks
+            return str(ticks-int(m[3] or 0))
+        rest = re.sub(r"(?<=[,\[])(?:(\d+)-)?(\d+)\*XT(?:-(\d+))?(?=[,\]])", triplet, rest)
     # Some pages put a separate kuro SP/DP pair before the regular charts.
     standalone = re.search(r"\bif\s*\(\s*kuro\s*\)\s*\{([^{}]*)$", header)
     leg_settings = ""
@@ -513,6 +584,10 @@ def extract_all(text):
             scratch_sum=sum(scratch), peak=max(density),
             peak_bars=[i for i, n in enumerate(density, 1) if n == max(density)],
             checks=checks)
+        if radar or any(charges):
+            charts[diff].update(chart_timing(
+                zip(bars[1:], charges[1:], lengths[1:], series), limits[0],
+                tempo_events(tempo_source, size), bool(re.search(r"\bhcn\s*=\s*1", context)), radar))
     if not charts:
         raise ValueError("No SP data")
     return charts
@@ -547,6 +622,11 @@ def write_batch(batch, path=ROOT / "data/song_db.json"):
             for key in ("bpm", "total_notes", "scratch_notes", "lane_counts",
                         "density", "scratch_density", "bpm_series"):
                 entry[key] = chart[key]
+            for key in ("charges", "duration"):
+                if key in chart:
+                    entry[key] = chart[key]
+                else:
+                    entry.pop(key, None)
     payload = (json.dumps(db, ensure_ascii=False, indent=2, allow_nan=False) + "\n").encode()
     with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as f:
         tmp = Path(f.name)

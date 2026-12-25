@@ -278,6 +278,32 @@ class TextageAutoFetcher:
                     page_key = dagger
             separate = leg and page_key == dagger
             matches = [v for name, v in index.items() if normalize(name) == page_key]
+            if not matches and (self.data / "infinitas_music_supplement.json").exists():
+                from official_music_sync import MASTER, load, refresh_tables
+                candidate = load(self.data / MASTER, {}).get(song, {})
+                if candidate.get("pending_index"):
+                    with self.lock:
+                        if self.pending is not target:
+                            return
+                        self._local_miss = True
+                        if not enabled or not self._network_ready or self.clock() < self.next_fetch:
+                            return
+                        self.next_fetch = self.clock() + self.cooldown
+                        self._http_deadline = self.clock() + self.timeout
+                    stage = "譜面索引更新"
+                    try:
+                        refresh_tables(self.data.parent, self._download)
+                    finally:
+                        self._http_deadline = None
+                    with self.lock:
+                        if self.pending is not target:
+                            return
+                        if self.clock() < self.next_fetch:
+                            self.status = f"待機中（クールダウン）: {song}"
+                            return
+                    index = json.loads((self.data / "textage_index.json").read_bytes())
+                    page_key = lookup_key(base, index)
+                    matches = [index[page_key]] if page_key in index else []
             if not matches:
                 with self.lock:
                     if self.pending is not target:

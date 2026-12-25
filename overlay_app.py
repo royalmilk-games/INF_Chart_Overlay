@@ -32,9 +32,15 @@ from spout_capture import DEFAULT_SENDER, SpoutCapture
 
 import updater
 import obs_server
+import notes_radar
 from threading import Thread
 
 DEFAULT_CONFIG = {
+    "auto_fetch": {"textage_enabled": True},
+    "auto_sync_notes_radar": True,
+    "notes_radar_sync_interval_days": 7,
+    "auto_sync_official_music": True,
+    "official_sync_interval_days": 7,
     "obs": obs_server.DEFAULTS.copy(),
     "update": updater.DEFAULTS.copy(),
     "control_panel": {"theme": "system", "always_on_top": False},
@@ -51,7 +57,7 @@ DEFAULT_CONFIG = {
     },
     "display": {
         "position": {"x": 16, "y": 260},
-        "selected_items": ["clear_rate", "rival_score", "score_class"],
+        "selected_items": ["clear_rate"],
         "auto_loop": {"enabled": False, "interval_sec": 5.0},
     },
 }
@@ -133,6 +139,13 @@ def load_config(project_root: Path) -> dict:
         cfg = None
     if not isinstance(cfg, dict):
         cfg = deepcopy(DEFAULT_CONFIG)
+    if not isinstance(cfg.get("auto_fetch"), dict):
+        cfg["auto_fetch"] = {}
+    cfg["auto_fetch"].setdefault("textage_enabled", DEFAULT_CONFIG["auto_fetch"]["textage_enabled"])
+    cfg.setdefault("auto_sync_notes_radar", True)
+    cfg.setdefault("notes_radar_sync_interval_days", 7)
+    cfg.setdefault("auto_sync_official_music", True)
+    cfg.setdefault("official_sync_interval_days", 7)
     cfg["play_side"] = normalize_side(cfg.get("play_side"))
     return cfg
 
@@ -147,6 +160,8 @@ def save_settings(root, changes):
     cfg = json.loads(original.decode("utf-8-sig")) if original is not None else deepcopy(DEFAULT_CONFIG)
     if not isinstance(cfg, dict):
         raise ValueError("Invalid config")
+    if ("display", "selected_items") in changes:
+        cfg.pop("right_panel", None)  # Retire the Step 82 key only on panel settings save.
     for keys, value in changes.items():
         target = cfg
         for key in keys[:-1]:
@@ -412,6 +427,7 @@ def game_window_visible():
 
 PANEL_NAMES = {
     "clear_rate": "CPIデータ",
+    "notes_radar": "ノーツレーダー値",
     "rival_score": "ライバルスコア（未実装）",
     "score_class": "スコアクラス（未実装）",
 }
@@ -638,8 +654,9 @@ class SettingsDialog(QDialog):
     def accept(self):
         w = self.overlay
         pos = {axis: spin.value() for axis, spin in self.coords.items()}
-        keys = [key for key in w.selected_items if self.items[key].isChecked()]
-        keys.extend(k for k, box in self.items.items() if box.isChecked() and k not in keys)
+        keys = [key for key, box in self.items.items() if box.isChecked()]
+        if not any(key in keys for key in ("clear_rate", "notes_radar")):
+            keys.insert(0, "clear_rate")
         enabled = self.auto_loop.isChecked()
         seconds = self.interval.value()
         try:
@@ -661,13 +678,13 @@ class SettingsDialog(QDialog):
             return
         w.display_position = pos
         w.move(pos["x"], pos["y"])
-        current = w.selected_items[w.current_index]
-        w.current_index = keys.index(current) if enabled == w.loop_enabled and current in keys else 0
+        w.current_index = 0
         w.selected_items = keys
         w.loop_enabled = enabled
         w.loop_timer.setInterval(seconds * 1000)
         w._refresh_panel()
         w._restart_loop()
+        w._publish_obs()
         super().accept()
 
 
@@ -744,6 +761,8 @@ class ObsSettingsDialog(QDialog):
 
 
 class SidePanel(QWidget):
+    radar_result = pyqtSignal(str, bool, bool)
+    official_result = pyqtSignal(str, bool)
     update_result = pyqtSignal(int, object, bool)
 
     def __init__(self, overlay):
@@ -757,6 +776,10 @@ class SidePanel(QWidget):
         layout.setMenuBar(self.menu)
         file_menu = self.menu.addMenu("ファイル(&F)")
         file_menu.addAction("基本設定", self._settings)
+        self.radar_action = file_menu.addAction("ノーツレーダーを更新", lambda: self.sync_radar(True))
+        self.radar_result.connect(self._radar_finished, Qt.ConnectionType.QueuedConnection)
+        self.official_action = file_menu.addAction("公式収録曲リストを更新", lambda: self.sync_official(True))
+        self.official_result.connect(self._official_finished, Qt.ConnectionType.QueuedConnection)
         file_menu.addAction("終了", QApplication.quit)
         self.menu.addAction("OBS連携(&O)", self._obs_settings)
         help_menu = self.menu.addMenu("ヘルプ(&H)")
@@ -764,7 +787,7 @@ class SidePanel(QWidget):
         self.update_token = 0
         self.update_result.connect(self._update_finished, Qt.ConnectionType.QueuedConnection)
         help_menu.addAction("バージョン情報", lambda: QMessageBox.about(
-            self, "バージョン情報", self.windowTitle()))
+            self, "バージョン情報", self.windowTitle() + "\n\n" + notes_radar.NOTICE))
         layout.setContentsMargins(16, 10, 16, 12)
         layout.setSpacing(8)
         capture = QGroupBox("ゲーム画面取得状態")
@@ -824,6 +847,59 @@ class SidePanel(QWidget):
         prefs = overlay.cfg.get("control_panel")
         prefs = prefs if isinstance(prefs, dict) else {}
         self._apply_preferences(prefs.get("theme"), prefs.get("always_on_top") is True)
+
+    def sync_radar(self, manual=False):
+        from threading import Thread
+        from notes_radar_sync import sync
+        root, cfg = self.overlay.project_root, self.overlay.cfg.copy()
+        if not self.radar_action.isEnabled() or (not manual and not cfg.get("auto_sync_notes_radar", True)):
+            return
+        self.radar_action.setEnabled(False)
+
+        def run():
+            try:
+                changed, message = sync(root, cfg, manual)
+            except Exception as exc:
+                changed, message = False, f"更新失敗 ({type(exc).__name__})"
+            try:
+                self.radar_result.emit(message, manual, changed)
+            except RuntimeError:
+                pass
+        Thread(target=run, daemon=True).start()
+
+    def _radar_finished(self, message, manual, changed):
+        self.radar_action.setEnabled(True)
+        if changed:
+            self.overlay._radar_chart = None
+            self.overlay._refresh_panel()
+            self.overlay.status_changed.emit()
+        if manual:
+            QMessageBox.information(self, "ノーツレーダー", message)
+
+    def sync_official(self, manual=False):
+        from threading import Thread
+        from official_music_sync import sync
+        cfg = self.overlay.cfg.copy()
+        root = self.overlay.project_root
+        if not self.official_action.isEnabled() or (not manual and not cfg.get("auto_sync_official_music", True)):
+            return
+        self.official_action.setEnabled(False)
+        def run():
+            try:
+                message = sync(root, cfg, manual)
+            except Exception as exc:
+                message = f"公式一覧の更新失敗 ({type(exc).__name__})"
+            try:
+                self.official_result.emit(message, manual)
+            except RuntimeError:
+                pass  # The window was closed during the request.
+        Thread(target=run, name="official-music-sync", daemon=True).start()
+
+    def _official_finished(self, message, manual):
+        self.official_action.setEnabled(True)
+        self.official_action.setStatusTip(message)
+        if manual:
+            QMessageBox.information(self, "公式収録曲リストを更新", message)
 
     def check_updates(self, manual=False):
         cfg = self.overlay.cfg
@@ -1054,8 +1130,8 @@ class ChartOverlayWindow(QWidget):
         self.frame_provider = frame_provider
         self.source_name = "Spout" if isinstance(frame_provider, SpoutCapture) else "BitBlt"
         self.resolver = ChartResolver(project_root, app_cfg.get("infnotebook_dir", "infnotebook"))
-        fetch_cfg = self.cfg.get("auto_fetch")
-        self.fetch_enabled = isinstance(fetch_cfg, dict) and fetch_cfg.get("textage_enabled") is True
+        fetch_cfg = self.cfg.get("auto_fetch") or {}
+        self.fetch_enabled = fetch_cfg.get("textage_enabled", DEFAULT_CONFIG["auto_fetch"]["textage_enabled"]) is True
         self.fetched.connect(self._reload_chart, Qt.ConnectionType.QueuedConnection)
         def seconds(key, default):
             value = fetch_cfg.get(key) if isinstance(fetch_cfg, dict) else None
@@ -1081,11 +1157,17 @@ class ChartOverlayWindow(QWidget):
             self.bridge = None
             self.recognition_error = type(exc).__name__
 
-        self.selected_items: list[str] = list(
-            disp_cfg.get("selected_items", DEFAULT_CONFIG["display"]["selected_items"])
-        ) or ["clear_rate"]
-        self.selected_items = [k for k in self.selected_items if k in PANEL_NAMES] or ["clear_rate"]
-        self.loop_enabled = loop_cfg.get("enabled") is True
+        legacy = self.cfg.get("right_panel")
+        self.loop_enabled = loop_cfg.get("enabled") is True and legacy not in ("cpi", "radar")
+        selected = disp_cfg.get("selected_items")
+        if legacy in ("cpi", "radar"):
+            selected = ["notes_radar" if legacy == "radar" else "clear_rate"]
+        elif selected is None and self.loop_enabled:
+            # Earlier versions enabled the three original pages implicitly.
+            selected = ["clear_rate", "rival_score", "score_class"]
+        self.selected_items = [k for k in PANEL_NAMES if isinstance(selected, list) and k in selected]
+        if not any(k in self.selected_items for k in ("clear_rate", "notes_radar")):
+            self.selected_items.insert(0, "clear_rate")
         self.current_index = 0
 
         self._last_obs_chart = None
@@ -1183,6 +1265,11 @@ class ChartOverlayWindow(QWidget):
             state = self._obs_chart()
             if selecting:
                 state["title"] = "SELECTING..."
+        state["right_panel"] = self.right_panel
+        if self.right_panel == "cpi":
+            state["radar"] = None
+        elif not state.get("radar"):
+            state["radar"] = self._radar_state if state.get("title") == self.chart.songname else None
         state.update(visible=visible, preview_mode=preview, display_mode=display, theme=self.theme,
                      opacity=self.cfg.get("overlay", {}).get("opacity", 0.92),
                      mode="hidden" if not visible else "selecting" if selecting else "normal",
@@ -1201,6 +1288,7 @@ class ChartOverlayWindow(QWidget):
         c = self.chart
         graph = self.density_graph
         return dict(
+            right_panel=self.right_panel, radar=self._radar_state,
             title=c.songname or "---",
             difficulty=c.difficulty, level=c.level, version=c.version,
             diff_color=self.theme["diff_colors"].get(c.difficulty, self.theme["text_color"]),
@@ -1209,8 +1297,18 @@ class ChartOverlayWindow(QWidget):
             bpm_series=graph.tempos, lane_counts=c.lane_counts or {},
             cpi=(c.cpi or {}) if c.level == 12 else {})
 
+    def _panel_pages(self):
+        # Preserve legacy custom pages outside the CPI/radar cycle.
+        if "notes_radar" in self.selected_items:
+            return [k for k in ("clear_rate", "notes_radar") if k in self.selected_items]
+        return self.selected_items
+
+    @property
+    def right_panel(self):
+        return "radar" if self._panel_pages()[self.current_index if self.loop_enabled else 0] == "notes_radar" else "cpi"
+
     def _restart_loop(self):
-        if self.loop_enabled and len(self.selected_items) > 1:
+        if self.loop_enabled and len(self._panel_pages()) > 1:
             self.loop_timer.start()
         else:
             self.loop_timer.stop()
@@ -1440,7 +1538,7 @@ class ChartOverlayWindow(QWidget):
         split.addWidget(panel)
         stats = QVBoxLayout(panel)
         stats.setContentsMargins(10, 10, 10, 10)
-        self.item_title = QLabel("NOTES RADAR")
+        self.item_title = QLabel(notes_radar.HEADER)
         self.item_title.setFont(QFont(font_family, 10, QFont.Weight.Bold))
         self.item_title.setStyleSheet(f"color: {theme['accent_color']};")
         stats.addWidget(self.item_title)
@@ -1467,6 +1565,28 @@ class ChartOverlayWindow(QWidget):
                 grid.addWidget(label, row, col)
             self.cpi_rows[key] = (name, value)
         stats.addWidget(self.cpi_panel, 1)
+        self.radar_panel = QWidget()
+        layout = QGridLayout(self.radar_panel)
+        layout.setContentsMargins(0, 2, 0, 2)
+        layout.setVerticalSpacing(0)
+        layout.setHorizontalSpacing(2)
+        layout.setColumnStretch(1, 1)
+        self.radar_names = []
+        self.radar_rows = []
+        for i, (axis, color) in enumerate(zip(notes_radar.AXES, notes_radar.COLORS)):
+            name, value = QLabel(axis), QLabel()
+            value.setAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
+            for col, label in enumerate((name, value)):
+                label.setStyleSheet(f"color: {color}; font: bold {13 + col * 2}px;")
+                label.ensurePolished()
+                if label.fontMetrics().horizontalAdvance("200.00" if col else "★SCRATCH") > 88:
+                    label.setStyleSheet(f"color: {color}; font: bold {12 + col * 2}px;")
+                layout.addWidget(label, i, col)
+            self.radar_names.append(name)
+            self.radar_rows.append(value)
+        stats.addWidget(self.radar_panel, 1)
+        self._radar_chart = None
+        self._radar_state = None
         self.item_title.setTextFormat(Qt.TextFormat.PlainText)
         self.footer_label = QLabel("")
         self.footer_label.setMinimumWidth(0)
@@ -1806,20 +1926,45 @@ class ChartOverlayWindow(QWidget):
             self._restart_loop()
 
     def _next_item(self) -> None:
-        self.current_index = (self.current_index + 1) % len(self.selected_items)
-        self._refresh_panel()
+        if self.loop_enabled and len(self._panel_pages()) > 1:
+            self.current_index = (self.current_index + 1) % len(self._panel_pages())
+            self._refresh_panel()
+            self._publish_obs()
+
+    def _has_cpi(self):
+        return (self.chart.playmode == "SP" and bool(self.chart.cpi)
+                and any(self.chart.cpi.get(k) is not None for k in CPI_KEYS)
+                and (not self.loop_enabled or self._panel_pages()[self.current_index] == "clear_rate"))
 
     def _refresh_panel(self) -> None:
-        key = self.selected_items[self.current_index] if self.loop_enabled else "clear_rate"
+        c = self.chart
+        if c is not self._radar_chart:
+            self._radar_chart = c
+            self._radar = None
+        if self.right_panel == "radar" and self._radar is None and c.songname:
+            entry = getattr(self.resolver, "db", {}).get(c.songname, {}).get(c.playmode, {}).get(c.difficulty) or {}
+            self._radar = notes_radar.resolve(self.project_root, c.songname, c.playmode,
+                                              c.difficulty or "", {**vars(c), **entry})
+        key = self._panel_pages()[self.current_index if self.loop_enabled else 0]
         self.lane_graph.set_counts(self.chart.lane_counts)
         self.total_label.setText(str(self.chart.total_notes) if self.chart.total_notes is not None else "---")
         self.bpm_label.setText(f"BPM  {self.chart.bpm or '---'}")
         self.density_graph.set_density(self.chart.density, self.chart.scratch_density,
                                        self.chart.bpm_series)
-        show_cpi = (key == "clear_rate" and self.chart.playmode == "SP"
-                    and self.chart.level == 12 and bool(self.chart.cpi))
+        show_cpi = self.right_panel == "cpi" and self._has_cpi()
+        radar = self._radar if self.right_panel == "radar" else None
+        self.radar_panel.setVisible(bool(radar))
+        self._radar_state = None
+        if radar:
+            heading = notes_radar.HEADER
+            rows = notes_radar.display_rows(radar)
+            for name, (axis, _, _) in zip(self.radar_names, rows):
+                name.setText(axis)
+            for label, (_, value, _) in zip(self.radar_rows, rows):
+                label.setText(value)
+            self._radar_state = dict(title=heading, rows=rows)
         self.cpi_panel.setVisible(show_cpi)
-        self.item_body.setVisible(not show_cpi)
+        self.item_body.setVisible(not show_cpi and not radar)
         if show_cpi:
             for grade, (_, label) in self.cpi_rows.items():
                 value = self.chart.cpi.get(grade)
@@ -1827,18 +1972,34 @@ class ChartOverlayWindow(QWidget):
                     value = f"{value:.2f}"
                 label.setText(value or "---")
         title = "CPIデータ" if key == "clear_rate" else PANEL_NAMES[key]
-        self.item_title.setText(title)
-        self.item_body.setText("---" if self.selecting else panel_text(self.chart, key))
+        if self.right_panel == "radar" and not radar:
+            title = notes_radar.HEADER
+            self._radar_state = dict(title=title, rows=[])
+        self.item_title.setText(heading if radar else title)
+        self._fit_panel_text(self.item_title, 13)
+        self.item_body.setText("---" if self.selecting or self.right_panel == "radar" else panel_text(self.chart, key))
         self._update_footer(self.source)
         if self.chart.songname and (self.density_graph.values or self.chart.total_notes is not None):
             self._last_obs_chart = self._obs_chart()
+            if self._obs_confirmed and self._obs_confirmed.get("title") == c.songname and self._obs_confirmed.get("difficulty") == c.difficulty:
+                self._obs_confirmed = self._last_obs_chart
+
+    @staticmethod
+    def _fit_panel_text(label, pixels):
+        font = label.font()
+        for size in range(pixels, 5, -1):
+            font.setPixelSize(size)
+            label.setFont(font)
+            if label.fontMetrics().horizontalAdvance(label.text()) <= 180:
+                break
 
     def _update_footer(self, source: str) -> None:
         idx = self.current_index + 1
-        total = len(self.selected_items) if self.loop_enabled else 1
+        total = len(self._panel_pages()) if self.loop_enabled else 1
         if not self.loop_enabled:
             idx = 1
         self.footer_label.setText(f"{source}   |   PAGE {idx}/{total}")
+        self._fit_panel_text(self.footer_label, 12)
 
 
 def capture_provider(project_root, args):
@@ -1909,6 +2070,8 @@ def main() -> None:
                max(screen.top() + 32, min(win.y(), screen.bottom() - panel.height() - 10)))
     panel.show()
     QTimer.singleShot(0, panel.check_updates)
+    QTimer.singleShot(0, panel.sync_radar)
+    QTimer.singleShot(0, panel.sync_official)
     sys.exit(app.exec())
 
 

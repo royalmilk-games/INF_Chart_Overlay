@@ -29,6 +29,8 @@ class ChartData:
     source: str = "unknown"
     scratch_density: list[int] | None = None
     bpm_series: list[float] | None = None
+    charges: list[dict] | None = None
+    duration: float | None = None
     cpi: dict[str, float | str | None] | None = None
 
 
@@ -127,6 +129,7 @@ class ChartResolver:
             lane_counts=chart.get("lane_counts"), density=chart.get("density"),
             notes_radar=chart.get("notes_radar"), clear_rate=chart.get("clear_rate"),
             rival_score=chart.get("rival_score"), score_class=chart.get("score_class"),
+            charges=chart.get("charges"), duration=chart.get("duration"),
             scratch_density=chart.get("scratch_density"), bpm_series=chart.get("bpm_series"),
             source=source,
         )

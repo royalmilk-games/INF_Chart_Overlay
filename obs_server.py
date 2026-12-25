@@ -14,7 +14,7 @@ DISPLAY_MODES = {"select": "選曲画面中のみ", "play": "プレイ画面中�
 def display_mode(cfg):
     section = cfg.get("obs")
     mode = section.get("display_mode") if isinstance(section, dict) else None
-    return mode if isinstance(mode, str) and mode in DISPLAY_MODES else "select"
+    return mode if isinstance(mode, str) and mode in DISPLAY_MODES else DEFAULTS["display_mode"]
 
 
 def preview_enabled(cfg):
@@ -275,6 +275,14 @@ function draw(s){
   text(s.version||"---",versionX,48,13,muted,"left",475-bpmWidth-10-versionX,false);
   text(bpm,475,48,13,"#71EB99","right",150);
   notes(s);lanes(s);
+  if(s.right_panel==="radar" || (!s.right_panel && s.radar)){
+    text("NOTES RADAR (EST)",497,27.5,13,accent,"left",180);
+    (s.radar?.rows || []).forEach(([key,value,color],i)=>{
+      const y=55+i*28;
+      text(key,497,y,13,color,"left",100);
+      text(value,677,y,15,color,"right",78);
+    });
+  }else{
   text("CPIデータ",497,27.5,13,accent);
   const colors=["#4CE87A","#4DB8FF","#FF5555","#FFD24D","#E070FF"];
   ["easy","normal","hard","exhard","fc"].forEach((key,i)=>{
@@ -282,6 +290,7 @@ function draw(s){
     text(key.toUpperCase(),497,y,13,colors[i]);
     text(typeof v==="number"?v.toFixed(2):v??"---",677,y,15,colors[i],"right",119);
   });
+  }
   const footer=(s.footer||"---   |   PAGE 1/1").replace(/\s*\|?\s+PAGE\s+/,"   |   PAGE ");
   text(footer,497,223,12,muted,"left",180,false);
 }

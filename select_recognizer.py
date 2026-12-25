@@ -1,5 +1,6 @@
 """Static 1080p RGB music-select recognition. No capture or result-screen APIs."""
 import ocr_worker
+from official_music_sync import OLD, MASTER
 import difflib
 import unicodedata
 from functools import lru_cache
@@ -53,7 +54,7 @@ def tight(mask):
 
 
 def normalize(text):
-    return "".join(c for c in unicodedata.normalize("NFKC", text).casefold() if c.isalnum())
+    return "".join(c for c in unicodedata.normalize("NFKC", text).translate(OLD).casefold() if c.isalnum())
 
 
 CONFUSABLES = str.maketrans({"o": "0", "i": "1", "l": "1", "s": "5"})
@@ -65,7 +66,7 @@ def comparison_key(text):
 
 
 @lru_cache(maxsize=1)
-def music_table():
+def base_music_table():
     data = (ROOT / "infnotebook/resources/musictable1.2.res").read_bytes()
     if data.startswith(b"\x1f\x8b"):
         data = gzip.decompress(data)
@@ -77,6 +78,20 @@ def music_table():
     if len(names) != 1911:
         raise ValueError(f"Unexpected catalog size: {len(names)}")
     return names
+
+
+@lru_cache(maxsize=1)
+def music_table():
+    base = base_music_table()
+    try:
+        extra = json.loads((ROOT / "data" / MASTER).read_bytes())
+        merged = base.copy()
+        for name, rec in extra.items():
+            original = base.get(name, {})
+            merged[name] = {**rec, **original, "SP": {**rec["SP"], **original.get("SP", {})}}
+        return merged
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        return base
 
 
 @lru_cache(maxsize=1)
@@ -95,10 +110,17 @@ def rank(text, names, preferred=()):
     if not query:
         return []
     folded = comparison_key(query)
+    prefixes = {name for name, target in names.items()
+                if target.startswith(query) and len(target) > len(query)}
+    compatible = prefixes.intersection(preferred)
     def score(name, target):
         # Preserve an exact spelling over a visually similar digit substitution.
         if query == target:
             return 1.0
+        if name in prefixes:
+            if len(query) >= 6 and len(compatible) == 1 and name in compatible:
+                return .98
+            return 0.
         if len(query) >= 2 and folded == comparison_key(target):
             value = 0.94
         else:
@@ -267,6 +289,10 @@ def ocr_title(title, debug=None, *, difficulty=None, level=None):
     # Avoid losing inclusive threshold ties to binary subtraction noise.
     gap = round(best - ranked[1][0], 12) if len(ranked) > 1 else best
     accepted = (best >= 0.70 and gap >= MIN_GAP) or (best >= 0.60 and gap >= 0.15)
+    if debug is not None:
+        debug["prefix"] = accepted and any(
+            len(query) >= 6 and query != catalog()[name] and catalog()[name].startswith(query)
+            for query in map(normalize, texts.values()))
     return name if accepted else None, best, gap
 
 
@@ -314,9 +340,13 @@ def center_metadata():
     from textage_auto_fetcher import normalize as index_key
     index = json.loads((ROOT / "data/textage_index.json").read_bytes())
     table = json.loads((ROOT / "center_metadata.json").read_bytes())
-    return {name: tuple(normalize(t) for t in table[tag])
+    metadata = {name: tuple(normalize(t) for t in table[tag])
             for name in music_table()
             if (tag := index.get(index_key(name), {}).get("tag")) in table}
+    for name, rec in music_table().items():
+        if rec.get("artist") and rec.get("genre"):
+            metadata.setdefault(name, (normalize(rec["genre"]), normalize(rec["artist"])))
+    return metadata
 
 
 def center_read(rgb, colored=False):
@@ -333,10 +363,33 @@ def center_read(rgb, colored=False):
     return {normalize(v) for v in windows_ocr(ink.astype(np.uint8)*255).values() if v}
 
 
+def prefix_consistent(frame, rects, name, difficulty, debug):
+    # Only clipped titles pay for extra OCR. Blank panels are not negative evidence.
+    metadata = center_metadata().get(name)
+    if metadata:
+        for part, target in zip(("artist", "genre"), reversed(metadata)):
+            values = center_read(crop(frame, rects["center_" + part]))
+            debug.setdefault("center_ocr", {})[part] = [s[:48] for s in sorted(values)[:2]]
+            if target and values and max(difflib.SequenceMatcher(None, s, target).ratio()
+                                         for s in values) < .60:
+                return False
+    if "center_bpm" in rects:
+        values = center_read(crop(frame, rects["center_bpm"]))
+        if values:
+            try:
+                db = json.loads((ROOT / "data/song_db.json").read_bytes())
+                bpm = db.get(name, {}).get("SP", {}).get(difficulty, {}).get("bpm")
+            except (OSError, ValueError, AttributeError):
+                bpm = None
+            if bpm and normalize(str(bpm)) not in values:
+                return False
+    return True
+
+
 def center_match(frame, rects, difficulty, level, debug=None):
     if level is None and difficulty == "LEGGENDARIA":
         pool = {name for name, data in music_table().items()
-                if data.get("SP", {}).get(difficulty)}
+                if data.get("SP", {}).get(difficulty) or data.get("leggendaria") in ("SP", "BOTH")}
     else:
         pool = level_candidates(difficulty, level)
     if not pool:
@@ -351,7 +404,7 @@ def center_match(frame, rects, difficulty, level, debug=None):
 
     titles = read("title")
     exact = [n for n in pool if catalog()[n] and catalog()[n] in titles]
-    if len(exact) == 1 and level is not None and difficulty != "LEGGENDARIA":
+    if len(exact) == 1 and level is not None and difficulty != "LEGGENDARIA" and len(exact[0]) > 1:
         return exact[0], 1.0, 1.0, "center_title"
     genres = read("genre")
     artists = read("artist")
@@ -366,6 +419,13 @@ def center_match(frame, rects, difficulty, level, debug=None):
 
     metadata = center_metadata()
     if len(exact) == 1 and level is not None and exact[0] not in metadata:
+        return exact[0], 1.0, 1.0, "center_title"
+    # A single noisy glyph can match another title exactly.
+    pairs = [n for n in pool if n in metadata and metadata[n][0] in genres
+             and metadata[n][1] in artists]
+    if len(pairs) == 1 and len(pairs[0]) == 1 and level is not None:
+        return pairs[0], 1.0, 1.0, "center_metadata"
+    if len(exact) == 1 and level is not None and difficulty != "LEGGENDARIA":
         return exact[0], 1.0, 1.0, "center_title"
     title_scores = {name: score(titles, catalog()[name]) for name in pool if name in metadata}
     use_title = max(title_scores.values(), default=0) >= .80
@@ -447,6 +507,9 @@ def recognize_select_image(img_rgb):
                     dim = dim_ink(title)
                 if dim.any():
                     name, score, gap = ocr_title(dim.astype(np.uint8) * 255, debug, **hints)
+            if name and debug.get("prefix") and not prefix_consistent(
+                    img_rgb, rects, name, result["difficulty"], debug):
+                name = None
         except (OSError, subprocess.SubprocessError, ValueError, KeyError, pickle.UnpicklingError) as exc:
             reason = str(exc) if isinstance(exc, ocr_worker.OcrUnavailable) else type(exc).__name__
             result["error"] = f"OCR: {reason}"
@@ -454,6 +517,13 @@ def recognize_select_image(img_rgb):
         else:
             result.update(songname=name, title_score=score, title_gap=gap,
                           method="ocr_fuzzy" if name else "ocr_rejected")
+    if (result["songname"] and result["level"] and ink.size and ink.shape[1] < SHORT_WIDTH):
+        try:
+            hit = center_match(img_rgb, rects, result["difficulty"], result["level"], debug)
+        except (OSError, subprocess.SubprocessError, ValueError, KeyError, pickle.UnpicklingError):
+            hit = None
+        if hit and len(hit[0]) == 1 and hit[3] == "center_metadata" and hit[1] == 1:
+            result.update(songname=hit[0], title_score=hit[1], title_gap=hit[2], method=hit[3])
     if not result["songname"]:
         missing = result["level"] is None
         debug["reason"] = "level_none" if missing else result["method"]
@@ -467,7 +537,8 @@ def recognize_select_image(img_rgb):
                 name, score, gap, method = hit
                 result.pop("error", None)
                 if missing:
-                    result["level"] = int(music_table()[name]["SP"][result["difficulty"]])
+                    known = music_table()[name]["SP"].get(result["difficulty"])
+                    result["level"] = int(known) if known else None
                 result.update(songname=name, title_score=score, title_gap=gap, method=method)
                 return result
             debug["right_reason"] = debug["reason"]
