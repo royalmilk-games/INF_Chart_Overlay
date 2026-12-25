@@ -9,8 +9,8 @@ import song_identity as identity
 
 HEADER = "NOTES RADAR (EST)"
 NOTICE = (
-    "ノーツレーダーの値は、KONAMIが公式に公開した数値ではありません。管理者様の許可を得て、有志の方々が集計・公開しているデータを参照しています。未収録曲は譜面データから推定します。"
-    "\n\nいずれも非公式の参考値・推定値のため、アプリとOBSでは常に「NOTES RADAR (EST)」と表示します。"
+    "ノーツレーダーの値は、KONAMIが公式に公開した数値ではありません。管理者様の許可を得て、有志の方々が集計・公開しているデータを参照しています。未収録の譜面には「NO DATA」と表示し、独自の推定計算は行いません。"
+    "\n\n有志による非公式の参考値のため、アプリとOBSでは常に「NOTES RADAR (EST)」と表示します。"
 )
 
 AXES = ("NOTES", "CHORD", "PEAK", "CHARGE", "SCRATCH", "SOF-LAN")
@@ -62,6 +62,8 @@ def normalize_diff(diff):
 
 
 def display_rows(radar):
+    if radar.get("source") == "no_data":
+        return []
     peak = max(radar[k] for k in AXES)
     return [(("★" if peak > 0 and radar[k] == peak else "") + k, f"{radar[k]:.2f}", color)
             for k, color in zip(AXES, COLORS)]
@@ -181,17 +183,5 @@ def estimate(chart):
     return dict(zip(AXES,[round(min(200.,max(0.,v)),2) for v in values]),source="estimated")
 
 
-def resolve(root,title,mode,diff,chart):
-    result = official(root,title,mode,diff)
-    if result:
-        return result
-    if mode=="SP" and not chart.get("notes") and chart.get("density"):
-        try:
-            chart = {**chart,**cached_events(root,title,diff,chart)}
-        except (OSError,KeyError,TypeError,ValueError,IndexError,AttributeError,ZeroDivisionError):
-            pass
-    result = estimate(chart)
-    if not chart.get("charges") and chart.get("charge_reference") is not None:
-        result["CHARGE"] = round(min(200., max(0., chart["charge_reference"])), 2)
-        result["charge_source"] = "reference"
-    return result
+def resolve(root, title, mode, diff, chart):
+    return official(root, title, mode, diff) or {"source": "no_data"}

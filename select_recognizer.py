@@ -11,6 +11,7 @@ import pickletools
 import subprocess
 from pathlib import Path
 import song_identity as identity
+import unicodedata
 from app_paths import runtime_root
 
 import cv2
@@ -105,6 +106,17 @@ def level_candidates(difficulty, level):
                      if str(data.get("SP", {}).get(difficulty)) == str(level))
 
 
+def short_latin(value):
+    return 0 < len(value) <= 4 and value.isascii() and value.isalpha()
+
+
+def word_prefix(text, name):
+    # Preserve casing only as a tie-breaker for clipped whole words.
+    visible = unicodedata.normalize("NFKC", text).strip().rstrip(".…").strip()
+    full = unicodedata.normalize("NFKC", name)
+    return bool(visible and full.startswith(visible) and full[len(visible):len(visible)+1].isspace())
+
+
 def rank(text, names, preferred=()):
     query = normalize(text)
     if not query:
@@ -113,10 +125,25 @@ def rank(text, names, preferred=()):
     prefixes = {name for name, target in names.items()
                 if target.startswith(query) and len(target) > len(query)}
     compatible = prefixes.intersection(preferred)
+    if len(query) >= 6 and len(compatible) > 1:
+        boundary = {n for n in compatible if word_prefix(text, n)}
+        if len(boundary) == 1:
+            compatible = boundary
+        elif query not in names.values():
+            # Do not substitute an unrelated fuzzy hit for an ambiguous prefix.
+            return []
     def score(name, target):
+        # Never reinterpret letters as digits or accept a numeric prefix.
+        if target.isdecimal():
+            return float(query == target and (not preferred or name in preferred))
+        if not target:
+            return 0.
         # Preserve an exact spelling over a visually similar digit substitution.
         if query == target:
             return 1.0
+        if len(target) <= 4 and target.isascii():
+            if len(query) != len(target) or short_latin(normalize(name)):
+                return 0.
         if name in prefixes:
             if len(query) >= 6 and len(compatible) == 1 and name in compatible:
                 return .98
@@ -279,7 +306,11 @@ def ocr_title(title, debug=None, *, difficulty=None, level=None):
     except OSError:
         preferred = ()
     rankings = [rank(texts.get(tag, ""), catalog(), preferred) for tag in ("ja", "en-US")]
-    ranked = max(rankings, key=lambda items: items[0][0] if items else -1)
+    # A second OCR language may see only a few vertical strokes.
+    if any(len(normalize(t)) >= 6 for t in texts.values()):
+        rankings = [items for items in rankings
+                    if not items or not short_latin(normalize(items[0][1]))]
+    ranked = max(rankings, default=[], key=lambda items: items[0][0] if items else -1)
     if debug is not None:
         debug.update(raw_ocr={k: str(texts.get(k, ""))[:256] for k in ("ja", "en-US")},
                      candidates=ranked[:3])
@@ -455,6 +486,42 @@ def center_match(frame, rects, difficulty, level, debug=None):
     return None
 
 
+def screen_words(rgb):
+    # Skip blank regions, including a fully covered header.
+    gray = cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY)
+    if np.ptp(gray) < 45:
+        return ""
+    try:
+        return " ".join(center_read(rgb))
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return ""
+
+
+def music_select_screen(frame, badge):
+    # A shared SP badge or a partial SELECT heading is never sufficient.
+    if not badge.get("difficulty"):
+        return False
+    header = screen_words(frame[:122, :840])
+    if any(word in header for word in ("modeselect", "odeselect", "standard", "class")) or "mode" in header.split():
+        return False
+    level = badge.get("level")
+    locked = badge["difficulty"] == "LEGGENDARIA"
+    # Look for additional title rows on either side of the highlighted row.
+    rows = 0
+    for y in (405, 460, 570, 625):
+        strip = frame[y:y+42, 1310:1810]
+        low = strip.min(axis=2)
+        edges = cv2.Canny(low, 60, 150)
+        if np.count_nonzero(edges) >= 100 and np.count_nonzero(low > 135) >= 60:
+            rows += 1
+    if "musicselect" not in header:
+        # When the first word is covered, check the central mode choices.
+        choices = screen_words(cv2.resize(frame[235:815, 180:1200], (510, 290)))
+        if any(word in choices for word in ("standard", "class", "modeselect", "odeselect")):
+            return False
+    return bool(level or locked or rows >= 2)
+
+
 def recognize_select_image(img_rgb):
     rects = json.loads((ROOT / "select_rects_1080p.json").read_text(encoding="utf-8"))
     if (not isinstance(img_rgb, np.ndarray) or img_rgb.dtype != np.uint8
@@ -471,7 +538,7 @@ def recognize_select_image(img_rgb):
                   white_ratio=white, difficulty=None, difficulty_score=None,
                   level=None, level_score=None, level_gap=None, songname=None, title_score=None,
                   title_gap=None, method="not_sp")
-    if not sp:
+    if mode not in ("SP", "DP"):
         return result
 
     row = crop(img_rgb, rects["selected_row"])
@@ -483,6 +550,12 @@ def recognize_select_image(img_rgb):
         if ((relaxed.get("level") or relaxed.get("difficulty") == "LEGGENDARIA")
                 and badge_result.get("difficulty", relaxed["difficulty"]) == relaxed["difficulty"]):
             badge_result = relaxed
+    if not music_select_screen(img_rgb, badge_result):
+        result.update(playmode=None, is_sp=False,
+                      method="no_level" if badge_result.get("difficulty") and not badge_result.get("level") else "not_music_select")
+        return result
+    if not sp:
+        return result
     result.update(badge_result)
 
     title = crop(row, parts["song_title"])
@@ -497,7 +570,7 @@ def recognize_select_image(img_rgb):
         if ink.size and ink.shape[1] < SHORT_WIDTH:
             glyph = cv2.resize(255 - ink, None, fx=3, fy=3, interpolation=cv2.INTER_NEAREST)
             name, score, gap = match(glyph, TEMPLATES / "titles_short")
-            if name:
+            if name and not normalize(name).isdecimal() and not short_latin(normalize(name)):
                 result.update(songname=name, title_score=score, title_gap=gap, method="short_template")
                 return result
         if result["level"] is None:

@@ -9,12 +9,12 @@ import sys
 from math import isfinite
 
 from PyQt6.QtCore import QEvent, QPointF, QIODevice, QSaveFile, Qt, QTimer, pyqtSignal
-from PyQt6.QtGui import QColor, QFont, QPainter, QPen, QPolygonF
+from PyQt6.QtGui import QTextDocument, QColor, QFont, QPainter, QPen, QPolygonF
 from PyQt6.QtWidgets import (
     QApplication, QSizePolicy,
     QStyle, QStyleOptionSpinBox, QStyleOptionComboBox,
     QButtonGroup, QGridLayout, QGroupBox, QSpinBox, QComboBox, QMenuBar,
-    QDialog, QDialogButtonBox, QMessageBox,
+    QDialog, QDialogButtonBox, QMessageBox, QTextBrowser,
     QCheckBox,
     QFrame,
     QHBoxLayout, QStackedLayout, QLineEdit, QPushButton, QScrollArea,
@@ -760,6 +760,55 @@ class ObsSettingsDialog(QDialog):
         super().accept()
 
 
+class ReleaseNotesView(QTextBrowser):
+    def loadResource(self, resource_type, url):
+        # Release Markdown must not trigger local or remote resource reads.
+        return None
+
+
+class UpdateDialog(QDialog):
+    def __init__(self, parent, version, release_notes=""):
+        super().__init__(parent)
+        self.setWindowTitle("アップデート")
+        layout = QVBoxLayout(self)
+        summary = QLabel()
+        summary.setTextFormat(Qt.TextFormat.PlainText)
+        summary.setText(f"現在のバージョン  {updater.VERSION}    →    最新バージョン  {version}")
+        summary.setWordWrap(True)
+        layout.addWidget(summary)
+        layout.addWidget(QLabel("リリースノート"))
+        self.notes = ReleaseNotesView()
+        self.notes.setReadOnly(True)
+        self.notes.setOpenLinks(False)
+        self.notes.setOpenExternalLinks(False)
+        self.notes.setAccessibleName("リリースノート")
+        self.notes.setStyleSheet("QTextBrowser { border: 1px solid palette(mid); border-radius: 6px; padding: 6px; }")
+        area = self.screen().availableGeometry()
+        self.notes.setFixedHeight(min(280, area.height() // 3))
+        if release_notes and release_notes.strip():
+            flags = QTextDocument.MarkdownFeature
+            self.notes.document().setMarkdown(release_notes, flags.MarkdownDialectGitHub | flags.MarkdownNoHTML)
+        else:
+            self.notes.setPlainText("リリースノートはありません（GitHub ページで確認できます）")
+        layout.addWidget(self.notes)
+        prompt = QLabel("更新をダウンロードして再起動しますか？\n設定とデータは保持されます。")
+        prompt.setWordWrap(True)
+        layout.addWidget(prompt)
+        self.actions = QDialogButtonBox()
+        yes = self.actions.addButton("はい", QDialogButtonBox.ButtonRole.AcceptRole)
+        yes.setAutoDefault(False)
+        no = self.actions.addButton("いいえ", QDialogButtonBox.ButtonRole.RejectRole)
+        no.setDefault(True)
+        no.setFocus()
+        self.actions.accepted.connect(self.accept)
+        self.actions.rejected.connect(self.reject)
+        layout.addWidget(self.actions)
+        self.resize(min(540, area.width() * 4 // 5), self.sizeHint().height())
+
+    def buttons(self):
+        return self.actions.buttons()
+
+
 class SidePanel(QWidget):
     radar_result = pyqtSignal(str, bool, bool)
     official_result = pyqtSignal(str, bool)
@@ -934,18 +983,12 @@ class SidePanel(QWidget):
             QTimer.singleShot(5000, lambda: self._update_finished(token, None, False))
         Thread(target=run, daemon=True).start()
 
-    def _confirm_update(self, version):
-        box = QMessageBox(self)
-        box.setWindowTitle("アップデート")
-        box.setTextFormat(Qt.TextFormat.PlainText)
-        box.setText(f"現在のバージョン  {updater.VERSION}\n最新バージョン  {version}\n"
-                    "更新をダウンロードして再起動しますか？\n設定とデータは保持されます。")
-        yes = box.addButton("はい", QMessageBox.ButtonRole.YesRole)
-        no = box.addButton("いいえ", QMessageBox.ButtonRole.NoRole)
-        box.setDefaultButton(no)
-        box.setEscapeButton(no)
-        box.exec()
-        return box.clickedButton() is yes
+    def _confirm_update(self, version, release_notes=""):
+        box = UpdateDialog(self, version, release_notes)
+        try:
+            return box.exec() == QDialog.DialogCode.Accepted
+        finally:
+            box.deleteLater()
 
     def _update_finished(self, token, result, ok):
         if token != self.update_token:
@@ -956,7 +999,7 @@ class SidePanel(QWidget):
             QApplication.quit()
             return
         if ok and result and result[1] is not None:
-            if self._confirm_update(result[0]):
+            if self._confirm_update(result[0], getattr(result, "release_notes", "")):
                 self._run_update(lambda: updater.prepare(result[1]), manual, True)
                 return
         elif manual:
@@ -1584,6 +1627,10 @@ class ChartOverlayWindow(QWidget):
                 layout.addWidget(label, i, col)
             self.radar_names.append(name)
             self.radar_rows.append(value)
+        self.radar_empty = QLabel("NO DATA")
+        self.radar_empty.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.radar_empty.setStyleSheet("font: bold 16px;")
+        layout.addWidget(self.radar_empty, 0, 0, 6, 2)
         stats.addWidget(self.radar_panel, 1)
         self._radar_chart = None
         self._radar_state = None
@@ -1958,11 +2005,14 @@ class ChartOverlayWindow(QWidget):
         if radar:
             heading = notes_radar.HEADER
             rows = notes_radar.display_rows(radar)
+            self.radar_empty.setVisible(not rows)
+            for label in self.radar_names + self.radar_rows:
+                label.setVisible(bool(rows))
             for name, (axis, _, _) in zip(self.radar_names, rows):
                 name.setText(axis)
             for label, (_, value, _) in zip(self.radar_rows, rows):
                 label.setText(value)
-            self._radar_state = dict(title=heading, rows=rows)
+            self._radar_state = dict(title=heading, rows=rows, no_data=not rows)
         self.cpi_panel.setVisible(show_cpi)
         self.item_body.setVisible(not show_cpi and not radar)
         if show_cpi:

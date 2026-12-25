@@ -15,7 +15,7 @@ from zipfile import ZipFile
 
 from packaging.version import Version, InvalidVersion
 
-VERSION = "1.2.0"
+VERSION = "1.2.1"
 DISPLAY_VERSION = VERSION
 DEFAULTS = dict(check_on_startup=True, include_prerelease=False, github_repo="royalmilk-games/INF_Chart_Overlay")
 EXE = "INF_Chart_Overlay.exe"
@@ -28,6 +28,15 @@ def options(cfg):
     if not settings["github_repo"]:
         settings["github_repo"] = DEFAULTS["github_repo"]
     return settings
+
+
+class UpdateInfo(tuple):
+    """Keep (version, asset) indexing and unpacking for existing callers."""
+    def __new__(cls, version, asset, body=""):
+        info = super().__new__(cls, (version, asset))
+        text = body if isinstance(body, str) else ""
+        info.release_notes = text.replace("\r\n", "\n").replace("\r", "\n").strip()
+        return info
 
 
 def choose(releases, repo, prerelease=False, current=VERSION):
@@ -49,7 +58,7 @@ def choose(releases, repo, prerelease=False, current=VERSION):
         named = [a for a in assets if a["name"].lower().startswith("inf_chart_overlay")]
         assets = named or assets
         best = version
-        selected = (str(version), assets[0] if len(assets) == 1 else None)
+        selected = UpdateInfo(str(version), assets[0] if len(assets) == 1 else None, release.get("body"))
     return selected
 
 

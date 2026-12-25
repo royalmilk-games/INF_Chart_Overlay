@@ -277,6 +277,7 @@ function draw(s){
   notes(s);lanes(s);
   if(s.right_panel==="radar" || (!s.right_panel && s.radar)){
     text("NOTES RADAR (EST)",497,27.5,13,accent,"left",180);
+    if(s.radar?.no_data) text("NO DATA",587,130,16,muted,"center",180);
     (s.radar?.rows || []).forEach(([key,value,color],i)=>{
       const y=55+i*28;
       text(key,497,y,13,color,"left",100);
