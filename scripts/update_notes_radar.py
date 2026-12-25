@@ -40,25 +40,22 @@ MIN_ROWS = {"NOTES": 1000, "CHORD": 1000, "PEAK": 1000,
 
 
 def merge(tables):
-    baseline = tables.get("NOTES", {})
     for axis in FILES:
         rows = tables.get(axis, {})
         if len(rows) < MIN_ROWS[axis]:
             raise ValueError(f"incomplete {axis}")
-        if not rows.keys() <= baseline.keys():
-            raise ValueError(f"unknown chart in {axis}")
 
-    # The SP tables omit zero scores. NOTES defines the full chart list.
+    # Every axis can omit zero scores, including NOTES.
     songs = {}
-    for key, (notes, _) in baseline.items():
-        title, diff = key
-        chart = {"notes": notes}
-        for axis in FILES:
-            count, value = tables[axis].get(key, (notes, 0.0))
-            if count != notes:
+    for axis in FILES:
+        for (title, diff), (notes, value) in tables[axis].items():
+            charts = songs.setdefault(title, {})
+            if diff not in charts:
+                charts[diff] = {"notes": notes, **dict.fromkeys(FILES, 0.0)}
+            chart = charts[diff]
+            if chart["notes"] != notes:
                 raise ValueError("inconsistent notes")
             chart[axis] = value
-        songs.setdefault(title, {})[diff] = chart
     if len(songs) < 1000:
         raise ValueError("too few songs")
     return songs
