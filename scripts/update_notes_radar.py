@@ -35,23 +35,37 @@ def parse(pages):
     return rows
 
 
+MIN_ROWS = {"NOTES": 1000, "CHORD": 1000, "PEAK": 1000,
+            "CHARGE": 500, "SCRATCH": 1000, "SOF-LAN": 100}
+
+
 def merge(tables):
-    songs = {}
-    baseline = tables["NOTES"]
+    baseline = tables.get("NOTES", {})
     for axis in FILES:
-        if tables[axis].keys() != baseline.keys():
+        rows = tables.get(axis, {})
+        if len(rows) < MIN_ROWS[axis]:
             raise ValueError(f"incomplete {axis}")
-        for (title, diff), (notes, value) in tables[axis].items():
-            if notes != baseline[title, diff][0]:
+        if not rows.keys() <= baseline.keys():
+            raise ValueError(f"unknown chart in {axis}")
+
+    # The SP tables omit zero scores. NOTES defines the full chart list.
+    songs = {}
+    for key, (notes, _) in baseline.items():
+        title, diff = key
+        chart = {"notes": notes}
+        for axis in FILES:
+            count, value = tables[axis].get(key, (notes, 0.0))
+            if count != notes:
                 raise ValueError("inconsistent notes")
-            songs.setdefault(title, {}).setdefault(diff, {"notes": notes})[axis] = value
+            chart[axis] = value
+        songs.setdefault(title, {})[diff] = chart
+    if len(songs) < 1000:
+        raise ValueError("too few songs")
     return songs
 
 
 def update(path, tables):
     songs = merge(tables)
-    if len(songs) < 1000:
-        raise ValueError("too few songs")
     if path.exists() and json.loads(path.read_bytes())["songs"] == songs:
         return
     data = dict(source="ノーツレーダーPDF (SP・有志集計データ)",
