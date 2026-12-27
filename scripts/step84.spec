@@ -1,7 +1,10 @@
 # -*- mode: python ; coding: utf-8 -*-
 from PyInstaller.utils.hooks import collect_all
 
-datas = [("../data/notes_radar.json", "data")]
+datas = [("../data/notes_radar.json", "data"),
+         ("../select_rects_1080p.json", "."),
+         ("../templates/playmode/*.png", "templates/playmode"),
+         ("../templates/levels/*.png", "templates/levels")]
 binaries = []
 hiddenimports = []
 tmp_ret = collect_all('SpoutGL')

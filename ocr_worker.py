@@ -4,6 +4,7 @@ import base64
 from collections import deque
 from app_paths import runtime_root
 import json
+import bug_logger
 import subprocess
 import threading
 import time
@@ -158,18 +159,6 @@ class OcrWorker:
         with self._lock:
             self._discard()
 
-    def _log_failure(self, reason, attempt, proc):
-        path = runtime_root() / "data/debug_ocr_worker.log"
-        record = dict(attempt=attempt, reason=reason, exit_code=proc.poll() if proc else None,
-                      stderr=list(self._diagnostics) if proc else [])
-        try:
-            path.parent.mkdir(exist_ok=True)
-            mode = "w" if path.exists() and path.stat().st_size >= 32768 else "a"
-            with path.open(mode, encoding="utf8") as log:
-                log.write(json.dumps(record) + "\n")
-        except OSError:
-            pass
-
     def _exchange(self, proc, request, single):
         response = []
 
@@ -224,13 +213,13 @@ class OcrWorker:
                         proc = self._start()
                     texts = self._exchange(proc, request, attempt == "single")
                 except OcrUnavailable as exc:
-                    self._log_failure(str(exc), attempt, proc)
+                    bug_logger.record("ocr", exc)
                     raise
                 except (OSError, ValueError, EOFError) as exc:
                     self._discard()
                     if self._closed.is_set():
                         raise OSError("OCR worker closed") from None
-                    self._log_failure(type(exc).__name__, attempt, proc)
+                    bug_logger.record("ocr", exc)
                     if isinstance(exc, TimeoutError):
                         raise
                     if attempt == "single":

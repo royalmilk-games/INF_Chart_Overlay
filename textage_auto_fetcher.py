@@ -234,16 +234,8 @@ class TextageAutoFetcher:
                         self.status = f"失敗: {song} (完了通知エラー)"
 
     def _report_mismatch(self, tag, song, diff, charts, reason):
-        record = dict(tag=tag, reason=reason, expected=dict(title=song, difficulty=diff),
-                      actual=dict(titles=sorted({v["song"] for v in charts.values()}),
-                                  difficulties=sorted(charts),
-                                  failed_checks={k: [n for n, ok in v["checks"].items() if not ok]
-                                                 for k, v in charts.items() if not all(v["checks"].values())}))
-        try:
-            with (self.data / "debug_chart_mismatch.log").open("a", encoding="utf8") as log:
-                log.write(json.dumps(record, ensure_ascii=False) + "\n")
-        except OSError:
-            pass
+        import bug_logger
+        bug_logger.record("mismatch")
         if reason == "difficulty":
             raise ValueError("SP譜面未収録: " + diff)
         raise ValueError("Chart mismatch: " + reason)

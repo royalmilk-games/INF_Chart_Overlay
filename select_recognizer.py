@@ -12,7 +12,8 @@ import subprocess
 from pathlib import Path
 import song_identity as identity
 import unicodedata
-from app_paths import runtime_root
+from app_paths import runtime_root, resource_path
+from spout_capture import capture_error
 
 import cv2
 import numpy as np
@@ -172,7 +173,7 @@ def similarity(image, ref):
 
 @lru_cache(maxsize=14)
 def reference(folder, label):
-    with Image.open(TEMPLATES / folder / f"{label}.png") as image:
+    with Image.open(resource_path(TEMPLATES.parent, Path(TEMPLATES.name) / folder / f"{label}.png")) as image:
         ref = np.array(image.convert("L"))
     if not np.ptp(ref):
         raise ValueError("Constant template")
@@ -352,18 +353,8 @@ def match(glyph, folder):
 
 
 def log_hold(result, debug, title):
-    path = ROOT / "data/debug_ocr_hold.log"
-    debug.setdefault("reason", result["method"])
-    debug.setdefault("center_ocr", {})
-    debug.update(method=result["method"], score=result["title_score"],
-                 gap=result["title_gap"], level=result["level"], difficulty=result["difficulty"])
-    try:
-        path.parent.mkdir(exist_ok=True)
-        if title is not None:
-            Image.fromarray(title).save(path.with_suffix(".png"))
-        path.write_text(json.dumps(debug, ensure_ascii=False), encoding="utf-8")
-    except OSError:
-        pass
+    import bug_logger
+    bug_logger.record("hold")
 
 
 @lru_cache(maxsize=1)
@@ -523,7 +514,7 @@ def music_select_screen(frame, badge):
 
 
 def recognize_select_image(img_rgb):
-    rects = json.loads((ROOT / "select_rects_1080p.json").read_text(encoding="utf-8"))
+    rects = json.loads(resource_path(ROOT, "select_rects_1080p.json").read_text(encoding="utf-8"))
     if (not isinstance(img_rgb, np.ndarray) or img_rgb.dtype != np.uint8
             or img_rgb.shape != (1080, 1920, 3) or rects["resolution"] != [1920, 1080]):
         raise ValueError("Expected 1920x1080 RGB uint8")
@@ -592,7 +583,7 @@ def recognize_select_image(img_rgb):
                     img_rgb, rects, name, result["difficulty"], debug):
                 name = None
         except (OSError, subprocess.SubprocessError, ValueError, KeyError, pickle.UnpicklingError) as exc:
-            reason = str(exc) if isinstance(exc, ocr_worker.OcrUnavailable) else type(exc).__name__
+            reason = str(exc) if isinstance(exc, ocr_worker.OcrUnavailable) else capture_error(exc, "曲名OCR")
             result["error"] = f"OCR: {reason}"
             result["method"] = "ocr_error"
         else:

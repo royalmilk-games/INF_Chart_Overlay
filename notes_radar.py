@@ -103,6 +103,8 @@ def _lookup(path, title, mode, diff):
         if all(0 <= v <= 200 for v in values.values()):
             return dict(values, source="official")
     except (OSError, ValueError, TypeError, KeyError, AttributeError, OverflowError):
+        import bug_logger
+        bug_logger.record("radar")
         pass
 
 

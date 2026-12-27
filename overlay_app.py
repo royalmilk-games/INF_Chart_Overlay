@@ -6,6 +6,8 @@ from time import monotonic
 from copy import deepcopy
 import json
 import sys
+import os
+import bug_logger
 from math import isfinite
 
 from PyQt6.QtCore import QEvent, QPointF, QIODevice, QSaveFile, Qt, QTimer, pyqtSignal
@@ -28,7 +30,7 @@ from chart_resolver import ChartData, ChartResolver, CPI_KEYS
 from recog_bridge import SpRecognitionBridge, CaptureWorker
 
 
-from spout_capture import DEFAULT_SENDER, SpoutCapture
+from spout_capture import DEFAULT_SENDER, SpoutCapture, capture_error
 
 import updater
 import obs_server
@@ -36,6 +38,8 @@ import notes_radar
 from threading import Thread
 
 DEFAULT_CONFIG = {
+    "bug_log_consent": False,
+    "bug_log_prompt_shown": False,
     "auto_fetch": {"textage_enabled": True},
     "auto_sync_notes_radar": True,
     "notes_radar_sync_interval_days": 7,
@@ -142,6 +146,8 @@ def load_config(project_root: Path) -> dict:
     if not isinstance(cfg.get("auto_fetch"), dict):
         cfg["auto_fetch"] = {}
     cfg["auto_fetch"].setdefault("textage_enabled", DEFAULT_CONFIG["auto_fetch"]["textage_enabled"])
+    cfg["bug_log_prompt_shown"] = cfg.get("bug_log_prompt_shown") is True
+    cfg["bug_log_consent"] = cfg.get("bug_log_consent") is True
     cfg.setdefault("auto_sync_notes_radar", True)
     cfg.setdefault("notes_radar_sync_interval_days", 7)
     cfg.setdefault("auto_sync_official_music", True)
@@ -261,6 +267,7 @@ def capture_informations():
     try:
         return _capture_client()
     except Exception:
+        bug_logger.record("capture")
         return None
 
 
@@ -740,6 +747,7 @@ class ObsSettingsDialog(QDialog):
         try:
             candidate = w._obs_candidate(obs_enabled, port)
         except (OSError, RuntimeError):
+            bug_logger.record("obs")
             self.error.setText(f"OBS用ポート {port} を使用できません。別のポートを指定してください。")
             self.error.show()
             return
@@ -819,7 +827,7 @@ class SidePanel(QWidget):
         self.overlay = overlay
         self.setWindowTitle(f"INF_Chart_Overlay[ver{updater.DISPLAY_VERSION}]")
         self.setAttribute(Qt.WidgetAttribute.WA_ShowWithoutActivating)
-        self.setMinimumWidth(420)
+        self.setMinimumWidth(460)
         layout = QVBoxLayout(self)
         self.menu = QMenuBar(self)
         layout.setMenuBar(self.menu)
@@ -835,13 +843,16 @@ class SidePanel(QWidget):
         self.update_action = help_menu.addAction("更新を確認", lambda: self.check_updates(True))
         self.update_token = 0
         self.update_result.connect(self._update_finished, Qt.ConnectionType.QueuedConnection)
-        help_menu.addAction("バージョン情報", lambda: QMessageBox.about(
-            self, "バージョン情報", self.windowTitle() + "\n\n" + notes_radar.NOTICE))
+        help_menu.addAction("バージョン情報", self._about_dialog)
+        help_menu.addAction("バグ収集について", self._bug_dialog)
         layout.setContentsMargins(16, 10, 16, 12)
         layout.setSpacing(8)
         capture = QGroupBox("ゲーム画面取得状態")
         layout.addWidget(capture)
         self.status = QLabel()
+        self.status.setWordWrap(True)
+        self.status.setSizePolicy(QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Minimum)
+        self.status.setTextFormat(Qt.TextFormat.PlainText)
         QVBoxLayout(capture).addWidget(self.status)
 
         basic = QGroupBox("ステータス・基本設定")
@@ -887,6 +898,7 @@ class SidePanel(QWidget):
         self.fetch_status.setMinimumWidth(0)
         form.addWidget(self.fetch_status, 3, 1)
         self.auto_fetch = QCheckBox("未登録曲の自動取得 (textage.cc)")
+        self.auto_fetch.setMinimumHeight(self.auto_fetch.sizeHint().height())
         self.auto_fetch.setChecked(overlay.fetch_enabled)
         self.auto_fetch.clicked.connect(self._fetch_changed)
         form.addWidget(self.auto_fetch, 4, 0, 1, 2)
@@ -896,6 +908,108 @@ class SidePanel(QWidget):
         prefs = overlay.cfg.get("control_panel")
         prefs = prefs if isinstance(prefs, dict) else {}
         self._apply_preferences(prefs.get("theme"), prefs.get("always_on_top") is True)
+
+    def _help_dialog(self, title, sections):
+        dialog = QDialog(self)
+        dialog.setWindowTitle(title)
+        dialog.setFixedWidth(500)
+        dialog.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
+        layout = QVBoxLayout(dialog)
+        layout.setContentsMargins(20, 18, 20, 16)
+        layout.setSpacing(14)
+
+        scroll = QScrollArea()
+        scroll.setFrameShape(QFrame.Shape.NoFrame)
+        scroll.setWidgetResizable(True)
+        scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        body = QWidget()
+        paragraphs = QVBoxLayout(body)
+        paragraphs.setContentsMargins(0, 0, 6, 0)
+        paragraphs.setSpacing(6)
+        for index, (heading, text) in enumerate(sections):
+            if index:
+                paragraphs.addSpacing(6)
+            for value, bold in ((heading, True), (text, False)):
+                label = QLabel(value)
+                label.setTextFormat(Qt.TextFormat.PlainText)
+                label.setWordWrap(True)
+                font = label.font()
+                font.setBold(bold)
+                label.setFont(font)
+                paragraphs.addWidget(label)
+        paragraphs.addStretch()
+        scroll.setWidget(body)
+        layout.addWidget(scroll)
+        dialog.ensurePolished()
+        width = dialog.width() - layout.contentsMargins().left() - layout.contentsMargins().right()
+        height = paragraphs.totalHeightForWidth(width)
+        scroll.setFixedHeight(min(height + 6, dialog.screen().availableGeometry().height() // 2))
+
+        buttons = QDialogButtonBox()
+        close = buttons.addButton("閉じる", QDialogButtonBox.ButtonRole.RejectRole)
+        close.setDefault(True)
+        buttons.rejected.connect(dialog.reject)
+        layout.addWidget(buttons)
+        return dialog, buttons
+
+    def _about_dialog(self):
+        dialog, _ = self._help_dialog("バージョン情報", [
+            (self.windowTitle(), "NOTES RADAR (EST) について"),
+            ("データ提供・クレジット", notes_radar.NOTICE),
+        ])
+        dialog.exec()
+
+    def prompt_bug_log_once(self):
+        cfg = load_config(self.overlay.project_root)
+        if not cfg["bug_log_prompt_shown"] and not cfg["bug_log_consent"]:
+            self._bug_dialog()
+
+    def _bug_dialog(self):
+        root = self.overlay.project_root
+        dialog, buttons = self._help_dialog("バグ収集について", [
+            ("収集の目的", "不具合の原因調査のため、INF_Chart_Overlay の起動設定とエラー情報のみを記録します。"),
+            ("記録する内容", "・日時、アプリと OS のバージョン、画面取得方式\n"
+             "・OBS 連携とポート、プレイサイド、右パネル設定\n"
+             "・エラーの種類と発生箇所"),
+            ("プライバシーと保存先", "パスは自動でマスクし、個人情報・スコア・画像は記録しません。\n"
+             "ログはアプリ内の logs/ に保存し、自動送信しません。X 等で共有するかはご自身で判断してください。"),
+            ("あとから設定を変更するには", "※チェックを入れない場合でも、いつでもメニューバーの「ヘルプ(H) → バグ収集について」から変更できます。"),
+        ])
+        consent = QCheckBox("上記内容に同意し、エラー発生時に\nローカルへ診断ログを記録する")
+        consent.setChecked(load_config(root)["bug_log_consent"])
+        dialog.layout().insertWidget(1, consent)
+        folder = buttons.addButton("ログフォルダを開く", QDialogButtonBox.ButtonRole.ActionRole)
+
+        def toggle(value):
+            try:
+                save_setting(root, ("bug_log_consent",), value)
+            except (ValueError, OSError):
+                consent.setChecked(load_config(root)["bug_log_consent"])
+                QMessageBox.warning(dialog, "設定", "同意設定を保存できませんでした。")
+                return
+            self.overlay.cfg["bug_log_consent"] = value
+            bug_logger.configure(root if value else None)
+
+        def open_folder():
+            try:
+                path = root / "logs"
+                if not path.exists() and not consent.isChecked():
+                    QMessageBox.information(dialog, "ログ", "ログフォルダはまだありません。")
+                    return
+                path.mkdir(exist_ok=True)
+                os.startfile(str(path))
+            except OSError:
+                QMessageBox.warning(dialog, "ログ", "ログフォルダを開けませんでした。")
+
+        consent.clicked.connect(toggle)
+        folder.clicked.connect(open_folder)
+        dialog.exec()
+        if not load_config(root)["bug_log_prompt_shown"]:
+            try:
+                save_setting(root, ("bug_log_prompt_shown",), True)
+                self.overlay.cfg["bug_log_prompt_shown"] = True
+            except (OSError, ValueError):
+                QMessageBox.warning(self, "設定", "表示履歴を保存できませんでした。次回起動時に再表示される場合があります。")
 
     def sync_radar(self, manual=False):
         from threading import Thread
@@ -909,6 +1023,7 @@ class SidePanel(QWidget):
             try:
                 changed, message = sync(root, cfg, manual)
             except Exception as exc:
+                bug_logger.record("radar")
                 changed, message = False, f"更新失敗 ({type(exc).__name__})"
             try:
                 self.radar_result.emit(message, manual, changed)
@@ -937,6 +1052,7 @@ class SidePanel(QWidget):
             try:
                 message = sync(root, cfg, manual)
             except Exception as exc:
+                bug_logger.record("official")
                 message = f"公式一覧の更新失敗 ({type(exc).__name__})"
             try:
                 self.official_result.emit(message, manual)
@@ -973,6 +1089,7 @@ class SidePanel(QWidget):
                 result = task()
                 ok = True
             except Exception:
+                bug_logger.record("update")
                 result, ok = None, False
             try:
                 self.update_result.emit(token, result, ok)
@@ -1048,7 +1165,7 @@ class SidePanel(QWidget):
             f"{chart.songname} (SP {chart.difficulty or '---'} ★{chart.level or '---'})"
             if chart.songname else ("選曲中..." if w.selecting else "---"))
         text, color = w.capture_status
-        if w.recognition_error and "エラー" in text:
+        if w.recognition_error and "エラー" in text and str(w.recognition_error) not in text:
             text += " — " + " ".join(str(w.recognition_error).split())[:64]
         if w.manual_hidden:
             text += "（手動非表示）"
@@ -1057,6 +1174,12 @@ class SidePanel(QWidget):
             color = {"#ff8787": "#a41622", "#78dfad": "#086436",
                      "#f3c878": "#805000", "#ffb078": "#883500"}.get(color, "#374151")
         self.status.setStyleSheet(f"color: {color}; font-weight: bold;")
+
+        self.status.setMinimumHeight(max(3 * self.status.fontMetrics().lineSpacing() + 6,
+                                         self.status.heightForWidth(max(360, self.status.width()))))
+        self.auto_fetch.setMinimumHeight(self.auto_fetch.sizeHint().height())
+        self.layout().activate()
+        self.setMinimumHeight(max(self.minimumSizeHint().height(), self.layout().totalHeightForWidth(self.width())))
 
     def _fetch_changed(self, enabled):
         try:
@@ -1197,6 +1320,7 @@ class ChartOverlayWindow(QWidget):
                 infnotebook_dir=str(app_cfg.get("infnotebook_dir", "infnotebook")),
             )
         except Exception as exc:
+            bug_logger.record("recognition")
             self.bridge = None
             self.recognition_error = type(exc).__name__
 
@@ -1260,6 +1384,7 @@ class ChartOverlayWindow(QWidget):
             try:
                 self._set_obs(self._obs_candidate(True, port))
             except (OSError, RuntimeError):
+                bug_logger.record("obs")
                 QTimer.singleShot(0, lambda: QMessageBox.warning(
                     None, "OBS連携", f"ポート {port} を使用できません。OBS連携で変更してください。"))
 
@@ -1890,6 +2015,7 @@ class ChartOverlayWindow(QWidget):
                     result = self.bridge.poll(frame)
             if result is None:
                 if status:
+                    self.recognition_error = None
                     self.capture_status = (status, "#ff8787" if "エラー" in status else "#f3c878")
                 return
             st, updated = result
@@ -1914,8 +2040,8 @@ class ChartOverlayWindow(QWidget):
                 self._request_chart()
                 pending = True
         except Exception as exc:
-            self.recognition_error = type(exc).__name__
-            self.capture_status = (f"{self.source_name}: エラー ({type(exc).__name__})", "#ff8787")
+            self.recognition_error = capture_error(exc, "画面取得・表示")
+            self.capture_status = (f"{self.source_name}: エラー ({self.recognition_error})", "#ff8787")
         finally:
             if self.capture_mode and not self._auto_hidden:
                 # A missing frame or capture error is not evidence of gameplay.
@@ -2103,6 +2229,15 @@ def capture_provider(project_root, args):
 
 def main() -> None:
     project_root = runtime_root()
+    bug_logger.configure(project_root if load_config(project_root)["bug_log_consent"] else None)
+    try:
+        _run(project_root)
+    except Exception:
+        bug_logger.record("startup")
+        raise
+
+
+def _run(project_root):
     app = QApplication(sys.argv)
     from threading import Thread
     from select_recognizer import warm_ocr
@@ -2119,6 +2254,7 @@ def main() -> None:
     panel.move(max(screen.left(), min(win.x() + win.width() + 20, screen.right() - panel.width())),
                max(screen.top() + 32, min(win.y(), screen.bottom() - panel.height() - 10)))
     panel.show()
+    panel.prompt_bug_log_once()
     QTimer.singleShot(0, panel.check_updates)
     QTimer.singleShot(0, panel.sync_radar)
     QTimer.singleShot(0, panel.sync_official)

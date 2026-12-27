@@ -70,8 +70,13 @@ class ChartResolver:
     def __init__(self, project_root=None, infnotebook_dir="infnotebook"):
         root = runtime_root(project_root)
         try:
-            self.cpi_cache = _mapping(json.loads((root / "data/cpi_cache.json").read_text("utf-8-sig")))
+            cpi_path = root / "data/cpi_cache.json"
+            if not cpi_path.exists():
+                cpi_path = root / "data/cpi_reference.json"
+            self.cpi_cache = _mapping(json.loads(cpi_path.read_text("utf-8-sig")))
         except (OSError, ValueError):
+            import bug_logger
+            bug_logger.record("chart")
             self.cpi_cache = {}
         self.cpi_titles = {}
         for title in self.cpi_cache:
@@ -81,11 +86,15 @@ class ChartResolver:
         try:
             self.db = _mapping(json.loads((root / "data/song_db.json").read_text("utf-8")))
         except (OSError, ValueError):
+            import bug_logger
+            bug_logger.record("chart")
             self.db = {}
         try:
             with gzip.open(root / infnotebook_dir / "resources/musictable1.2.res", "rb") as f:
                 self.musics = _mapping(_mapping(_TableReader(f).load()).get("musics"))
         except (OSError, EOFError, pickle.UnpicklingError, ValueError):
+            import bug_logger
+            bug_logger.record("chart")
             self.musics = {}
 
     def _cpi(self, title, diff):

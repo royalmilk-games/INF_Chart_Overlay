@@ -2,7 +2,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from pathlib import Path
-from app_paths import runtime_root
+from app_paths import runtime_root, resource_path
+from spout_capture import capture_error
 import sys
 import json
 from threading import Event, Thread
@@ -68,7 +69,7 @@ class SpRecognitionBridge:
             return self.poll(frame)
         if self._regions is None:
             from select_recognizer import ROOT
-            rects = json.loads((ROOT / "select_rects_1080p.json").read_text(encoding="utf-8"))
+            rects = json.loads(resource_path(ROOT, "select_rects_1080p.json").read_text(encoding="utf-8"))
             self._regions = [rects[key] for key in ("sp_badge", "selected_row")]
             self._title_rect = rects["selected_row_subrects"]["song_title"]
             self._level_rect = rects["selected_row_subrects"]["level_badge"]
@@ -213,7 +214,7 @@ class SpRecognitionBridge:
                 error=error,
             )
         except Exception as exc:
-            error = f"select_recognizer: {type(exc).__name__}"
+            error = "select_recognizer: " + capture_error(exc, "選曲認識")
             self.errors.append(error)
             return RecogSnapshot(error=error), False
 
@@ -246,16 +247,18 @@ class CaptureWorker(Thread):
                 if self.stopping.is_set():
                     break
                 try:
+                    stage = "画面取得"
                     frame = self.provider()
                     status = getattr(self.provider, "status", "")
                     result = None
                     if frame is not None and not self.stopping.is_set():
+                        stage = "選曲領域の読込・認識"
                         result = self.bridge.poll_changed(frame, self.on_row_change)
                     elif frame is None:
                         self.bridge.invalidate()
                     del frame
                 except Exception as exc:
-                    result = (RecogSnapshot(error=type(exc).__name__), False)
+                    result = (RecogSnapshot(error=capture_error(exc, stage)), False)
                     status = ""
                 if not self.stopping.is_set():
                     self.deliver(result, status)
