@@ -353,8 +353,8 @@ def match(glyph, folder):
 
 
 def log_hold(result, debug, title):
-    import bug_logger
-    bug_logger.record("hold")
+    """Keep normal recognition deferrals in memory, outside error diagnostics."""
+    result["hold_reason"] = debug.get("reason", result["method"])
 
 
 @lru_cache(maxsize=1)
@@ -615,7 +615,7 @@ def recognize_select_image(img_rgb):
                 return result
             debug["right_reason"] = debug["reason"]
             debug["reason"] = "center_rejected"
-        log_hold(result, debug, None if missing else title)
+        log_hold(result, debug, None)
     return result
 
 

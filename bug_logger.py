@@ -12,7 +12,7 @@ _lock = threading.RLock()
 _root = None
 _limit = 512 * 1024
 _modules = set("overlay_app launch_overlay spout_capture recog_bridge select_recognizer ocr_worker notes_radar notes_radar_sync official_music_sync chart_resolver textage_auto_fetcher updater obs_server".split())
-_events = set("startup capture recognition ocr chart radar official obs update hold mismatch".split())
+_events = set("startup capture recognition ocr chart radar official obs update mismatch".split())
 
 
 def configure(root):
@@ -32,6 +32,20 @@ def _location(filename, line):
         prefix = "<SYSTEM>"
     module = ntpath.basename(path).removesuffix(".py")
     return f"{prefix}/{module if module in _modules else 'external'}:{line}"
+
+
+def _exception_kind(exc, event):
+    if exc is None:
+        return event
+    # Only use registered exception classes, never untrusted instance text.
+    for cls in type(exc).__mro__:
+        module, name = cls.__module__, cls.__name__
+        if (module in _modules or module in sys.stdlib_module_names or
+                module in {"cv2", "numpy", "OpenGL.error", "SpoutGL", "json.decoder",
+                           "urllib.error", "http.client", "PIL", "PIL.Image"}):
+            if module in sys.modules and vars(sys.modules[module]).get(name) is cls:
+                return f"{module}.{name}"
+    return "builtins.Exception"
 
 
 def record(event, exc=None):
@@ -63,8 +77,7 @@ def record(event, exc=None):
             trace = [_location(f.f_code.co_filename, n) for f, n in frames]
             if not exc:
                 trace.reverse()
-            kind = next((t.__name__ for t in type(exc).__mro__
-                         if t.__module__ == "builtins" and issubclass(t, Exception)), "Error")
+            kind = _exception_kind(exc, event)
             os_info = list(sys.getwindowsversion()[:3]) if sys.platform == "win32" else []
             data = dict(time=datetime.now().astimezone().isoformat(timespec="seconds"),
                         version=VERSION, os=sys.platform, release=os_info,

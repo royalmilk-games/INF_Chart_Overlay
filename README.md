@@ -1,6 +1,11 @@
-# INF Chart Overlay ver1.2.2
+# INF Chart Overlay ver1.2.3
 
 beatmania IIDX INFINITAS の選曲画面から曲名・難易度・レベルを読み取り、譜面や CPI データを表示する非公式の Windows アプリです。**シングルプレー（SP）専用**で、1920 × 1080 のゲーム映像に対応しています。
+
+## v1.2.3 の変更点
+
+- 「R5」（3rd style / SP ANOTHER ★11）などで、0番小節や ANOTHER 専用の小節長を正しく解析できず、左パネルに譜面データが表示されない問題を修正しました。
+- 選曲中の通常の認識保留（hold）を診断ログに Error として記録する問題を修正しました。例外が発生した場合は、モジュール名を含む例外種別を記録します。
 
 ## v1.2.2 の変更点
 
@@ -36,7 +41,7 @@ beatmania IIDX INFINITAS の選曲画面から曲名・難易度・レベルを�
 
 ## ダウンロードと起動
 
-1. このリポジトリの **Releases** から最新版の配布用 ZIP（例：`INF_Chart_Overlay_ver1.2.2.zip`）をダウンロードします。
+1. このリポジトリの **Releases** から最新版の配布用 ZIP（例：`INF_Chart_Overlay_ver1.2.3.zip`）をダウンロードします。
 2. 書き込み可能なフォルダに ZIP 全体を展開し、`INF_Chart_Overlay.exe` を起動します。実行ファイルと同梱フォルダは一緒に置いてください。
 3. 初期状態の譜面データベースは空です。未登録曲の自動取得は初期設定でオンです。自動取得を停止するには、操作パネルの「未登録曲の自動取得 (textage.cc)」をオフにしてください。
 
@@ -65,7 +70,7 @@ beatmania IIDX INFINITAS の選曲画面から曲名・難易度・レベルを�
 
 ## Credits / Special Thanks
 
-- かたさん（https://x.com/cold_planet_）
+- かたさん（[https://x.com/cold_planet_](https://x.com/cold_planet_)）
 - ゆーきさん（https://x.com/yuki_game_rai）
 - わると@サボテンさん（https://x.com/kaktuswald）
 - こめじさん（https://x.com/komejiokomeiidx）

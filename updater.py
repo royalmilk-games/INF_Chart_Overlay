@@ -15,7 +15,7 @@ from zipfile import ZipFile
 
 from packaging.version import Version, InvalidVersion
 
-VERSION = "1.2.2"
+VERSION = "1.2.3"
 DISPLAY_VERSION = VERSION
 DEFAULTS = dict(check_on_startup=True, include_prerelease=False, github_repo="royalmilk-games/INF_Chart_Overlay")
 EXE = "INF_Chart_Overlay.exe"

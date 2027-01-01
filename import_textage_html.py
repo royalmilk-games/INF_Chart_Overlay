@@ -146,8 +146,9 @@ def count_bar(bar, length=384):
     return counts
 
 
-def measure_lengths(header, size):
-    header = re.sub(r"\bmeasure\b", str(size), header)
+def measure_lengths(header, size, *, pickup=False):
+    offset = int(pickup)
+    header = re.sub(r"\bmeasure\b", str(size - offset), header)
     default = 384
     values = [0] * (size + 1)
     pattern = (r"\bLNDEF\s*=\s*(\d+)|"
@@ -164,6 +165,7 @@ def measure_lengths(header, size):
             indices = map(int, re.findall(r"\d+", m[7]))
         token = m[6] or m[8]
         for i in indices:
+            i += offset
             if 1 <= i <= size:
                 values[i] = default if token == "LNDEF" else int(token)
     lengths = [n or default for n in values]
@@ -442,6 +444,9 @@ def extract_all(text, *, radar=False):
             return m[0]
         overrides[m[1]] = overrides.get(m[1], "") + m[2]
         return ""
+    # Some pages encode a single ANOTHER length override without braces.
+    header = re.sub(r'if\s*\(\s*a\s*&&\s*s\.charAt\(5\)\s*!=\s*"0"\s*\)\s*'
+                    r'(ln\[\d+\]\s*=\s*\d+;)', r'if(a){\1}', header)
     header = re.sub(r"\bif\s*\(\s*(l|a|kuro|g)\s*\)\s*\{([^{}]*)\}",
                     collect_settings, header)
 
@@ -464,7 +469,11 @@ def extract_all(text, *, radar=False):
         raise ValueError("Invalid measure count")
     # A rendered pickup b(0) occupies its own slot. Shift both array
     # references and indexed overrides into the decoder's 1-based space.
-    if re.search(r"\bb\(\s*0\s*\)", text) and "sp[0]" in rest:
+    # A range starting at zero can render an inline first bar without sp[0].
+    pickup = bool(re.search(r"\bb\(\s*0\s*,\s*\d+\s*\)", text)
+                  and re.search(r"\bln\[\s*0\s*\]\s*=", header)
+                  and re.search(r'\bsp\s*=\s*\[\s*"[^"]+"', rest))
+    if pickup or (re.search(r"\bb\(\s*0\s*\)", text) and "sp[0]" in rest):
         rest = re.sub(r"\b(sp|c1)\[(\d+)\]",
                       lambda m: f"{m[1]}[{int(m[2])+1}]", rest)
         rest = re.sub(r"\bsp\s*=\s*\[", "sp=[,", rest)
@@ -545,7 +554,7 @@ def extract_all(text, *, radar=False):
             limits = [float(n) for n in re.findall(r"\d+(?:\.\d+)?", bpm_values[-1])]
             if not limits:
                 continue
-        lengths = measure_lengths(context, size)
+        lengths = measure_lengths(context, size, pickup=pickup)
         tempos = []
         tempo_source = re.split(r"\btc\s*=\s*\[\s*\]\s*;", context)[-1]
         series = measure_bpms(tempo_source, size, limits[0], tempos)

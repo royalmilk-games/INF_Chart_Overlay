@@ -52,7 +52,6 @@ class SpRecognitionBridge:
         self._stable = None
         self._settle_at = 0.0
         self._retry_at = 0.0
-        self._motion_log_at = 0.0
         self._invalidate = Event()
 
     def invalidate(self):
@@ -122,11 +121,6 @@ class SpRecognitionBridge:
                         row_changed = False
                     elif not self._pending_change and prior and prior.songname:
                         self._pending_change = True
-                        if now >= self._motion_log_at:
-                            from select_recognizer import log_hold
-                            log_hold(dict(method="moving", title_score=None, title_gap=None,
-                                          difficulty=prior.difficulty, level=prior.level), {}, None)
-                            self._motion_log_at = now + 1.0
                         return prior, False
             self._pending_change = False
             if area >= 24:
